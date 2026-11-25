@@ -229,6 +229,171 @@ F75 runs attended: Kim reviews and applies its spec patch before launching autop
 
 - [x] F85 Admin and categories docs and cleanup
 
+## M15 — Craft table look
+
+The Craft table restyle of every page, phones first: cream sheets torn from a pad on kraft paper, a sugar-paper mat under the drawing, kraft tape, card-stock controls, and pear, blue, brick and mint accents, built on Hallmark's Hum theme. Build reference: `docs/design/CRAFT.md`. Target mockup: `docs/design/craft.html` (the hash picks the phase, e.g. `#craft-drawing`; `O` toggles a portrait Screen). Layouts and wiring stay as M12 left them. Visual change only: no invariant, game rule, copy or timing changes. Every M15 entry also needs:
+- the look of `craft.html` for its surfaces, with the layouts `SKETCHBOOK.md` set, and app data and spec rules winning where they differ;
+- only CRAFT.md tokens in the files it touches, with no sketchbook hex (`#F8F8F3`, `#26282E`, `#2846C8`, `#FFE14D`, `#D2372C`, `#DCDFE6`, `#6F737C`), no sketchbook classes or primitives (`paper-dots`, `paper-ruled`, `sketch-border`, `wobbly`, `index-card`, `SpiralRings`, `Tape`, `Stamp`, `sketchButtonClass`) and no hard ink shadow (`_0_var(--color-ink)`) left in them;
+- its `*Look.test.tsx` assertions rewritten for the Craft primitives, never deleted, with at least as many cases;
+- no overflow at the viewports it names;
+- `/playtest` screenshots under `.playtest/F<nn>/` compared with the mockup, and the differences named in PROGRESS;
+- a `mobile-ux-reviewer` run with its Must-fixes done;
+- `/verify` green and `npm run size` within budget.
+
+Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits them before launching autopilot for F86 onwards; until then, features cite that section.
+
+- [ ] F86 Craft foundation
+  - Spec: UI by role and phase (Look and feel); Canvas and drawing tools (Canvas model); Tech stack and architecture (Performance budget); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Tokens, Type, Primitives, Motion)
+  - Depends: none
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The CRAFT.md tokens are under `@theme` in `client/src/index.css`: the existing names take their new values, the new names (`card`, `sugar`, `pen-deep`, `coral`, `hl-deep`, `edge`, `fringe`, `mint`) are added, and `--shadow-card`, `--drop-shadow-paper`, the three radii and the `--paper-grain`, `--paper-fibre`, `--tear` and `--tear-2` custom properties are defined. `ring` stays until F98.
+    - `CANVAS_COLOR` in `shared/constants.ts` is `#FCFAF4`, and a test checks it equals `--color-canvas` in `index.css` and that `BACKGROUND_COLOR` equals `--color-paper`.
+    - `constants.test.ts` checks every `PLAYER_COLORS` entry is ≥ 4.5:1 on the new `paper` and on `card`, and that `DRAW_COLORS` is unchanged.
+    - New utilities in `index.css`: `paper-grain`, `paper-lined`, `card-stock` (with primary and armed forms) and the torn-top mask; the `highlight` utility takes the pear-band look. The old utilities stay until F98.
+    - `client/src/components/craft/` holds `Sheet` (a torn-top sheet with its fringe layer and paper shadow; `lined` option), `cardButtonClass` and `CardButton` (the `primary`, `ghost` and `armed` variants and the three sizes of `sketchButtonClass`; the `:active` press), `KraftTape` (the `Tape` places) and `Sticker` (the `Stamp` props). `Avatar` draws the disc.
+    - The keyframes in `index.css` are renamed from `sk-*` to `pop`, `bubble`, `float`, `move`, `grow`, `rise` with the CRAFT.md Motion look; the `animate-*` utility names and every duration are unchanged. `grep -n 'sk-' client/src/index.css` finds nothing.
+    - Fonts are unchanged. `npm run size` passes without raising `BUDGET.playerCssAndFonts`, and PROGRESS records the measured CSS and CSS+fonts. If it doesn't fit, the budget is raised to the measured size plus 2 KB and DECISIONS records the bytes.
+    - `/dev/sketch` shows the new primitives next to the old ones, so the playtest can screenshot them.
+  - Tests: `constants.test.ts` (contrast on the new paper and card, canvas and background match the CSS), `primitives.test.tsx` for `Sheet`, `CardButton`, `KraftTape`, `Sticker` and `Avatar`, `bundle.test.ts` within the budget
+
+- [ ] F87 Craft landing and join form
+  - Spec: UI by role and phase (Landing page, Look and feel); Roles and devices (Creating and joining a room); docs/design/CRAFT.md (Surfaces: Landing, Join form)
+  - Depends: F86
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The phone landing (`#craft-landing`) is a torn sheet on the kraft desk: the logo without the pen scribble, the tag line with "drawing game" on the pear band, and the Join and Start cards as card stock with kraft tape. The code cells, auto-uppercase and exists-check behave as before.
+    - The laptop landing is one torn sheet on kraft with two columns and the umbrella replay, static under reduced motion.
+    - The join form has card-stock inputs with the `pen` focus ring, avatar cells as discs ≥ 44 px, and the primary card button. It fits 360×560 with Join on screen.
+  - Tests: existing `Landing` and `JoinForm` tests stay green
+
+- [ ] F88 Craft phone shell and lobby
+  - Spec: UI by role and phase (Guesser phone, Host controls, Look and feel); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Lobby)
+  - Depends: F87
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - `Play.tsx` shows the kraft desk in the top `TORN_ROW_PX` (30 px, renamed from `RINGS_ROW_PX`) and the page as a `Sheet` below it. Toasts, the kicked page, the rotate-back prompt and the connection dot sit on that sheet.
+    - The guest lobby (`#craft-lobby`, guesser) is a lined sheet: disc avatar with Change avatar, the waiting line with the host's name in colour, Who's here with discs and the count, the doodle pad as a `canvas` card with `shadow-card` and its note, and Leave (still two taps).
+    - The host lobby (`#craft-lobby`, drawer frame) is a grained sheet: "Room KPRW" as a sentence-case label, "You're the host 👑", the roster on hairlines (`HostPlayerList` with Kick and the crown actions unchanged), a full-width primary card button, and the settings line with Change.
+    - The Change-avatar dialog is a sheet with disc cells.
+    - Both lobbies fit 360×560 with the doodle pad.
+  - Tests: existing `hostPhone`, `phoneViews`, `ChangeAvatar`, `ConnectionDot` and `lobbyLook` tests green (the look test rewritten)
+
+- [ ] F89 Craft drawer phone
+  - Spec: UI by role and phase (Drawer phone); Canvas and drawing tools (Tools); docs/design/CRAFT.md (Surfaces: Drawer)
+  - Depends: F88
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - Choosing (`#craft-choosing`) shows the heading and the countdown ring (12 s, never low), then three word cards: card stock with kraft tape on top, the ruled header, a coral level sticker and the word large. "You draw next!" during the reveal gets the same cards.
+    - Drawing (`#craft-drawing`, `-close`, `-gotit`) keeps the exact 56 px bar: the word in `soft`, the Nunito timer (`red` at ≤ 10 s), "N of 4 got it", and the Host pill in `ink` with `paper` text; row 2 has the latest wrong guess, "Jun is close!" on the `amber` band for 2 s, or "✓ Jun got it!".
+    - The pad is the `canvas` with a 10 px radius, a 1 px `dot` line and `shadow-card`, and no tape.
+    - The toolbar keeps exactly two 48 px rows: 8 swatches (40 px circles, 2 px `card` rim, `edge` ring and edge, 44 px hit areas, the active one with a 3 px `pen` outline), then Size, Eraser, Undo and Clear as card buttons with their icons.
+    - The pad size formula is unchanged; no overflow at 360×560, 390×664 or 412×780.
+  - Tests: existing `DrawerTurn`, `WordChoice`, `DrawToolbar`, `padTools` and `drawerLook` tests green (the look test rewritten)
+
+- [ ] F90 Craft guesser phone
+  - Spec: UI by role and phase (Guesser phone); Guess matching (Near misses); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Guesser)
+  - Depends: F88
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The page is a lined sheet with the margin line. The top line is the Nunito timer and "✏️ Mika drawing", then the category chip and the blanks.
+    - The guess field is a card-stock input (`card`, 14 px radius, 1.5 px `soft` outline, the `pen` caret) with a round `pen` send button on a `pen-deep` edge. It stays near the top, keeps focus after a send, and keeps its input attributes.
+    - Wrong tries are struck through in `red` with ✗; a close guess is circled "close!", with the "So close!" pear-band toast. This turn's points sit in the margin, never "+0" and never a rank.
+    - Got it (`#craft-gotit`) shows the `success` ✓, "Got it!" and a +points `Sticker`, never the word, then the reactions as round card buttons.
+    - Choosing shows the drawer's disc, "Mika is choosing a word…" and the ring. Mid-game join and "👀 Watch the Screen" are restyled.
+    - No overflow at 360×560, 390×664 or 412×780, with the keyboard-safe guess position kept.
+  - Tests: existing `GuesserTurn`, `phoneViews` and `guesserLook` tests green (the look test rewritten); no word on the got-it panel (existing secrecy tests)
+
+- [ ] F91 Craft phone results and overlays
+  - Spec: UI by role and phase (Guesser phone, Drawer phone, Host controls); Game flow and state machine (Pausing); docs/design/CRAFT.md (Surfaces: Results and overlays)
+  - Depends: F89, F90
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - Reveal (`#craft-reveal`) shows "It was…" and the word in Nunito 900 on the pear band, then a `Sticker`: "+270 this turn", or "+320 for your drawing" only when above 0. The drawer gets the got-it rows on hairlines.
+    - Scoreboard (`#craft-scoreboard`) shows the big `pen` ordinal and the score, then the list with your row on a pear band.
+    - Final (`#craft-final`) shows your award on a `sticky` note with kraft tape, then rank and score, "See the gallery on the Screen", and for the host the primary Rematch card button with "Back to lobby".
+    - `HostDrawer` is a sheet with its two-tap arming states still clear (armed = the `armed` card button).
+    - `PausedOverlay` and `RematchOverlay` use a `paper` veil and Nunito countdowns on the phone and the Screen.
+  - Tests: existing `PhoneStandings`, `PausedOverlay`, `RematchOverlay`, `hostPhone` and `resultsLook` tests green (the look test rewritten)
+
+- [ ] F92 Craft Screen frame and lobby
+  - Spec: UI by role and phase (Screen, Host controls, Look and feel); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Frame, Lobby)
+  - Depends: F86
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - `ScreenDesk` puts two torn sheets with `drop-shadow-paper` on the kraft desk (no notebook border, no hard shadow). Landscape is a spread with the `sugar` mat in the gutter; portrait stacks sheet, mat, sheet. `single` is one sheet.
+    - The room code sits on kraft tape under the sheets. It is always visible, except during the Final's gallery. "Keep this device plugged in" is restyled.
+    - `PlayerChip` tabs are card tags with the player colour as a layer under the left edge (landscape) or the top edge (portrait), in turn order, a name ≥ 3.5 vh, up to 12 players.
+    - The lobby (`#craft-lobby`, Screen) shows the logo, "Join at …", the 4 Nunito code cells with the QR on a `card` with kraft tape, and How to play under a sentence-case label. The right sheet has Who's here, the hosting line, the settings line and Start, or the waiting line without the token.
+    - `StartOverlay` and `RejoinedToast` are restyled. All sizes are in vmin with the spec minimums.
+  - Tests: existing `ScreenLobby`, `screenFrame` and `RejoinedToast` tests green (frame assertions rewritten)
+
+- [ ] F93 Craft Screen host UI
+  - Spec: UI by role and phase (Host controls); Settings; Words (Custom words); docs/design/CRAFT.md (Surfaces: Host UI)
+  - Depends: F92
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The host control bar is a card-stock strip along the bottom edge; auto-hide and the keyboard shortcuts are unchanged.
+    - The `?` shortcuts overlay is a lined card.
+    - Settings, custom words and the players dialog are grained sheets with card buttons and card-stock inputs; every control and two-tap state behaves as before.
+  - Tests: existing `HostControls`, `ScreenSettings`, `CustomWords`, `PlayersDialog` and `hostLook` tests green (the look test rewritten)
+
+- [ ] F94 Craft Screen turn, landscape
+  - Spec: UI by role and phase (Screen); Guess feed and rude guesses; DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Turn, Motion)
+  - Depends: F92
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - Choosing (`#craft-choosing`, landscape) shows the drawer's large disc, the name in colour and the ring on the left sheet.
+    - The drawing (`#craft-drawing`, `-close`, `-gotit`) is the `canvas` card on the left sheet, held by kraft tape at two corners, and is the largest square that fits.
+    - The right sheet shows the Nunito clock (`red` at ≤ 10 s), round/turn, the blanks with counts, the category chip, "✏️ Mika is drawing", the feed on hairlines, the turn-1 and turn-2 caption and the drawer-reconnecting badge.
+    - The tags get ✏️ and "✓ +points" in `success`. Bubbles are grained `card` with a border in the guesser's colour, never over the drawing, at most 3 at once, for 2 s. Reactions float from the tags. "Jun got it!" is on the pear band for 2 s.
+    - `TurnFx` uses `pop`, `bubble` and `float` on the spec's timings, with the end state or `fade` under reduced motion. The paused veil is `paper`.
+  - Tests: existing `ScreenTurn` and `turnLook` tests green (feed masking, bubble cap, no word before REVEAL; the look test rewritten)
+
+- [ ] F95 Craft Screen portrait and reveal
+  - Spec: UI by role and phase (Screen); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Portrait and reveal)
+  - Depends: F94
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The portrait turn (`#craft-drawing` with `O`) puts the right sheet as a top bar over the square: timer, blanks, drawer line and the latest guess, following the spec's portrait priority (round, turn and the chip dropped). Then the horizontal `sugar` mat, the square and the tags. It fits 3:4 and 9:16.
+    - Reveal (`#craft-reveal`, both orientations) shows "It was…" and the word in Nunito 900 on the pear band, the largest text (≥ 12 vh), with `pop`. Then the "Got it" rows in corrected order, "Almost:" struck in `red` (close guesses first), the drawer line only when above 0, and "Next: Jun draws". "Nobody got it!" has no point rows.
+  - Tests: existing `ScreenTurn` reveal tests and `revealLook` green (the look test rewritten)
+
+- [ ] F96 Craft Screen scoreboard and final
+  - Spec: UI by role and phase (Screen); Scoring; docs/design/CRAFT.md (Surfaces: Scoreboard and final, Motion)
+  - Depends: F94
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The scoreboard (`#craft-scoreboard`) is one grained sheet with "Round 1 of 2 done". Rows show the rank in `pen`, the disc, the name, a `mint` bar with a 2 px `success` outline that grows in a `dot` track, the score, and ↑n in `success` / ↓n in `red`. The reorder animation is kept.
+    - The final (`#craft-final`) shows the podium as card-stock blocks in the player colours with `paper` numerals, rising 3rd, 2nd, 1st without overshoot; 4th and later on one line.
+    - The gallery is `canvas` cards with kraft tape and captions; the lightbox is a sheet with the arrow keys kept. Tonight's awards are `sticky` notes with the player colour peeking out on the left; the Tonight panel (game 2 and later) is restyled.
+    - Rematch and Back to lobby are card buttons. The rematch countdown overlay is F91's.
+  - Tests: existing `ScreenStandings`, `ScreenAwards`, `ScreenGallery` and `standingsLook` tests green (the look test rewritten)
+
+- [ ] F97 Craft admin and dev pages
+  - Spec: Admin (Admin access, Category editor, Word generation, Generation spend); docs/design/CRAFT.md (Surfaces: Admin and dev pages)
+  - Depends: F86
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - `/admin` (`Admin.tsx`, `adminUi.tsx`, `Categories.tsx`, `Generate.tsx`) takes the tokens only: `paper` and `card`, card-stock inputs, `cardButtonClass`, `soft` secondary text, no grain, no torn edges and no new flourishes. Every admin test stays green, and `bundle.test.ts` still finds nothing of `/admin` in `/` or `/play`.
+    - `/dev/bots` and `DebugOverlay` take the tokens only.
+    - `/dev/sketch` becomes `/dev/craft` (`DevCraft.tsx`) and shows only the Craft primitives, with the route test updated.
+    - `grep -rE 'paper-dots|paper-ruled|sketch-border|wobbly|index-card|sketchButtonClass|_0_var\(--color-ink\)' client/src/pages` finds nothing.
+  - Tests: existing `Admin`, `Categories`, `Generate`, `adminApi`, `DevBots` and router tests green
+
+- [ ] F98 Craft cleanup
+  - Spec: UI by role and phase (Look and feel); Tech stack and architecture (Performance budget); docs/design/CRAFT.md (Rules)
+  - Depends: F91, F93, F95, F96, F97
+  - Done when:
+    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
+    - The dead sketchbook primitives are gone: `Paper`, `SpiralRings`, `Tape`, `Stamp`, `SketchButton` and `sheet.ts` from `components/sketch/`, and the `paper-dots`, `paper-ruled`, `index-card`, `sketch-border` and `wobbly` utilities and the `ring` token from `index.css`. `Blanks`, `CountdownRing`, `CategoryChip`, `Highlight` and `InkReplay` move to `components/craft/` with their tests, and `components/sketch/` no longer exists.
+    - `grep -rE '#F8F8F3|#26282E|#2846C8|#FFE14D|#D2372C|#DCDFE6|#6F737C|paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketchButtonClass|_0_var\(--color-ink\)|color-ring' client/src` finds nothing.
+    - `BUDGET.playerCssAndFonts` is set to the measured CSS+fonts plus about 5 KB, never above 59 KB, and `npm run size` passes. The numbers go in PROGRESS and DECISIONS.
+    - `.claude/rules/client.md`, the `mobile-ux-reviewer` agent, CLAUDE.md and the README describe the Craft table look and point to `docs/design/CRAFT.md`. `SKETCHBOOK.md` and `sketchbook.html` get a first line saying they are superseded by CRAFT.md for the look and still hold the layouts.
+    - A full-game `/playtest` covers the Screen in landscape and portrait with 3 phones, through every phase including a rematch, with screenshots under `.playtest/F98/` next to the mockup's.
+    - Kim checks are queued in PROGRESS: the TV from 5 m in a lit and a dim room (kraft and cream, the cream canvas, torn edges not distracting), drawing on a budget Android with the grain and masks on screen (the pad stays smooth), iPhone Safari (torn edges, tape and stickers render), the yellow, orange and green ink on the cream canvas from the sofa, and a phone outdoors in daylight.
+  - Tests: full suite green
+
 ## Bugs
 
 - [x] B01 Pointer cursor and hover on live controls
@@ -243,6 +408,9 @@ F75 runs attended: Kim reviews and applies its spec patch before launching autop
 - Settings sheet on a keyboard-only Screen: check that Tab through the category chips scrolls the last row into view past the Screen controls (F78 review; the sheet now has extra bottom padding).
 - Screen host bar in portrait: at 810 px wide its 7 buttons wrap to two rows and, while shown (3 s after a mouse move), cover the foot of the final's gallery captions (F63; seen in the F67 playtest). Smaller buttons or one scrolling row when upright.
 - Dark sketchbook (black page, white gel pen, fluoro highlighter) for dim rooms, as in the 2026-10-31 mockups (M12 is light only).
+- Craft table variants from the 2026-11-26 Hum comparison: Lamplight (an ink-blue night table with cream cards, for dim rooms; needs a `card-ink` token and name chips) and Showtime (a pear stage, coral die-cut stickers and card-stock scoreboard tiles). M15 is light only.
+- Craft table: a single `Sheet` torn on all four edges for the Screen pages, if the straight-cut sides look too clean on a TV (M15 tears the top only).
+- Chillax (Hum's own face) instead of Patrick Hand: its ITF FFL 2.0 licence forbids subsetting and committing the files to this public repo, so CI and the Docker build would download it from Fontshare; 42.9 KB for two weights.
 - Reactions on the phone at the reveal (the server already takes them from anyone in REVEAL; F34 offers them only after a correct guess in DRAWING).
 - Screen turn effects: re-measure chips on a resize or layout flip while a bubble or reaction is up, and measure a bubble's height instead of estimating it (F34 mobile-ux nits).
 - Portrait "got it!" hides the blanks for its 2 s; on a turn where many guess right in a row, consider a second top-bar line or a shorter 1 s announcement (F34 mobile-ux nit).

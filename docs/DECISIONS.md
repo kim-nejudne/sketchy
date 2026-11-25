@@ -128,6 +128,32 @@ Mirrored from the spec's "Open questions". Until Kim says otherwise, a feature t
 
 Kim applies these to `docs/spec.md` by hand. Each gives the target section and the exact text.
 
+### 2026-11-26: Craft table look (M15)
+
+Kim compared three themes built on Hallmark's Hum theme (Lamplight, Showtime, Craft table) and picked **Craft table**. It replaces the Spiral Sketchbook's material everywhere and keeps M12's layouts and wiring. The build reference is `docs/design/CRAFT.md`, which holds the tokens, the primitives and what replaces each sketchbook one, the per-surface notes, the motion and the definition of done. The target mockup is `docs/design/craft.html`; the Figma file "Sketchy themes (Hum)", page "Craft table", holds the same frames.
+
+Kim decided:
+- Light only. Lamplight (a night table) and Showtime (a game-show stage) go to the Backlog.
+- Fonts stay Patrick Hand and Nunito 900, so the CSS+font budget isn't raised; F98 re-measures it once the sketchbook primitives are gone. Hum's own face, Chillax, is not used: its ITF FFL 2.0 licence forbids subsetting the files and committing them to this public repo.
+- The drawing canvas becomes cream (`#FCFAF4`), no longer pure white, so `CANVAS_COLOR` changes. The eraser paints it and the gallery uses it. Every drawing colour keeps its side of the 3:1 line; orange, yellow and green were already under it on white.
+- Where Hum's rules clash with the app, the app wins: emoji avatars and the emoji in copy stay, and the Host pill stays with its 👑.
+- The mockup is the target, but the app's data and the spec's rules win. Admin and dev pages take the tokens only.
+- No copy, timing, game rule or invariant changes.
+
+It supersedes the 2026-10-31 "Sketchbook look (M12)" changes 1 and 4 below, and SKETCHBOOK.md's "the drawing stays pure white". Features cite this section until Kim applies it.
+
+1. **UI by role and phase (Look and feel)**, replace the first paragraph with:
+   > Sketchy's own identity: **a craft table**. Light only: cream sheets torn from a pad (`#F8F5EC`, with a fine grain and fibre, a pale core along the torn edge and a soft paper shadow lit from the top left) laid on kraft paper (`#B08A64`), a sugar-paper mat (`#C6DFEF`), gummed kraft tape and card-stock controls with a visible edge that presses down. A warm brown-black ink (`#261D18`), a blue pen (`#13619D`), a pear highlighter (`#F0D777`), brick-red corrections (`#B63C2E`), coral stickers (`#DF695C`) and mint for growth (`#95DEAE`); each accent has one job. Words are in Patrick Hand and numbers in Nunito 900, both self-hosted. Gameplay text (timer, blanks, scores, names in lists, guesses) is never rotated; only decoration is (tape, the highlighter band, stickers). No glass and no gradient between two accents. Very large type. The drawing square is a cream canvas (`#FCFAF4`). Buzzr's layout conventions carry over: phone-first player pages, Screen sized in viewport units and legible from 5 m, one primary action per phone screen. Tokens, primitives and per-surface details are in `docs/design/CRAFT.md`; the layouts are still those of `docs/design/SKETCHBOOK.md`.
+2. **Tech stack and architecture (Performance budget)**, first bullet: replace "the measured size plus about 5 KB, set by F56 and tightened by F67 once Fredoka is gone" with "the measured size plus about 5 KB, set by F56, tightened by F67 once Fredoka was gone, and re-measured by F98 once the sketchbook primitives are gone (never above 59 KB)".
+3. **Canvas and drawing tools (Canvas model)**, first bullet: replace "**Square, 1:1, white**, on every device." with "**Square, 1:1, cream** (`CANVAS_COLOR`, `#FCFAF4`), on every device."
+4. **UI by role and phase (Screen)**: replace the bullet "The Screen is an open spiral notebook on a desk. …" with:
+   > - The Screen is a craft table: two cream sheets on kraft paper with a sugar-paper mat between them. In landscape the drawing sits on the left sheet, held by kraft tape at two corners; the right sheet is the sidebar, and the players are card tags standing outside the right edge in turn order. In portrait, during a turn, the sidebar becomes a top bar over the square and the tags run along the bottom. The room code is on a strip of kraft tape under the sheets.
+5. **UI by role and phase (Screen)**, the landscape turn sketch: replace "(square, white)" with "(square, cream)".
+6. **UI by role and phase (Guesser phone)**: replace the bullet "The guesser phone is a ruled notebook page with a red margin: …" with:
+   > - The guesser phone is a lined sheet with a margin line: wrong guesses are struck through in brick red with ✗, a close guess is circled, and this turn's points sit in the margin.
+7. **Build roadmap**: after the M14 bullet, add:
+   > - **M15 Craft table look** (F86–F98): the Craft table restyle of every page on Hallmark's Hum theme (torn cream sheets on kraft, card-stock controls, a cream canvas), phones first; layouts unchanged.
+
 ### 2026-11-01: English only (F68)
 
 This one is a patch file rather than text here: review `docs/spec-english-only.patch`, run `git apply docs/spec-english-only.patch` from `sketchy/`, delete the patch and commit (Kim checks, F68). DECISIONS 91 and 92 record what it changes.
