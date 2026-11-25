@@ -8,7 +8,7 @@ const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf
 const dockerfile = read('../Dockerfile');
 const compose = read('../deploy/compose.deploy.yaml');
 const smoke = read('./docker-smoke.sh');
-const workflow = read('../../.github/workflows/deploy-sketchy.yml');
+const workflow = read('../.github/workflows/deploy.yml');
 
 describe('data volume', () => {
   it('the image sets DATA_DIR=/data and creates /data owned by node, outside /app', () => {

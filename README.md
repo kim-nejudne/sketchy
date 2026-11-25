@@ -1,5 +1,7 @@
 # Sketchy
 
+Live at [sketchy.kimnejudne.dev](https://sketchy.kimnejudne.dev/). The case study is at [kimnejudne.dev/work/sketchy](https://kimnejudne.dev/work/sketchy/).
+
 A party drawing game for game nights. One **Screen** (a laptop on a TV, a tablet or a spare phone) shows the live drawing. The **drawer** draws a secret word on their phone, and everyone else types guesses on theirs. Faster correct guesses score more, corrected for each phone's network latency.
 
 One Node process runs Express and Socket.IO (the main namespace and `/ink`, for the drawing) and serves the built React client. Rooms live in memory. The word **categories** live in one JSON file on a data volume, and whoever runs the server edits them in a password-protected admin at `/admin`. The admin can also draft new categories with the Claude API, under a monthly spend cap. There are no player accounts, no database server and no analytics. The spec is `docs/spec.md`, and every decision it left open is in `docs/DECISIONS.md`.
@@ -81,11 +83,11 @@ Sketchy runs on Kim's DigitalOcean droplet at **https://sketchy.kimnejudne.dev**
 
 The droplet's root setup (the directory, `.env`, the vhost and the certificate) was done in the bootstrap on 2026-10-30. `deploy/nginx/sketchy.conf` and `deploy/nginx/sketchy-bootstrap.conf` are the live files; keep them in step with the box.
 
-Two placeholders run through these steps, and neither is recorded in this repository. `$DEPLOY_HOST` is the droplet as `user@host` (the `deploy` user, never root, except where a step says so), for ssh and scp. `$DROPLET_IP` is its IPv4 address, for DNS. Run every command from `sketchy/`.
+Two placeholders run through these steps, and neither is recorded in this repository. `$DEPLOY_HOST` is the droplet as `user@host` (the `deploy` user, never root, except where a step says so), for ssh and scp. `$DROPLET_IP` is its IPv4 address, for DNS. Run every command from the repository root.
 
 > **A deploy ends every live game.** Rooms live in memory, so a restart drops them, and every connected device shows "This game has ended". Deploy when no game is running. The push-to-deploy workflow waits for this (below).
 
-**A push to `main` that touches `sketchy/` deploys it.** Markdown, `docs/` and `.claude/` changes don't count. The workflow is `.github/workflows/deploy-sketchy.yml` in the portfolio:
+**A push to `main` deploys it.** Markdown, `docs/` and `.claude/` changes don't count. The workflow is `.github/workflows/deploy.yml`:
 
 1. `checks`: typecheck, lint, format check and tests run on the runner.
 2. `droplet`: `scripts/docker-smoke.sh sketchy:<tag>` builds the image and smoke-tests it there, with `TRUST_PROXY`, `NODE_OPTIONS`, `DATA_DIR`, the data volume, `mem_limit` and the port read from the compose file; a second start on the same volume must keep an edited store. The tag is the last commit that changed shipped code under `sketchy/`, not the repository HEAD.
@@ -97,7 +99,7 @@ Two placeholders run through these steps, and neither is recorded in this reposi
 A Screen left open on a TV keeps its socket, so the wait can fail with no game running. In that case:
 
 ```sh
-gh workflow run deploy-sketchy.yml -f force=true   # ends any live games
+gh workflow run deploy.yml -f force=true   # ends any live games
 ```
 
 The steps below are the same release done by hand: the break-glass path for when Actions is what's broken.
@@ -142,7 +144,7 @@ Earlier images stay on the box. The push-button way re-points `IMAGE_TAG` throug
 
 ```sh
 ssh $DEPLOY_HOST 'docker images sketchy'                     # known tags
-gh workflow run deploy-sketchy.yml -f tag=<good-tag>
+gh workflow run deploy.yml -f tag=<good-tag>
 ```
 
 Or by hand:

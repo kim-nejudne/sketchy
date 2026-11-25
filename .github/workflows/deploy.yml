@@ -1,20 +1,20 @@
 # Push-to-deploy for sketchy.kimnejudne.dev.
 #
-# Modelled on deploy-buzzer.yml, with Sketchy's own container, port (3006), stack directory
-# (/opt/sketchy) and image (sketchy:<tag>). It is the routine deploy in `sketchy/README.md`
+# Modelled on Buzzr's deploy workflow, with Sketchy's own container, port (3006), stack directory
+# (/opt/sketchy) and image (sketchy:<tag>). It is the routine deploy in `README.md`
 # run by a machine instead of a person: the checks run on the runner, the image is built and
 # smoke-tested there (`scripts/docker-smoke.sh`), shipped with `docker save | ssh docker load`,
 # and one script on the box re-points IMAGE_TAG, restarts the container and waits for /healthz,
 # rolling back if it never answers. The droplet builds nothing.
 #
 # The job names (`checks`, `droplet`), the step names and the "ABORT: N live connection(s) after
-# 10 min" line are matched by sketchy/scripts/autopilot.sh; keep them.
+# 10 min" line are matched by scripts/autopilot.sh; keep them.
 #
 # ## Live games
 #
 # Rooms live in memory, so a restart ends every game in progress. Before the restart the box
 # counts established connections to 127.0.0.1:3006. nginx keeps no upstream keepalive
-# (sketchy/deploy/nginx/sketchy.conf), so every one of them is a live Socket.IO WebSocket (both
+# (deploy/nginx/sketchy.conf), so every one of them is a live Socket.IO WebSocket (both
 # namespaces, `/` and `/ink`, share it). The deploy waits up to ten minutes for that count to
 # reach zero and fails, touching nothing, if it does not. A Screen left open on a TV keeps its
 # socket, so `workflow_dispatch` with `force=true` deploys anyway. The image is already on the
@@ -34,11 +34,12 @@ on:
     branches: [main]
     # Docs, the roadmap and the Claude Code setup do not ship in the image.
     paths:
-      - "sketchy/**"
-      - "!sketchy/**/*.md"
-      - "!sketchy/docs/**"
-      - "!sketchy/.claude/**"
-      - ".github/workflows/deploy-sketchy.yml"
+      - '**'
+      - '!**/*.md'
+      - '!docs/**'
+      - '!.claude/**'
+      - '!.github/**'
+      - '.github/workflows/deploy.yml'
   workflow_dispatch:
     inputs:
       tag:
@@ -46,7 +47,7 @@ on:
           Existing sketchy:<tag> on the box to re-point IMAGE_TAG to (a rollback). Leave empty
           to build and deploy HEAD.
         required: false
-        default: ""
+        default: ''
       force:
         description: Restart even if games are live (ends them).
         type: boolean
@@ -74,14 +75,12 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: sketchy
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
           cache: npm
-          cache-dependency-path: sketchy/package-lock.json
       - name: install
         run: npm ci
       - name: typecheck
@@ -105,9 +104,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0 # the tag is a `git log -- sketchy`, which needs history
+          fetch-depth: 0 # the tag is a `git log`, which needs history
 
-      # The tag names the last commit that changed shipped code under sketchy/, not the
+      # The tag names the last commit that changed shipped code, not the
       # repository HEAD. The exclusions match the paths filter above, so a tag always points at
       # a commit the image was really built from. (`*` crosses `/` in a pathspec.)
       - name: resolve tag
@@ -119,7 +118,7 @@ jobs:
             [[ "$TAG_INPUT" =~ ^[0-9a-f]{7,12}$ ]] || { echo "tag must be a short sha, got '$TAG_INPUT'"; exit 1; }
             tag="$TAG_INPUT"; mode=repoint
           else
-            tag="$(git log -1 --format=%h -- sketchy ':!sketchy/*.md' ':!sketchy/docs' ':!sketchy/.claude')"; mode=build
+            tag="$(git log -1 --format=%h -- . ':!*.md' ':!docs' ':!.claude' ':!.github')"; mode=build
           fi
           echo "tag=$tag  mode=$mode"
           { echo "tag=$tag"; echo "mode=$mode"; } >> "$GITHUB_OUTPUT"
@@ -154,9 +153,7 @@ jobs:
         with:
           node-version-file: .node-version
           cache: npm
-          cache-dependency-path: sketchy/package-lock.json
       - name: install
-        working-directory: sketchy
         run: npm ci
 
       # Builds sketchy:<tag> and runs it with the droplet's own settings, read from
@@ -165,7 +162,6 @@ jobs:
       # The image it tested is the image that ships.
       - name: build and smoke-test the image
         if: steps.tag.outputs.mode == 'build'
-        working-directory: sketchy
         env:
           TAG: ${{ steps.tag.outputs.tag }}
         run: scripts/docker-smoke.sh "sketchy:$TAG"
@@ -177,7 +173,7 @@ jobs:
         run: |
           docker save "sketchy:$TAG" | gzip -1 | ssh droplet 'gunzip | docker load'
           ssh droplet "docker image inspect sketchy:$TAG --format 'on the box: {{.RepoTags}} {{.Size}} bytes'"
-          scp -q sketchy/deploy/compose.deploy.yaml droplet:/opt/sketchy/compose.yaml
+          scp -q deploy/compose.deploy.yaml droplet:/opt/sketchy/compose.yaml
 
       # Everything that mutates the box happens in this one script: wait for the rooms to
       # empty, re-point, restart, gate, roll back if needed. The previous image stays on the box
@@ -274,5 +270,4 @@ jobs:
       # /play fallback, a room (swept after 3 h idle), the dev word route closed, and real
       # WebSockets on both namespaces through the vhost's upgrade.
       - name: smoke
-        working-directory: sketchy
         run: npm run smoke -- https://sketchy.kimnejudne.dev
