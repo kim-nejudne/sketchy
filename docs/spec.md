@@ -156,7 +156,7 @@ The Socket.IO server sets `pingInterval: 5000` and `pingTimeout: 5000`, so a pho
 
 ### Performance budget
 
-- `/play` and `/` together ship ≤ 120 KB of gzipped JavaScript and ≤ the CSS+font budget in `BUDGET.playerCssAndFonts` (`scripts/bundle.ts`): the measured size plus about 5 KB, set by F56 and tightened by F67 once Fredoka is gone. The Screen page, Howler, `qrcode.react`, the gallery and DevBots are separate lazy chunks that the player page never loads. The client doesn't bundle zod; schemas are checked on the server.
+- `/play` and `/` together ship ≤ 120 KB of gzipped JavaScript and ≤ the CSS+font budget in `BUDGET.playerCssAndFonts` (`scripts/bundle.ts`): the measured size plus about 5 KB, set by F56, tightened by F67 once Fredoka was gone, and re-measured by F98 once the sketchbook primitives are gone (never above 59 KB). The Screen page, Howler, `qrcode.react`, the gallery and DevBots are separate lazy chunks that the player page never loads. The client doesn't bundle zod; schemas are checked on the server.
 - Fonts: two faces (Patrick Hand, Nunito 900), each one Latin subset weight, `font-display: swap`, preloaded.
 - Socket.IO clients use `transports: ['websocket']` and fall back to polling only if the WebSocket fails.
 - Target: from QR scan to a usable name field in ≤ 5 s, and to the lobby in ≤ 15 s including typing a name, on a budget Android over mobile data (or Chrome DevTools "Slow 4G" with 4× CPU slowdown). A bundle-size test in CI fails the build when the budget is exceeded.
@@ -708,7 +708,7 @@ Measure it with the `?debug=1` overlay (see Test plan) and a slow-motion video c
 
 ### Canvas model
 
-- **Square, 1:1, white**, on every device. A square fits the full width of a portrait phone and the full height of a landscape TV, and keeps the drawer's picture identical everywhere. **[default]**
+- **Square, 1:1, cream** (`CANVAS_COLOR`, `#FCFAF4`), on every device. A square fits the full width of a portrait phone and the full height of a landscape TV, and keeps the drawer's picture identical everywhere. **[default]**
 - Each device sizes the canvas to the **largest square that fits its drawing area** and letterboxes the rest (the Screen puts its sidebar or info strip in that space; see Screen).
 - The backing store is sized in device pixels (`size × devicePixelRatio`, capped at 2048 px) so lines stay sharp on a TV and on a retina tablet. Grid units scale by `canvasPx / 1024`.
 - Coordinates are always normalised grid units (Ops and encoding). Nothing about the drawer's screen size reaches the server.
@@ -982,7 +982,7 @@ Why `t` is measured from the server's turn start for everyone: guessers watch th
 
 ### Look and feel
 
-Sketchy's own identity: **a spiral sketchbook** left open on the coffee table. Light only: dot-grid and ruled paper (`#F8F8F3`), graphite ink (`#26282E`), a blue ballpoint (`#2846C8`), a yellow highlighter (`#FFE14D`), red-pen corrections (`#D2372C`), masking tape and spiral rings. Words are in Patrick Hand and numbers in Nunito 900, both self-hosted. Gameplay text (timer, blanks, scores, names in lists, guesses) is never rotated; only decoration is (tape, the highlighter swash). There are no gradient fills, glass or blur. Very large type. The drawing square stays pure white. Buzzr's layout conventions carry over: phone-first player pages, Screen sized in viewport units and legible from 5 m, one primary action per phone screen. Tokens, primitives and per-surface details are in `docs/design/SKETCHBOOK.md`.
+Sketchy's own identity: **a craft table**. Light only: cream sheets torn from a pad (`#F8F5EC`, with a fine grain and fibre, a pale core along the torn edge and a soft paper shadow lit from the top left) laid on kraft paper (`#B08A64`), a sugar-paper mat (`#C6DFEF`), gummed kraft tape and card-stock controls with a visible edge that presses down. A warm brown-black ink (`#261D18`), a blue pen (`#13619D`), a pear highlighter (`#F0D777`), brick-red corrections (`#B63C2E`), coral stickers (`#DF695C`) and mint for growth (`#95DEAE`); each accent has one job. Words are in Patrick Hand and numbers in Nunito 900, both self-hosted. Gameplay text (timer, blanks, scores, names in lists, guesses) is never rotated; only decoration is (tape, the highlighter band, stickers). No glass and no gradient between two accents. Very large type. The drawing square is a cream canvas (`#FCFAF4`). Buzzr's layout conventions carry over: phone-first player pages, Screen sized in viewport units and legible from 5 m, one primary action per phone screen. Tokens, primitives and per-surface details are in `docs/design/CRAFT.md`; the layouts are still those of `docs/design/SKETCHBOOK.md`.
 
 Each player gets a colour from a 12-colour player palette (distinct from the 8 drawing colours, each ≥ 4.5:1 on the paper colour), used on their phone and wherever their name appears on the Screen.
 
@@ -1022,7 +1022,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 - **Landscape** (width/height ≥ 1.2: TV, laptop, landscape tablet or phone): the square takes the full height on the left; a sidebar on the right (at least 28% of the width) holds the timer, blanks, players and feed.
 - **Portrait** (≤ 0.85: portrait tablet or propped-up phone): a top bar with the timer and blanks, the full-width square, then a players strip and the feed underneath.
 - **In between** (near-square): the landscape layout with the minimum sidebar width; no separate layout or acceptance item.
-- The Screen is an open spiral notebook on a desk. In landscape it is a spread: the drawing is taped onto the left page, the right page is the sidebar, and the players are index tabs standing outside the right edge in turn order. In portrait, during a turn, the sidebar becomes a top bar over the square and the tabs run along the bottom. The room code is on a strip of tape under the notebook.
+- The Screen is a craft table: two cream sheets on kraft paper with a sugar-paper mat between them. In landscape the drawing sits on the left sheet, held by kraft tape at two corners; the right sheet is the sidebar, and the players are card tags standing outside the right edge in turn order. In portrait, during a turn, the sidebar becomes a top bar over the square and the tags run along the bottom. The room code is on a strip of kraft tape under the sheets.
 - Text sizes use `vmin`, with minimums so that names stay ≥ 3.5 vh on a TV. The room-code strip along the bottom is always visible (except during FINAL's gallery).
 
 **Lobby (landscape)**
@@ -1064,7 +1064,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 │ │                                    │   ✏️ Mika is drawing    │
 │ │                                    │  ───────────────────    │
 │ │          live drawing              │   ✏️ Mika               │
-│ │          (square, white)           │   ✓ Jun        +270     │
+│ │          (square, cream)           │   ✓ Jun        +270     │
 │ │                                    │   ✓ Ana        +225     │
 │ │                                    │     Bea   💬 parasol    │
 │ │                                    │     Carlo               │
@@ -1237,7 +1237,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 - The guess box sits near the **top**, so the on-screen keyboard never covers it. It keeps focus after each send (keyboard stays up). `autocomplete="off"`, `autocorrect="off"`, `autocapitalize="off"`, `spellcheck="false"`, `enterkeyhint="send"`.
 - There is no drawing on the phone, on purpose: everyone looks up at the Screen.
 - The category chip ("🍔 Food", or "Custom") sits under the blanks from DRAWING through REVEAL, as on the Screen. It fits at 320 px without pushing the blanks off their line.
-- The guesser phone is a ruled notebook page with a red margin: wrong guesses are struck through in red pen with ✗, a close guess is circled, and this turn's points sit in the margin.
+- The guesser phone is a lined sheet with a margin line: wrong guesses are struck through in brick red with ✗, a close guess is circled, and this turn's points sit in the margin.
 - **After a correct guess**: green panel "✓ You got it! +270", without the word, then the reaction buttons.
 - During CHOOSING, DRAWING and REVEAL the phone shows this turn's points ("+270 this turn"), never a rank.
 - **Reveal**: the word and this turn's points. **Scoreboard**: rank and score. **Final**: the player's award first ("⚡ Speed Demon: fastest guess of the night"), then final rank and score and "See the gallery on the Screen".
@@ -1457,6 +1457,7 @@ The roadmap lives in `docs/ROADMAP.md`, in Buzzr's entry format, driven by `road
 - **M12 Sketchbook look** (F56–F67): the light spiral-sketchbook restyle of every page, phones first.
 - **M13 English only** (F68–F74): one English copy table, English-only packs with US and UK alternates, and an English spicy pack.
 - **M14 Admin and categories** (F75–F85): the landing tagline, a category store on a data volume, the lobby category picker (replacing Spicy), the category chip during the turn, and the admin at `/admin` with an editor, export and import, LLM drafts and a monthly spend cap.
+- **M15 Craft table look** (F86–F98): the Craft table restyle of every page on Hallmark's Hum theme (torn cream sheets on kraft, card-stock controls, a cream canvas), phones first; layouts unchanged.
 
 ## Test plan
 
