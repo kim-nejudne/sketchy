@@ -21,7 +21,8 @@
 # Test hooks (environment; unset in a real run): AUTOPILOT_SESSION_TIMEOUT (default 3h),
 # AUTOPILOT_LIVE_URL (default https://sketchy.kimnejudne.dev), AUTOPILOT_WAIT_DIVISOR (default 1;
 # divides every fixed wait, backoff and poll interval, but not the wait for a usage-limit
-# reset), AUTOPILOT_PLAIN=1 (no pinned status area). XDG_CACHE_HOME moves the logs and lock.
+# reset), AUTOPILOT_RESULT_GRACE (default 60; seconds a session may take to exit after its
+# result event), AUTOPILOT_PLAIN=1 (no pinned status area). XDG_CACHE_HOME moves the logs and lock.
 
 set -Eeuo pipefail
 shopt -s extglob
@@ -35,6 +36,7 @@ MAX_ATTEMPTS=3
 MAX_SESSIONS=150
 MAX_GIVEUPS_IN_A_ROW=3
 SESSION_TIMEOUT=${AUTOPILOT_SESSION_TIMEOUT:-3h}
+RESULT_GRACE=${AUTOPILOT_RESULT_GRACE:-60}
 LIVE_URL=${AUTOPILOT_LIVE_URL:-'https://sketchy.kimnejudne.dev'}
 WAIT_DIVISOR=${AUTOPILOT_WAIT_DIVISOR:-1}
 WORKFLOW='deploy.yml'
@@ -67,6 +69,10 @@ done
 }
 [[ $WAIT_DIVISOR =~ ^[1-9][0-9]*$ ]] || {
   echo "AUTOPILOT_WAIT_DIVISOR needs a positive number" >&2
+  exit 2
+}
+[[ $RESULT_GRACE =~ ^[0-9]+$ ]] || {
+  echo "AUTOPILOT_RESULT_GRACE needs a number of seconds" >&2
   exit 2
 }
 
@@ -650,10 +656,16 @@ kim_checks() {
 }
 dirty() { [[ -n $(git status --porcelain --untracked-files=all -- .) ]]; }
 
-# Kill dev servers (3000, 5173) left behind by an earlier session, only if they run from this repo.
+# Kill dev servers left behind by a session, only if they run from this repo: the listeners on
+# 3000 and 5173, and the npm run dev, concurrently, tsx and vite processes above them. Anchored,
+# so a claude whose prompt mentions npm run dev never matches.
+DEV_RE='^npm run dev( |$)|^[^ ]*node [^ ]*/node_modules/\.bin/(concurrently|tsx|vite)( |$)'
 kill_strays() {
   local pid cwd
-  for pid in $(ss -ltnpH '( sport = :3000 or sport = :5173 )' 2>/dev/null | grep -o 'pid=[0-9]*' | cut -d= -f2 | sort -u); do
+  for pid in $({
+    ss -ltnpH '( sport = :3000 or sport = :5173 )' 2>/dev/null | grep -o 'pid=[0-9]*' | cut -d= -f2
+    pgrep -f "$DEV_RE"
+  } | sort -u); do
     cwd=$(readlink "/proc/$pid/cwd" 2>/dev/null || true)
     if [[ $cwd == "$SKETCHY" || $cwd == "$SKETCHY"/* ]]; then
       kill "$pid" 2>/dev/null || true
@@ -808,10 +820,16 @@ session_reader() {
 # the traps at once instead of after the session (bash defers traps during a foreground job).
 # timeout leads a process group of its own, which the terminal's Ctrl-C never reaches, so
 # stop_session signals that group. The session gets neither the lock (fd 9) nor the UI (fd 3).
-SESSION_PIPE=''
+# It loads no MCP servers: it uses none, and a claude.ai connector that wants a sign-in would
+# open a browser tab every session.
+# A session that does not exit after its result event (it still waits on the dev server it
+# started for /playtest) is ended by result_watcher. It still counts by that result: the feature
+# loop judges by the commit and the roadmap mark, session_blocker by result_is_error, so the
+# nonzero exit code alone never turns a committed feature into a failed attempt.
+SESSION_PIPE='' WATCHER=''
 run_session() {
   local label=$1 prompt=$2 jsonl="$RUN/$1.jsonl" err="$RUN/$1.err"
-  rm -f "$STATE"/result_* "$STATE/rc" "$STATE/no_skill" "$STATE/rl" "$STATE/session_pid"
+  rm -f "$STATE"/result_* "$STATE/rc" "$STATE/no_skill" "$STATE/rl" "$STATE/session_pid" "$STATE/reaped"
   TOOLS=0 EDITS=0 LAST='starting session'
   SESSION_START=$(date +%s)
   kill_strays
@@ -822,6 +840,7 @@ run_session() {
       timeout --kill-after=60 "$SESSION_TIMEOUT" claude -p "$prompt" \
       --output-format stream-json --verbose \
       --dangerously-skip-permissions \
+      --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
       --disallowedTools "${DISALLOWED[@]}" \
       --append-system-prompt "$UNATTENDED_RULES" \
       </dev/null 2>"$err" 3>&- 9>&- &
@@ -830,9 +849,15 @@ run_session() {
     echo "$rc" >"$STATE/rc"
   } | tee -a "$jsonl" | jq -R -r --unbuffered "$JQ_FILTER" 2>>"$err" | session_reader &
   SESSION_PIPE=$!
+  # Started after the pipeline, so it holds none of its pipes; it exits when the pipeline does.
+  result_watcher </dev/null >/dev/null 2>&1 3>/dev/null 9>&- &
+  WATCHER=$!
   wait || true
-  SESSION_PIPE=''
+  SESSION_PIPE='' WATCHER=''
   rm -f "$STATE/session_pid"
+  if [[ -f $STATE/reaped ]]; then
+    log warn "  session did not exit ${RESULT_GRACE}s after its result: $(paste -sd' ' "$STATE/reaped")"
+  fi
   SESSION_RC=$(cat "$STATE/rc" 2>/dev/null || echo 1)
   SESSION_COST=$(cat "$STATE/result_cost" 2>/dev/null || echo 0)
   TOTAL_COST=$(awk -v a="$TOTAL_COST" -v b="$SESSION_COST" 'BEGIN { printf "%.4f", a + b }')
@@ -845,9 +870,41 @@ run_session() {
   kill_strays
 }
 
-# Ctrl-C, SIGTERM or SIGHUP mid-session: end the session's process group, then its pipeline.
+# Beside each session (run_session starts it): once the result event is in, give the session
+# RESULT_GRACE seconds to exit. Then stop the dev servers it left (they keep it running), give
+# it 30 s more, and end it as stop_session does. Exits as soon as the pipeline or the script does.
+result_watcher() {
+  set +e
+  UI_TTY=0
+  until [[ -f $STATE/result_subtype ]]; do
+    watch_wait 1 || return 0
+  done
+  watch_wait "$RESULT_GRACE" || return 0
+  echo 'stopped its dev servers' >"$STATE/reaped"
+  kill_strays
+  watch_wait "$(secs 30)" || return 0
+  echo 'ended the session' >>"$STATE/reaped"
+  stop_session
+}
+
+# watch_wait N: N seconds, checked every second; returns 1 as soon as the session's pipeline or
+# the script itself (still $$ in the watcher's subshell) is gone.
+watch_wait() {
+  local i
+  for ((i = 0; i <= $1; i++)); do
+    ((i == 0)) || sleep 1
+    kill -0 "$SESSION_PIPE" 2>/dev/null && kill -0 $$ 2>/dev/null || return 1
+  done
+}
+
+# Ctrl-C, SIGTERM or SIGHUP mid-session: end the watcher, the session's process group, then its
+# pipeline.
 stop_session() {
   local pid i
+  # The watcher's own copy of WATCHER is empty: it is set only after the watcher started.
+  if [[ -n $WATCHER ]]; then
+    kill "$WATCHER" 2>/dev/null || true
+  fi
   pid=$(cat "$STATE/session_pid" 2>/dev/null) || return 0
   if kill -0 "$pid" 2>/dev/null; then
     log warn "Stopping the running claude session…"
@@ -1005,7 +1062,7 @@ ui_setup
 log info "Sketchy autopilot · logs in $RUN"
 ((DRY_RUN)) && log warn "Dry run: nothing is built, pushed or deployed."
 
-for tool in claude node npm git gh jq curl ss timeout; do
+for tool in claude node npm git gh jq curl ss pgrep timeout; do
   command -v "$tool" >/dev/null || die "missing tool: $tool"
 done
 gh auth status >/dev/null 2>&1 || die "gh is not logged in (gh auth login)"
