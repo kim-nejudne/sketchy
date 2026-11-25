@@ -54,7 +54,7 @@ echo "ok   $COMPOSE: 127.0.0.1:3006 -> 3000, mem_limit $MEM_LIMIT, ./data mounte
 echo "== build $TAG"
 docker build -q -t "$TAG" . >/dev/null
 
-# The deploy's own step (deploy-sketchy.yml): Docker creates the folder, a root container of this
+# The deploy's own step (deploy.yml): Docker creates the folder, a root container of this
 # image hands it to uid 1000, the image's `node` user.
 docker run --rm --user 0 --entrypoint chown -v "$VOLUME:/data" "$TAG" 1000:1000 /data
 [ "$(docker run --rm -v "$VOLUME:/data" "$TAG" stat -c %u /data)" = 1000 ] ||
