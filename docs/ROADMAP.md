@@ -252,17 +252,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F90 Craft guesser phone
 
-- [ ] F91 Craft phone results and overlays
-  - Spec: UI by role and phase (Guesser phone, Drawer phone, Host controls); Game flow and state machine (Pausing); docs/design/CRAFT.md (Surfaces: Results and overlays)
-  - Depends: F89, F90
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - Reveal (`#craft-reveal`) shows "It was…" and the word in Nunito 900 on the pear band, then a `Sticker`: "+270 this turn", or "+320 for your drawing" only when above 0. The drawer gets the got-it rows on hairlines.
-    - Scoreboard (`#craft-scoreboard`) shows the big `pen` ordinal and the score, then the list with your row on a pear band.
-    - Final (`#craft-final`) shows your award on a `sticky` note with kraft tape, then rank and score, "See the gallery on the Screen", and for the host the primary Rematch card button with "Back to lobby".
-    - `HostDrawer` is a sheet with its two-tap arming states still clear (armed = the `armed` card button).
-    - `PausedOverlay` and `RematchOverlay` use a `paper` veil and Nunito countdowns on the phone and the Screen.
-  - Tests: existing `PhoneStandings`, `PausedOverlay`, `RematchOverlay`, `hostPhone` and `resultsLook` tests green (the look test rewritten)
+- [x] F91 Craft phone results and overlays
 
 - [ ] F92 Craft Screen frame and lobby
   - Spec: UI by role and phase (Screen, Host controls, Look and feel); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Frame, Lobby)

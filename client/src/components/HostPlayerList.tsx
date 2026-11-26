@@ -5,29 +5,29 @@ import { CONFIRM_MS, twoTap, type ArmedTarget } from '../lib/hostKeys.js';
 import { useHostSender } from '../lib/hostSend.js';
 import type { GameSocket } from '../lib/socket.js';
 import { Avatar } from './Avatar.js';
+import { CARD_PRESS } from './craft/CardButton.js';
 
 const SIZES = {
   phone: {
     list: 'gap-2 text-lg',
     name: 'text-lg',
     avatar: '1.75rem',
-    button: 'min-h-11 min-w-11 rounded-[12px_4px_12px_4px] border-2 px-3 py-1 text-lg',
+    button: 'mb-1 min-h-11 min-w-11 px-3 py-1 text-lg',
     status: 'text-base',
   },
   screen: {
     list: 'gap-[1.5vmin] text-[max(3vmin,16px)]',
     name: 'text-[max(3.2vmin,18px)]',
     avatar: 'max(5vmin, 32px)',
-    button:
-      'min-h-11 min-w-11 rounded-[1.5vmin_0.5vmin_1.5vmin_0.5vmin] border-2 px-[2.5vmin] py-[1vmin] text-[max(2.6vmin,16px)]',
+    button: 'mb-1 min-h-11 min-w-11 px-[2.5vmin] py-[1vmin] text-[max(2.6vmin,16px)]',
     status: 'text-[max(2.8vmin,16px)]',
   },
 } as const;
 
-/** Hand-bordered paper buttons (F61), on the Host sheet and the host's dot-grid sheets (F63).
- * Armed ("Remove Jun?") is red pen. */
-const BUTTON = 'border-ink bg-paper text-ink';
-const ARMED = 'border-ink bg-red text-paper';
+/** Card stock that presses down (F91), on the Host sheet and the host's sheets. Armed ("Remove
+ * Jun?") is brick-red card stock. */
+const BUTTON = `${CARD_PRESS} text-ink`;
+const ARMED = `${CARD_PRESS} card-stock-armed`;
 
 /**
  * The host's players list (Host controls), on the token Screen and the crown phone: each player

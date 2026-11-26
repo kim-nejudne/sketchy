@@ -19,6 +19,13 @@ const SIZES = {
 } as const;
 
 /**
+ * Card stock that presses like a card button, for a control that is `aria-disabled` rather than
+ * `disabled` (the feed toggle, Kick, Give crown): add the variant and size.
+ */
+export const CARD_PRESS =
+  'card-stock transition-[translate,box-shadow] duration-120 ease-snap active:[--stock-e:1px] motion-safe:active:translate-y-[3px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
+
+/**
  * The card button's classes, for a `<button>` that can't be a `CardButton`. The same variants and
  * sizes as the sketch button's, so callers swap the import. A press flattens the 4 px edge to 1 px
  * always, and moves the card down 3 px only under `motion-safe`; no spring.

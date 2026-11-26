@@ -4,6 +4,12 @@ import type { Translate } from '../lib/copy.js';
 import { countdownDigit, pauseLine } from '../lib/pause.js';
 import { useCountdown } from '../lib/useCountdown.js';
 
+/**
+ * The phone's veil: it covers the sheet it sits on, so it takes the sheet's torn top (the same
+ * mask on the same box) and the kraft still shows through the tear.
+ */
+export const PHONE_VEIL = 'z-20 bg-paper/95 torn-top rounded-b-lg';
+
 interface Props {
   view: View;
   /** `performance.now()` when `view` arrived, for the local 3-2-1. */
@@ -33,9 +39,10 @@ export function PausedOverlay({ view, receivedAt, variant, t }: Props) {
     <div
       role="status"
       aria-live="polite"
-      // A paper veil, never dark (Sketchbook Results: overlays); the Screen's lets the drawing show.
+      // A paper veil, never dark (Craft Results and overlays); the Screen's lets the drawing show.
+      // On the phone it lies on the sheet, torn along the same edge (`PHONE_VEIL`).
       className={`absolute inset-0 grid place-items-center p-6 text-center font-hand text-ink ${
-        screen ? 'pointer-events-none z-10 bg-paper/80' : 'z-20 bg-paper/95'
+        screen ? 'pointer-events-none z-10 bg-paper/80' : PHONE_VEIL
       }`}
     >
       {countdown === null ? (

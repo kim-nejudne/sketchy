@@ -198,7 +198,7 @@ describe('the custom words sheet (F63)', () => {
 });
 
 describe('the players sheet (F63)', () => {
-  it('is a dot-grid sheet with a hard shadow on a paper veil, Close a sketch button', () => {
+  it('is a dot-grid sheet with a hard shadow on a paper veil, Close a sketch button, its list card stock (F91)', () => {
     const html = renderToStaticMarkup(
       <PlayersDialog
         players={[player('a', 'Mika', true), player('b', 'Jun')]}
@@ -213,7 +213,8 @@ describe('the players sheet (F63)', () => {
       /data-sheet="players" class="[^"]*border-ink bg-paper paper-dots[^"]*shadow-\[0\.8vmin_1vmin_0_var\(--color-ink\)\]/,
     );
     expect(buttonClass(html, 'Close')).toMatch(/sketch-border.*bg-hl/);
-    expect(buttonClass(html, 'Give host crown')).toContain('border-ink bg-paper');
+    // HostPlayerList is shared with the phone's Host sheet, which F91 moved to card stock.
+    expect(buttonClass(html, 'Give host crown')).toMatch(/card-stock .*text-ink/);
   });
 });
 

@@ -3,6 +3,7 @@ import type { View } from '../../../shared/types.js';
 import type { Translate } from '../lib/copy.js';
 import { countdownDigit } from '../lib/pause.js';
 import { useCountdown } from '../lib/useCountdown.js';
+import { PHONE_VEIL } from './PausedOverlay.js';
 import { NameInColour } from './phone/NameInColour.js';
 
 interface Props {
@@ -30,9 +31,9 @@ export function RematchOverlay({ view, receivedAt, variant, t }: Props) {
     <div
       role="status"
       aria-live="polite"
-      // A paper veil, never dark (Sketchbook Results: overlays).
+      // A paper veil, never dark (Craft Results and overlays). On the phone it is torn as the sheet.
       className={`absolute inset-0 grid place-items-center p-6 text-center font-hand text-ink ${
-        screen ? 'pointer-events-none z-10 bg-paper/95' : 'z-20 bg-paper/95'
+        screen ? 'pointer-events-none z-10 bg-paper/95' : PHONE_VEIL
       }`}
     >
       <div className="flex flex-col items-center gap-[1vmin]">

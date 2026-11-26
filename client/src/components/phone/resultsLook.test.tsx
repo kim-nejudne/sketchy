@@ -1,5 +1,6 @@
-// F61: the Sketchbook look of the phone's results (reveal, scoreboard, final), the Host sheet and
-// the paused / rematch veils. Behaviour stays pinned by phoneViews, hostPhone and the overlay tests.
+// F91 (was F61): the Craft table look of the phone's results (reveal, scoreboard, final), the Host
+// sheet and the paused / rematch veils. Behaviour stays pinned by phoneViews, hostPhone and the
+// overlay tests.
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -9,7 +10,7 @@ import { t } from '../../lib/copy.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { PausedOverlay } from '../PausedOverlay.js';
 import { RematchOverlay } from '../RematchOverlay.js';
-import { sketchButtonClass } from '../sketch/SketchButton.js';
+import { cardButtonClass } from '../craft/CardButton.js';
 import { DrawerSheet } from './HostDrawer.js';
 import { PhoneStandings } from './PhoneStandings.js';
 
@@ -96,7 +97,7 @@ const render = (v: PlayerView, withSocket = false) =>
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
 
 describe('the reveal', () => {
-  it('writes "It was…", then the word in Nunito 900 at 52 px on the highlighter', () => {
+  it('writes "It was…", then the word in Nunito 900 at 52 px on the pear band', () => {
     const html = render(view('REVEAL', 'jun', { mePoints: 270 }));
     expect(html.indexOf('It was…')).toBeLessThan(html.indexOf(WORD));
     expect(html).toMatch(/data-reveal-word="true" class="[^"]*font-num[^"]*font-black[^"]*"/);
@@ -111,32 +112,35 @@ describe('the reveal', () => {
     expect(render(long)).toContain('font-size:min(30px, 14vw)');
   });
 
-  it('stamps a guesser’s points in red: "+270" over "this turn"', () => {
+  it('puts a guesser’s points on a big coral sticker: "+270" over "this turn"', () => {
     const html = render(view('REVEAL', 'jun', { mePoints: 270 }));
     expect(html).toMatch(
-      /data-stamp="true" class="[^"]*border-red[^"]*text-\[44px\][^"]*">\+270<small[^>]*>this turn<\/small>/,
+      /data-sticker="true" class="[^"]*-rotate-4[^"]*var\(--color-coral\)[^"]*text-\[44px\][^"]*"><span>\+270<\/span><small[^>]*>this turn<\/small>/,
     );
+    expect(html).not.toContain('data-stamp');
     // Screen readers hear the line whole.
     expect(html).toContain('<span class="sr-only">+270 this turn</span>');
     expect(html).not.toContain('data-got-it-rows');
   });
 
-  it('gives a guesser who missed a plain "+0 this turn", not a red stamp', () => {
+  it('gives a guesser who missed a plain "+0 this turn", not a sticker', () => {
     const html = render(view('REVEAL', 'jun', { mePoints: 0 }));
-    expect(html).toContain('+0 this turn');
-    expect(html).not.toContain('data-stamp');
+    expect(html).toMatch(/class="shrink-0 text-2xl text-soft">\+0 this turn</);
+    expect(html).not.toContain('data-sticker');
   });
 
-  it('stamps the drawer’s "+320 for your drawing" only above 0, with the got-it rows', () => {
+  it('stickers the drawer’s "+320 for your drawing" only above 0, with the got-it rows', () => {
     const html = render(view('REVEAL', 'mika', { mePoints: 320 }));
-    expect(html).toMatch(/>\+320<small[^>]*>for your drawing<\/small>/);
+    expect(html).toMatch(
+      /data-sticker[^>]*><span>\+320<\/span><small[^>]*>for your drawing<\/small>/,
+    );
     expect(html).toContain('data-got-it-rows');
     // Fastest first, the name in their colour, the points in Nunito.
     expect(html.indexOf('>Jun<')).toBeLessThan(html.indexOf('>Ana<'));
     expect(html).toContain('style="color:#A3346B">Jun<');
     expect(html).toMatch(/font-num font-black tabular-nums">\+270</);
     const nothing = render(view('REVEAL', 'mika', { mePoints: 0 }));
-    expect(nothing).not.toContain('data-stamp');
+    expect(nothing).not.toContain('data-sticker');
     expect(nothing).not.toContain('for your drawing');
     expect(nothing).toContain('data-got-it-rows');
   });
@@ -153,6 +157,10 @@ describe('the reveal', () => {
     });
     const html = render(v);
     expect(html).toContain('You draw next! Get ready');
+    // A grained sticky note with the soft card shadow.
+    expect(html).toMatch(
+      /<p class="[^"]*rounded-input \[background:var\(--paper-grain\),var\(--color-sticky\)\][^"]*shadow-card">/,
+    );
     expect(html).not.toContain(NEXT_WORD);
   });
 });
@@ -168,7 +176,7 @@ describe('the scoreboard', () => {
     expect(html).toContain('<p class="sr-only">905 points</p>');
   });
 
-  it('lists everyone by rank, your row on the highlighter', () => {
+  it('lists everyone by rank on hairlines, your row on the pear band with your name in ink', () => {
     const html = render(view('SCOREBOARD', 'ana'));
     const list = html.slice(html.indexOf('data-standings'));
     const at = ['>Jun<', '>Ana<', '>Mika<'].map((s) => list.indexOf(s));
@@ -177,7 +185,13 @@ describe('the scoreboard', () => {
     expect(list.match(/data-me/g)).toHaveLength(1);
     // Every row carries its (shared) rank.
     expect(list).toMatch(/tabular-nums">1<\/span><span aria-hidden="true" data-avatar/);
-    expect(list).toMatch(/<li data-me="" class="[^"]*bg-hl\/30[^"]*">(?:(?!<\/li>).)*>Ana</);
+    expect(list).toMatch(
+      /<li data-me="" class="[^"]*rounded-\[10px\] bg-hl\/45[^"]*">(?:(?!<\/li>).)*<span class="min-w-0 truncate">Ana</,
+    );
+    // The others keep their colour, each on a 1 px solid hairline.
+    expect(list).toContain('style="color:#A3346B">Jun<');
+    expect(list.match(/<li [^>]*border-b border-dot/g)).toHaveLength(3);
+    expect(list).not.toContain('border-dashed');
     expect(html).not.toContain(WORD);
   });
 });
@@ -190,12 +204,12 @@ describe('the final', () => {
       award ? { me: { ...view('FINAL', me).me, award: { kind: 'speedDemon', pid: me } } } : {},
     );
 
-  it('puts the award on a taped sticky note first, then the rank, score and gallery line', () => {
+  it('puts the award on a sticky note with kraft tape first, then the rank, score and gallery line', () => {
     const html = render(final('jun'));
     expect(html).toMatch(
-      /data-award-note="true" class="[^"]*bg-sticky[^"]*shadow-\[3px_4px_0_var\(--color-ink\)\]/,
+      /data-award-note="true" class="[^"]*rounded-\[4px_4px_14px_4px\] \[background:var\(--paper-grain\),var\(--color-sticky\)\][^"]*shadow-card /,
     );
-    expect(html).toMatch(/data-award-note[^>]*><span[^>]*data-tape="top"/);
+    expect(html).toMatch(/data-award-note[^>]*><span[^>]*data-tape="top" class="kraft-tape/);
     const at = ['⚡ Speed Demon', 'data-big-rank', 'See the gallery on the Screen'].map((s) =>
       html.indexOf(s),
     );
@@ -204,16 +218,18 @@ describe('the final', () => {
     expect(html).toContain('text-[min(96px,15dvh)]');
   });
 
-  it('gives the host Rematch as a full sketch button and Back to lobby underlined', () => {
+  it('gives the host Rematch as a full primary card button and Back to lobby underlined', () => {
     const v = {
       ...final('mika', false),
       host: { code: 'KPRW', customWordCount: 0, categories: [] },
     };
     const html = render(v, true);
     expect(html).toMatch(
-      /class="sketch-border[^"]*bg-hl[^"]*min-h-\[60px\] w-full[^"]*"><span[^>]*>Rematch</,
+      /class="card-stock [^"]*card-stock-primary[^"]*min-h-\[60px\] w-full[^"]*"><span[^>]*>Rematch</,
     );
-    expect(html).toMatch(/class="[^"]*underline[^"]*">Back to lobby</);
+    expect(html).toMatch(
+      /class="[^"]*focus-visible:outline-pen[^"]*underline[^"]*">Back to lobby</,
+    );
     expect(html.indexOf('See the gallery')).toBeLessThan(html.indexOf('>Rematch<'));
     // A smaller rank, so the host's page fits 360×560.
     expect(html).toContain('text-[min(96px,11dvh)]');
@@ -240,30 +256,48 @@ describe('the Host sheet', () => {
       />,
     );
 
-  it('is a dot-grid paper sheet with an ink edge over a paper veil, never dark', () => {
+  it('is a grained sheet torn along its top over a paper veil, never dark', () => {
     const html = sheet('DRAWING');
     expect(html).toMatch(/^<div class="[^"]*bg-paper\/70/);
     expect(html).toMatch(
-      /role="dialog"[^>]*class="paper-dots[^"]*border-ink bg-paper[^"]*text-ink/,
+      /^<div[^>]*><div data-sheet="grain" class="relative isolate text-ink flex max-h-\[85dvh\]/,
     );
+    expect(html).toContain('torn-top');
+    // The dialog scrolls inside the sheet, so the paper stays behind it.
+    expect(html).toMatch(/role="dialog"[^>]*class="flex min-h-0 [^"]*overflow-y-auto/);
+    expect(html).not.toMatch(/paper-dots|border-ink|_0_var\(--color-ink\)/);
     // Player colours come inline; no class paints it dark.
     expect(html).not.toMatch(/class="[^"]*(bg-black|#[0-9A-Fa-f]{6}|white\/\d)/);
   });
 
-  it('draws its controls as sketch buttons: the primary one highlighter, the rest paper', () => {
+  it('draws its controls as card buttons: the primary one pear, the rest cream card', () => {
     const html = sheet('FINAL');
     expect(html).toMatch(
-      /sketch-border[^"]*bg-hl text-ink min-h-16 w-full text-\[28px\][^"]*">Rematch</,
+      /card-stock [^"]*card-stock-primary text-ink min-h-16 w-full text-\[28px\][^"]*">Rematch</,
     );
-    expect(html).toMatch(/sketch-border[^"]*bg-paper text-ink[^"]*">Back to lobby</);
+    expect(html).toContain(
+      `class="${cardButtonClass('ghost')} w-full aria-disabled:opacity-70">Back to lobby<`,
+    );
+    expect(html).toContain(`class="${cardButtonClass('ghost')}">Close<`);
   });
 
-  it('arms in red pen, unlike either resting look', () => {
-    const armed = sketchButtonClass('armed');
-    expect(armed).toContain('bg-red text-paper');
-    expect(armed).not.toMatch(/bg-hl|bg-paper/);
-    expect(sketchButtonClass('primary')).toContain('bg-hl text-ink');
-    expect(sketchButtonClass('ghost')).toContain('bg-paper text-ink');
+  it('arms as brick-red card stock, unlike either resting look', () => {
+    const armed = cardButtonClass('armed');
+    expect(armed).toContain('card-stock-armed');
+    expect(armed).not.toContain('card-stock-primary');
+    expect(cardButtonClass('primary')).toContain('card-stock-primary text-ink');
+    expect(cardButtonClass('ghost')).not.toMatch(/card-stock-(primary|armed)/);
+  });
+
+  it('makes the guess feed toggle card stock that presses, the picked one pear', () => {
+    const html = sheet('DRAWING');
+    const all = html.match(/<button[^>]*aria-pressed="true"[^>]*>/)![0];
+    expect(all).toMatch(/class="card-stock /);
+    expect(all).toContain('aria-pressed:card-stock-primary');
+    expect(all).toContain('active:[--stock-e:1px]');
+    expect(all).toContain('motion-safe:active:translate-y-[3px]');
+    expect(all).toContain('focus-visible:outline-pen');
+    expect(all).not.toContain('transition-all');
   });
 });
 
@@ -298,13 +332,14 @@ describe('the paused and rematch veils', () => {
       />,
     );
 
-  it('are paper veils with ink text on the phone and the Screen', () => {
+  it('are paper veils with ink text on the phone and the Screen, torn as the sheet on the phone', () => {
     for (const variant of ['screen', 'phone'] as const) {
       for (const html of [paused(null, variant), paused(3000, variant), rematch(variant)]) {
         expect(html).toMatch(
           /^<div role="status"[^>]*class="[^"]*font-hand text-ink[^"]*bg-paper\/(80|95)/,
         );
         expect(html).not.toMatch(/#1d1b22|text-shadow|white\//i);
+        expect(html.includes('torn-top'), variant).toBe(variant === 'phone');
       }
     }
   });
@@ -343,8 +378,8 @@ describe('the phone page around them', () => {
   });
 });
 
-describe('the files F61 restyled', () => {
-  it('use only the sketchbook tokens', () => {
+describe('the files F91 restyled', () => {
+  it('use only Craft tokens: no hex, white or sketchbook primitive, no hard ink shadow', () => {
     for (const file of [
       './PhoneStandings.tsx',
       './HostDrawer.tsx',
@@ -354,8 +389,12 @@ describe('the files F61 restyled', () => {
     ]) {
       const src = read(file);
       expect(src, file).not.toMatch(
-        /#[0-9A-Fa-f]{6}\b|white\/\d|text-white|bg-white|bg-black|legacy-/,
+        /#[0-9A-Fa-f]{3,8}\b|white\/\d|text-white|bg-white|bg-black|legacy-/,
       );
+      expect(src, file).not.toMatch(
+        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|\bTape\b|\bStamp\b|sketchButtonClass/,
+      );
+      expect(src, file).not.toMatch(/_0_var\(--color-ink\)/);
     }
   });
 });

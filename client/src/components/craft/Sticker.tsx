@@ -21,7 +21,7 @@ export function Sticker({
     <span
       data-sticker
       className={`inline-grid -rotate-4 content-center justify-items-center rounded-full [background:var(--paper-grain),var(--color-coral)] font-num leading-none font-black text-ink tabular-nums shadow-card *:rotate-4 ${
-        big ? 'px-7 py-5 text-[44px]' : 'px-[22px] py-3 text-[30px]'
+        big ? 'px-7 py-4 text-[44px]' : 'px-[22px] py-3 text-[30px]'
       } ${className}`.trim()}
     >
       <span>{value}</span>

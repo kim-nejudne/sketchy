@@ -9,15 +9,15 @@ import type { GameSocket } from '../../lib/socket.js';
 import { Avatar } from '../Avatar.js';
 import { CategoryChip } from '../sketch/CategoryChip.js';
 import { Highlight } from '../sketch/Highlight.js';
-import { sketchButtonClass } from '../sketch/SketchButton.js';
-import { Stamp } from '../sketch/Stamp.js';
-import { Tape } from '../sketch/Tape.js';
+import { cardButtonClass } from '../craft/CardButton.js';
+import { KraftTape } from '../craft/KraftTape.js';
+import { Sticker } from '../craft/Sticker.js';
 import { LeaveButton } from './LeaveButton.js';
 import { copyAround } from './NameInColour.js';
 
 /**
  * REVEAL, SCOREBOARD and FINAL on a phone (UI by role and phase, Guesser phone; the drawer's is the
- * same plus "+N for your drawing"), on a dot-grid page (Sketchbook Results). During REVEAL only
+ * same plus "+N for your drawing"), on the grained sheet (Craft Results and overlays). During REVEAL only
  * this turn's points, never a rank; the rank and score come with SCOREBOARD and FINAL, where the
  * view carries them. FINAL leads with this player's award, when they won one (F50), and gives the
  * crown holder Rematch and Back to lobby (`socket` is passed only then).
@@ -40,9 +40,9 @@ export function PhoneStandings({
   const drawsNext = (phase === 'REVEAL' || phase === 'SCOREBOARD') && view.secret?.word != null;
 
   return (
-    <div className="flex h-full flex-col items-center gap-[min(0.75rem,2dvh)] overflow-y-auto px-4 pt-[min(1rem,2.5dvh)] pb-2 text-center">
+    <div className="flex h-full flex-col items-center gap-[min(0.75rem,1.6dvh)] overflow-y-auto px-4 pt-[min(1rem,2.5dvh)] pb-2 text-center">
       {drawsNext && (
-        <p className="sketch-border shrink-0 bg-sticky px-4 py-0.5 text-xl text-ink shadow-[2px_3px_0_var(--color-ink)]">
+        <p className="shrink-0 rounded-input [background:var(--paper-grain),var(--color-sticky)] px-4 py-0.5 text-xl text-ink shadow-card">
           <span aria-hidden="true">✏️</span> {t('youDrawNextReady')}
         </p>
       )}
@@ -62,15 +62,15 @@ export function PhoneStandings({
           <RevealWord word={turn.word ?? ''} />
           {wasDrawer ? (
             me.turnPoints > 0 && (
-              <PointsStamp
+              <PointsSticker
                 points={me.turnPoints}
                 say={(points) => t('yourDrawingPoints', { points })}
               />
             )
           ) : me.turnPoints > 0 ? (
-            <PointsStamp points={me.turnPoints} say={(points) => t('turnPoints', { points })} />
+            <PointsSticker points={me.turnPoints} say={(points) => t('turnPoints', { points })} />
           ) : (
-            // SPEC-QUESTION: no red "+0" stamp for a miss; the points still show (DECISIONS 84).
+            // SPEC-QUESTION: no "+0" sticker for a miss; the points still show (DECISIONS 84).
             <p className="shrink-0 text-2xl text-soft">{t('turnPoints', { points: 0 })}</p>
           )}
           {wasDrawer && <GotItRows view={view} />}
@@ -104,9 +104,9 @@ export function PhoneStandings({
             <section
               aria-labelledby="my-award"
               data-award-note
-              className="relative mt-2.5 grid w-full max-w-sm shrink-0 bg-sticky px-4 pt-4 pb-2 break-words text-ink shadow-[3px_4px_0_var(--color-ink)] motion-safe:animate-pop"
+              className="relative mt-2.5 grid w-full max-w-sm shrink-0 rounded-[4px_4px_14px_4px] [background:var(--paper-grain),var(--color-sticky)] px-4 pt-5 pb-2 break-words text-ink shadow-card motion-safe:animate-pop"
             >
-              <Tape place="top" />
+              <KraftTape place="top" />
               <p className="sr-only">{t('yourAward')}</p>
               <h2 id="my-award" className="text-[clamp(1.75rem,9vw,2.125rem)] leading-tight">
                 {t(AWARD_COPY[me.award.kind].name)}
@@ -158,8 +158,8 @@ function RevealWord({ word }: { word: string }) {
   );
 }
 
-/** The big red stamp: "+270" over "this turn", or "+320" over "for your drawing". */
-function PointsStamp({
+/** The big coral sticker: "+270" over "this turn", or "+320" over "for your drawing". */
+function PointsSticker({
   points,
   say,
 }: {
@@ -171,7 +171,7 @@ function PointsStamp({
     <p className="shrink-0">
       <span className="sr-only">{say(points)}</span>
       <span aria-hidden="true">
-        <Stamp
+        <Sticker
           big
           value={around ? `${around[0]}${points}` : `+${points}`}
           caption={around ? around[1].trim() : undefined}
@@ -242,7 +242,7 @@ function Row({
 }) {
   const ref = useRef<HTMLLIElement>(null);
   // A long list scrolls inside itself: your own row starts in its middle. Only the list moves
-  // (scrollIntoView could shift the page under the rings too).
+  // (scrollIntoView could shift the page under the torn edge too).
   useEffect(() => {
     const li = ref.current;
     const list = li?.parentElement;
@@ -253,10 +253,10 @@ function Row({
     <li
       ref={ref}
       data-me={me ? '' : undefined}
-      // Your row on a light swash (30 %), so every crayon name keeps 4.5:1 on it.
-      className={`flex items-center gap-2.5 border-b-[1.5px] border-dashed border-dot px-1 text-left ${
+      // Rows on 1 px hairlines; yours on the pear band (the mockup's 45 %).
+      className={`flex items-center gap-2.5 border-b border-dot px-1.5 text-left ${
         compact ? 'min-h-[34px] text-lg' : 'min-h-11 text-[21px]'
-      } ${me ? 'bg-hl/30' : ''}`}
+      } ${me ? 'rounded-[10px] bg-hl/45' : ''}`}
     >
       {rank != null && (
         <span className="w-[1.4em] shrink-0 text-center font-num font-black text-soft tabular-nums">
@@ -264,7 +264,9 @@ function Row({
         </span>
       )}
       <Avatar player={player} size={compact ? '26px' : '34px'} />
-      <span className="min-w-0 truncate" style={{ color: player.color }}>
+      {/* On pear no crayon keeps 4.5:1 (olive 3.98), so your own name is `ink`; the ring keeps
+          your colour. */}
+      <span className="min-w-0 truncate" style={me ? undefined : { color: player.color }}>
         {player.name}
       </span>
       <span className="ml-auto font-num font-black tabular-nums">{points}</span>
@@ -319,8 +321,9 @@ function Standings({ view }: { view: PlayerView }) {
 }
 
 /**
- * The crown holder's Rematch (a full-width sketch button) and Back to lobby (underlined), both two
- * taps as in the Host sheet: armed, Rematch turns red pen with "Tap again to rematch…".
+ * The crown holder's Rematch (a full-width primary card button) and Back to lobby (underlined), both
+ * two taps as in the Host sheet: armed, Rematch turns brick-red card stock with "Tap again to
+ * rematch…".
  */
 function FinalHostActions({
   view,
@@ -344,7 +347,7 @@ function FinalHostActions({
         type="button"
         onClick={(e) => tap('rematch', e.timeStamp)}
         aria-disabled={sending === 'rematch'}
-        className={`${sketchButtonClass(rematchArmed ? 'armed' : 'primary', true)} aria-disabled:opacity-70`}
+        className={`${cardButtonClass(rematchArmed ? 'armed' : 'primary', true)} aria-disabled:opacity-70`}
       >
         {/* The armed line is long: smaller type keeps it to two lines. */}
         <span className={rematchArmed ? 'text-[20px] leading-tight' : ''}>{label('rematch')}</span>
@@ -353,7 +356,7 @@ function FinalHostActions({
         type="button"
         onClick={(e) => tap('backToLobby', e.timeStamp)}
         aria-disabled={sending === 'backToLobby'}
-        className={`min-h-11 px-3 text-xl aria-disabled:opacity-70 ${
+        className={`min-h-11 px-3 text-xl focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen aria-disabled:opacity-70 ${
           armed?.control === 'backToLobby'
             ? 'text-red'
             : 'text-ink underline decoration-2 underline-offset-4'
