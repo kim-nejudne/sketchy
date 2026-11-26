@@ -239,9 +239,10 @@ describe('the restyled files (F60)', () => {
     }
   });
 
-  it('put the guesser’s turn on a ruled page, and no page of the game is dark any more (F61)', () => {
+  it('put the guesser’s turn on a lined sheet, and no page of the game is dark any more (F61, F88)', () => {
     const play = read('../../pages/Play.tsx');
-    expect(play).toMatch(/guesserPage\s*\?\s*`paper-ruled \$\{RULED_INSET\}`/);
+    expect(play).toContain("const lined = (view.phase === 'LOBBY' && !view.host) || guesserPage;");
+    expect(play).toMatch(/<Sheet\s+lined=\{lined\}/);
     expect(play).not.toContain('legacy-');
   });
 });

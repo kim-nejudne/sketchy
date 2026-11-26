@@ -25,12 +25,12 @@ export function LeaveButton({
     <button
       type="button"
       onClick={() => (armed ? onLeave() : setArmed(true))}
-      // Underlined at the bottom of the page, in the page's text colour; armed, a highlighter
-      // sketch button that asks again.
-      className={`min-h-11 px-4 text-lg hover:bg-none ${
+      // Underlined at the bottom of the page, in the page's text colour; armed, brick-red card
+      // stock that asks again (the card button's armed look).
+      className={`min-h-11 px-4 text-lg focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen ${
         armed
-          ? 'sketch-border bg-hl text-ink shadow-[2px_3px_0_var(--color-ink)]'
-          : 'underline decoration-2 underline-offset-4'
+          ? 'card-stock card-stock-armed'
+          : 'underline decoration-2 underline-offset-4 hover:bg-none'
       }`}
     >
       {armed ? t(inGame ? 'leaveConfirmGame' : 'leaveConfirm') : t('leave')}

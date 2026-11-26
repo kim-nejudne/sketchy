@@ -23,7 +23,6 @@ import { PausedOverlay } from '../components/PausedOverlay.js';
 import { RematchOverlay } from '../components/RematchOverlay.js';
 import { HostDrawer } from '../components/phone/HostDrawer.js';
 import { JoinForm, TakeOverPrompt } from '../components/phone/JoinForm.js';
-import { SpiralRings } from '../components/sketch/SpiralRings.js';
 import { DESK, Sheet, TORN_ROW_PX } from '../components/craft/Sheet.js';
 import { PhoneLobby } from '../components/phone/PhoneLobby.js';
 import { PhoneStandings } from '../components/phone/PhoneStandings.js';
@@ -60,11 +59,9 @@ type Status = 'form' | 'takeOver' | 'joining' | 'live' | 'ended' | 'removed';
 
 const ACK_TIMEOUT_MS = 5000;
 const CROWN_TOAST_MS = 4000;
-/** "You're the host now 👑" and "Need 2 players": a sticky note with a hard shadow, level. */
+/** "You're the host now 👑" and "Need 2 players": a sticky note of grained card, level. */
 const TOAST =
-  'sketch-border pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 bg-sticky px-4 py-1.5 text-xl whitespace-nowrap text-ink shadow-[3px_4px_0_var(--color-ink)]';
-/** A ruled page's red margin moves in with a left safe-area inset, so text stays right of it. */
-const RULED_INSET = '[background-position-x:env(safe-area-inset-left)]';
+  'pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 rounded-card [background:var(--paper-grain),var(--color-sticky)] px-4 py-1.5 text-xl whitespace-nowrap text-ink shadow-card';
 /** Room codes are four letters from the code alphabet; anything else can't be a game. */
 const CODE_PATTERN = /^[A-Z]{4}$/;
 
@@ -484,9 +481,6 @@ export function Play() {
     (view.phase === 'REVEAL' || view.phase === 'SCOREBOARD') && view.secret?.choices != null;
   const cards = view.secret?.choices != null && (choosingNext || view.phase === 'CHOOSING');
   const hostBar = view.host !== null && view.phase !== 'LOBBY';
-  // The drawer's pages and the results are dot-grid paper (F59, F61), the guesser's turn a ruled
-  // page (F60).
-  const drawerPage = cards || (isDrawer && inTurn);
   const guesserPage = inTurn && !isDrawer;
   const resultsPage = !inTurn && !choosingNext && view.phase !== 'LOBBY';
   // While the crown holder draws, the Host pill sits in the drawer's top bar (Sketchbook Drawer).
@@ -494,116 +488,107 @@ export function Play() {
   // The rematch 3-2-1 covers the final scores; the crown phone's Host button keeps Cancel in reach.
   const counting = view.phase === 'FINAL' && view.rematchInMs !== null;
 
+  // The guest lobby and the guesser's turn are lined sheets; the host's lobby, the drawer's pages
+  // and the results are grained (Craft look F88).
+  const lined = (view.phase === 'LOBBY' && !view.host) || guesserPage;
+
   return (
+    // The kraft desk shows in the top 30 px (and beside the sheet in a side safe-area inset); the
+    // page is a sheet torn along its top, and everything below sits on it.
     <main
-      className={`relative flex h-dvh w-full flex-col overflow-hidden overscroll-none bg-paper pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] font-hand text-ink ${
-        // The guest lobby and the guesser's turn are ruled pages; the host's lobby, the drawer's
-        // pages and the results are dot grid.
-        view.phase === 'LOBBY'
-          ? view.host
-            ? 'paper-dots'
-            : `paper-ruled ${RULED_INSET}`
-          : drawerPage || resultsPage
-            ? 'paper-dots'
-            : guesserPage
-              ? `paper-ruled ${RULED_INSET}`
-              : ''
-      }`}
+      className={`${DESK} relative flex h-dvh w-full flex-col overflow-hidden overscroll-none pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pl-[env(safe-area-inset-left)] font-hand text-ink`}
     >
-      {/* Always mounted, so screen readers announce the toast. */}
-      <p
-        role="status"
-        className={crownToast ? `${TOAST} top-[calc(env(safe-area-inset-top)+3.5rem)]` : 'sr-only'}
+      <div aria-hidden className="shrink-0" style={{ height: TORN_ROW_PX }} />
+      <Sheet
+        lined={lined}
+        className="flex min-h-0 flex-1 flex-col pt-2 pb-[env(safe-area-inset-bottom)]"
       >
-        {crownToast ? t('youreHostNow') : ''}
-      </p>
-      <p
-        role="status"
-        className={
-          needTwoToast ? `${TOAST} top-[calc(env(safe-area-inset-top)+6.5rem)]` : 'sr-only'
-        }
-      >
-        {needTwoToast ? t('needTwoPlayers') : ''}
-      </p>
-      <ConnectionDot connection={link} t={t} />
-      <SpiralRings />
-      {hostBar && (
-        <HostDrawer
-          view={view}
-          socket={socket}
-          t={t}
-          open={hostOpen}
-          onOpenChange={setHostOpen}
-          placement={hostInDrawerBar ? 'drawer' : 'bar'}
-        />
-      )}
-      {!connected && (
-        <p
-          role="status"
-          className="sketch-border absolute bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-1/2 z-[25] -translate-x-1/2 bg-paper px-3 py-0.5 text-lg whitespace-nowrap text-ink shadow-[2px_3px_0_var(--color-ink)]"
-        >
-          {t('reconnecting')}
+        {/* Always mounted, so screen readers announce the toast. */}
+        <p role="status" className={crownToast ? `${TOAST} top-7` : 'sr-only'}>
+          {crownToast ? t('youreHostNow') : ''}
         </p>
-      )}
-      {/* While paused, the covered guess box and pad are out of reach of focus and the keyboard too. */}
-      <div
-        inert={(hostBar && hostOpen) || view.paused !== null || counting}
-        className="min-h-0 flex-1"
-      >
-        {view.phase === 'LOBBY' && (
-          <PhoneLobby
+        <p role="status" className={needTwoToast ? `${TOAST} top-[4.75rem]` : 'sr-only'}>
+          {needTwoToast ? t('needTwoPlayers') : ''}
+        </p>
+        <ConnectionDot connection={link} t={t} />
+        {hostBar && (
+          <HostDrawer
             view={view}
             socket={socket}
-            onLeave={leave}
-            onAvatarSaved={avatarSaved}
             t={t}
+            open={hostOpen}
+            onOpenChange={setHostOpen}
+            placement={hostInDrawerBar ? 'drawer' : 'bar'}
           />
         )}
-        {isDrawer && view.phase === 'DRAWING' && (
-          <DrawerTurn
-            view={view}
-            receivedAt={state!.at}
-            ink={drawerInk}
-            paused={view.paused !== null}
-            closePid={closePid}
-            hostButton={hostInDrawerBar}
-            t={t}
-          />
-        )}
-        {cards && (
-          <WordChoice
-            key={view.secret!.turnId}
-            view={view}
-            receivedAt={state!.at}
-            onChoose={chooseWord}
-            next={choosingNext}
-            t={t}
-          />
-        )}
-        {isDrawer && view.phase === 'CHOOSING' && !cards && (
-          <p className="grid h-full place-items-center px-6 text-center text-[30px] leading-tight">
-            {t('getReady')}
+        {!connected && (
+          <p
+            role="status"
+            className="absolute bottom-[max(0.5rem,env(safe-area-inset-bottom))] left-1/2 z-[25] -translate-x-1/2 rounded-full bg-card px-3 py-0.5 text-lg whitespace-nowrap text-ink shadow-[inset_0_0_0_1.5px_var(--color-edge),var(--shadow-card)]"
+          >
+            {t('reconnecting')}
           </p>
         )}
-        {guesserPage && (
-          <GuesserTurn
-            view={view}
-            receivedAt={state!.at}
-            misses={misses.turnId === turn?.id ? misses.items : []}
-            nearMiss={nearMiss}
-            onGuess={guess}
-            onReact={react}
-            welcome={welcomeTurnId !== null && welcomeTurnId === turn?.id}
-            t={t}
-          />
-        )}
-        {resultsPage && (
-          <PhoneStandings view={view} onLeave={leave} {...(view.host ? { socket } : {})} t={t} />
-        )}
-      </div>
-      {/* Paper veils (F61); the Host pill stays above them, so Resume and Cancel stay in reach. */}
-      {view.paused && <PausedOverlay view={view} receivedAt={state!.at} variant="phone" t={t} />}
-      {counting && <RematchOverlay view={view} receivedAt={state!.at} variant="phone" t={t} />}
+        {/* While paused, the covered guess box and pad are out of reach of focus and the keyboard too. */}
+        <div
+          inert={(hostBar && hostOpen) || view.paused !== null || counting}
+          className="min-h-0 flex-1"
+        >
+          {view.phase === 'LOBBY' && (
+            <PhoneLobby
+              view={view}
+              socket={socket}
+              onLeave={leave}
+              onAvatarSaved={avatarSaved}
+              t={t}
+            />
+          )}
+          {isDrawer && view.phase === 'DRAWING' && (
+            <DrawerTurn
+              view={view}
+              receivedAt={state!.at}
+              ink={drawerInk}
+              paused={view.paused !== null}
+              closePid={closePid}
+              hostButton={hostInDrawerBar}
+              t={t}
+            />
+          )}
+          {cards && (
+            <WordChoice
+              key={view.secret!.turnId}
+              view={view}
+              receivedAt={state!.at}
+              onChoose={chooseWord}
+              next={choosingNext}
+              t={t}
+            />
+          )}
+          {isDrawer && view.phase === 'CHOOSING' && !cards && (
+            <p className="grid h-full place-items-center px-6 text-center text-[30px] leading-tight">
+              {t('getReady')}
+            </p>
+          )}
+          {guesserPage && (
+            <GuesserTurn
+              view={view}
+              receivedAt={state!.at}
+              misses={misses.turnId === turn?.id ? misses.items : []}
+              nearMiss={nearMiss}
+              onGuess={guess}
+              onReact={react}
+              welcome={welcomeTurnId !== null && welcomeTurnId === turn?.id}
+              t={t}
+            />
+          )}
+          {resultsPage && (
+            <PhoneStandings view={view} onLeave={leave} {...(view.host ? { socket } : {})} t={t} />
+          )}
+        </div>
+        {/* Paper veils (F61); the Host pill stays above them, so Resume and Cancel stay in reach. */}
+        {view.paused && <PausedOverlay view={view} receivedAt={state!.at} variant="phone" t={t} />}
+        {counting && <RematchOverlay view={view} receivedAt={state!.at} variant="phone" t={t} />}
+      </Sheet>
     </main>
   );
 }

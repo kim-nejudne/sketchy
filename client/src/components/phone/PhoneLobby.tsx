@@ -14,7 +14,7 @@ import { Avatar } from '../Avatar.js';
 import { ScreenSettings, settingsLine } from '../screen/ScreenSettings.js';
 import { ChangeAvatarDialog } from './ChangeAvatar.js';
 import { DoodlePad } from './DoodlePad.js';
-import { sketchButtonClass } from '../sketch/SketchButton.js';
+import { cardButtonClass } from '../craft/CardButton.js';
 import { LeaveButton } from './LeaveButton.js';
 import { NameInColour } from './NameInColour.js';
 
@@ -88,7 +88,7 @@ export function PhoneLobby({
       <div
         inert={open || words || avatars}
         className={`flex h-full flex-col gap-3 overflow-y-auto overscroll-contain pt-1 pb-3 ${
-          // The guest page is ruled: text starts right of the red margin.
+          // The guest page is lined: text starts right of the red margin.
           isHost ? 'px-5' : 'pr-5 pl-[62px]'
         }`}
       >
@@ -103,12 +103,13 @@ export function PhoneLobby({
               aria-haspopup="dialog"
               aria-expanded={avatars}
               aria-label={t('changeAvatar')}
-              className="wobbly relative shrink-0 hover:bg-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
+              className="relative shrink-0 rounded-full hover:bg-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
             >
               <Avatar player={me} size={isHost ? '3rem' : '4rem'} />
+              {/* A small disc of card with the pencil, like the avatar itself. */}
               <span
                 aria-hidden="true"
-                className="wobbly absolute -right-1 -bottom-1 grid size-6 place-items-center border-2 border-ink bg-paper text-xs leading-none"
+                className="absolute -right-1 -bottom-1 grid size-6 place-items-center rounded-full [background:var(--paper-grain),var(--color-card)] text-xs leading-none shadow-[inset_0_0_0_1.5px_var(--color-edge),var(--shadow-card)]"
               >
                 ✏️
               </span>
@@ -116,7 +117,8 @@ export function PhoneLobby({
           )}
           <div className="min-w-0">
             {isHost && (
-              <p className="font-num text-xs font-black tracking-[0.14em] text-soft uppercase">
+              // A sentence-case label, not an eyebrow (Craft lobby).
+              <p className="text-base leading-tight text-soft">
                 {t('roomEyebrow', { code: view.code })}
               </p>
             )}
@@ -150,7 +152,7 @@ export function PhoneLobby({
             <h2 className="text-base leading-tight text-soft">
               {t('whosHere')} ({view.players.length})
             </h2>
-            <ul className="mt-1 flex flex-wrap gap-1">
+            <ul className="mt-1 flex flex-wrap gap-1.5">
               {here.map((p) => (
                 <li key={p.pid} className={p.connected ? '' : 'opacity-50'}>
                   <Avatar player={p} size={view.players.length > 8 ? '1.75rem' : '2.125rem'} />
@@ -225,7 +227,7 @@ function WaitingLine({ crown, t }: { crown: PlayerChipView | undefined; t: Trans
 }
 
 /**
- * The host lobby's roster on dashed rules (the mockup's `sk-roster`): avatar, the name in the
+ * The host lobby's roster on hairlines (the mockup's `cr-roster`): avatar, the name in the
  * player's colour, "(you)", 👑 for the crown. Read-only: Kick and Give crown stay in Change's
  * players list (`HostPlayerList`).
  */
@@ -235,7 +237,7 @@ function Roster({ players, mePid, t }: { players: PlayerChipView[]; mePid: strin
       {players.map((p) => (
         <li
           key={p.pid}
-          className={`flex items-center gap-2.5 border-b-[1.5px] border-dashed border-dot text-[22px] leading-tight ${
+          className={`flex items-center gap-2.5 border-b border-dot text-[22px] leading-tight ${
             players.length > 4 ? 'min-h-9' : 'min-h-[42px]'
           }`}
         >
@@ -295,7 +297,7 @@ function HostLobby({
         }}
         disabled={tooFew}
         aria-disabled={sending !== null}
-        className={`${sketchButtonClass('primary', true)} mt-1 aria-disabled:opacity-70`}
+        className={`${cardButtonClass('primary', true)} mt-1 aria-disabled:opacity-70`}
       >
         {t('startGame')}
       </button>
@@ -332,4 +334,4 @@ function HostLobby({
 
 /** An underlined word that acts (Change, Add your own words): the mockup's `<u>`, 44 px tall. */
 const LINK_BUTTON =
-  'min-h-11 min-w-11 px-1 text-lg text-ink underline decoration-pen decoration-2 underline-offset-4 hover:bg-none focus-visible:outline-3 focus-visible:outline-pen';
+  'min-h-11 min-w-11 px-1 text-lg text-ink underline decoration-pen decoration-2 underline-offset-4 hover:bg-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';

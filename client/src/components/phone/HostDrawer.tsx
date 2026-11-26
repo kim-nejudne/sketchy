@@ -13,7 +13,6 @@ import { useHostTaps } from '../../lib/hostTaps.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { HostPlayerList } from '../HostPlayerList.js';
 import { sketchButtonClass } from '../sketch/SketchButton.js';
-import { RINGS_ROW_PX } from '../sketch/SpiralRings.js';
 
 /**
  * The crown holder's phone once the game has started (Host controls): a 👑 Host button in a slim
@@ -57,11 +56,11 @@ export function HostDrawer({
       {/* Above the paused overlay, so Resume stays in reach. */}
       <div
         inert={open}
-        // In the drawer's bar: just under the page's rings, at the bar's right end.
-        style={inBar ? { top: `calc(env(safe-area-inset-top) + ${RINGS_ROW_PX}px)` } : undefined}
         className={
           inBar
-            ? 'absolute right-[calc(env(safe-area-inset-right)+0.25rem)] z-30'
+            ? // In the drawer's bar, at its right end: 2 px under the sheet's top padding, so the
+              // connection dot on the torn edge stays clear of the pill.
+              'absolute top-2.5 right-1 z-30'
             : 'relative z-30 flex shrink-0 justify-end px-3 pt-1'
         }
       >

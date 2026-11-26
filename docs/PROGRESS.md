@@ -107,8 +107,76 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F85 (M14 end to end on live, laptop plus real phones): follow README → **Admin**. (1) As root on the droplet, check `grep -c '^SKETCHY_ADMIN_SETUP_CODE=' /opt/sketchy/.env` is 1, and add the key with the README's `read -rs KEY … runuser -u deploy -- tee -a` line, then `cd /opt/sketchy && docker compose up -d` and `docker compose logs app | grep -E 'Admin:|Word generation'`. (2) On the laptop open https://sketchy.kimnejudne.dev/admin, set the password with the setup code, **Sign out**, sign in again. (3) Sign out, use **Forgot password?** with the setup code and a new password, sign in with it; the old password must be refused. (4) Generate a category (e.g. "Kitchen gadgets", 40), review it, untick a couple, **Save**, then untick **Hidden** on it. (5) Open the lobby on the TV, join 3 real phones (one on mobile data), tick only that category in the picker and play a full cycle. (6) Back to lobby, tick everything except **Spicy** and play another cycle · the log lines name the mode and never print the code or key; the old password is refused after the reset; the generated category plays and its chip shows on the Screen and phones after each choice; with Spicy unticked no word from 🌶️ Spicy ever appears in the drawer's three choices or at a reveal; the spend tiles show the generation's cost.
 - [ ] F86 (Craft primitives on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/dev/sketch` on an iPhone (Safari) and the budget Android (Chrome), and scroll to the kraft section under the sketchbook one · both sheets have a torn top edge with a pale fibre line under the tear and a soft shadow (no straight top edge, no missing paper: the iOS mask works); the grain is a fine speckle, not blotches; pressing Join, Start and Tap again moves each card down onto its edge with no lag; scrolling the page stays smooth on the Android (grain and the sheets' drop-shadow filter repaint cheaply); the kraft tape has torn long edges; the stickers' figures are level while the pill tilts.
 - [ ] F87 (Craft landing and join form on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/` on an iPhone (Safari) and the budget Android (Chrome); on the laptop, start a game and scan its QR with each phone · the landing is a cream sheet torn along its top under a strip of kraft, with both cards (tape on top) and Start on screen without scrolling; tapping the code cells brings up the keyboard and typed letters fill the cells in capitals; on the join form the name field shows a blue ring when focused and typing in it doesn't lag (the sheet's shadow filter), the avatar discs are easy to hit, and the page scrolls smoothly if the keyboard pushes the grid below; with the iPhone in landscape and on a notched phone, the sheet's text stays clear of the notch and home bar.
+- [ ] F88 (Craft phone shell and lobby on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome); the first to join holds the crown · every `/play` page (lobby, choosing, drawing, guessing, results) is a cream sheet torn along its top under a 30 px strip of kraft; the green connection dot sits on the torn edge at top right, clear of the drawer's 👑 Host pill; the guest lobby is lined with the doodle pad as a cream card with a soft shadow, and drawing on it doesn't lag on the Android (the full-screen sheet's shadow filter); the host lobby reads "Room ABCD" in plain grey, then the roster on thin solid lines and a pear Start card that presses down; the avatar's ✏️ opens Change avatar as a fresh torn sheet; Leave's second-tap state is brick-red card; turn the drawer's phone sideways and "Turn your phone upright" is on grained paper; in landscape on a notched phone the kraft shows beside the sheet and nothing hides under the notch. Also decide the F58 host-lobby check above (still scrolls to the pad at 360×560).
 
 <!-- entries below, newest first -->
+
+## F88 — Craft phone shell and lobby (2026-11-26)
+**What changed:** **New dependencies:** none.
+- **Phone shell (`pages/Play.tsx`):** the live view is now the kraft `DESK`, a 30 px `TORN_ROW_PX` row and a `Sheet` below it. The off-pad pages already used `TornPage` (F87).
+  - The sheet is `lined` for the guest lobby and the guesser's turn, and grained for everything else.
+  - The side safe-area insets pad `main`, so the kraft shows beside the sheet in landscape on a notched phone, and `RULED_INSET` is gone.
+  - These sit inside the sheet: both toasts (now grained `sticky` card with `shadow-card`), the connection dot, the Host bar or pill, the "Reconnecting…" pill (card with an `edge` ring), and the paused and rematch veils.
+  - `SpiralRings` and the hard ink shadows are gone from `Play.tsx`.
+- **`ConnectionDot`:** at `top-0.5 right-1.5` on the sheet's torn top edge, so it never covers the drawer's Host pill.
+- **`HostDrawer`:** the drawer-bar pill is placed by the sheet (`top-2.5`), not by `RINGS_ROW_PX`. The pill and the drawer sheet are unchanged; F89 and F91 restyle them.
+- **`DrawerTurn`:** only `TurnUpright` changed, to grained paper.
+- **Lobby (`PhoneLobby.tsx`):**
+  - "Room KPRW" is a sentence-case `soft` label, not a Nunito eyebrow.
+  - The avatar button is round, and its ✏️ badge is a disc of grained card.
+  - The roster sits on 1 px solid `dot` hairlines.
+  - Start is `cardButtonClass('primary', true)`.
+  - The avatars in Who's here have a 6 px gap.
+- **`DoodlePad`:** the pad is a `canvas` card (`rounded-input`, grain, a 1 px `dot` line and `shadow-card`), not a dashed box. Undo is card stock that presses down.
+- **`LeaveButton`:** the second-tap state is `card-stock-armed`, and focus is visible.
+- **`ChangeAvatar`:** the dialog is a grained `Sheet` on a paper backing, with a `CardButton` Done. The discs come from F87.
+- **`HostPlayerList`:** the rows sit on hairlines. Kick and Give crown are unchanged.
+
+**Sizes:** `npm run size` gives join JS **117.9 of 120 KB**, and CSS and fonts **55.9 of 59.0 KB**.
+
+**Decisions:** DECISIONS row 114.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2088 tests** in 143 files, and build.
+- **Tests:**
+  - `lobbyLook.test.tsx` was rewritten for the Craft look, going from 15 to 24 cases: the guest lobby (8), the host lobby (6), the Change avatar sheet (2) and the shell (8, including the DoD token grep over the six restyled files).
+  - `drawerLook` (the pill's place on the sheet) and `guesserLook` (the guesser's lined sheet) were updated for the new shell, with no behaviour assertion changed.
+  - `hostPhone`, `phoneViews`, `ChangeAvatar` and `ConnectionDot` are green unchanged.
+- **Playtest `.playtest/F88/`** (gitignored):
+  - `scenario.ts`: the Screen plus two 360×560 phones. Both lobbies have every Done-when element. Change avatar opens, and Leave asks again. No console errors.
+  - `game.ts`: at 360×560 there is no document, `main` or sideways overflow in the host and guest lobbies, while choosing, drawing and guessing. The sheet's top is at 30 px and the dot is within 2 px of it. The drawer's pad is still **352 px**, so the 8 px of sheet padding cost it nothing.
+  - The host lobby at 390×664 and 412×780 has no overflow.
+- **Mockup comparison:** `mockup-lobby.png` (`craft.html#craft-lobby`) sits next to `lobby-360x560-{hosty,guesty}.png`, `lobby-390x664-hosty.png`, `lobby-412x780-hosty.png`, `avatar-dialog-guesty.png`, `drawing-Mika-Mika.png` and `guessing-Jun-Jun.png`. The material matches.
+- **What still differs from `craft.html`:**
+  - The host lobby's column still scrolls to the doodle pad at 360×560 (144 px with 2 players; F58 measured about 155). This is the F58 trade-off (DECISIONS 53 and 81, and the open F58 Kim check), unchanged here, because fitting it would drop a spec'd control.
+  - The guest's pad sits above Who's here (DECISIONS 50).
+  - The doodle's colour swatches and Size button are still sketchbook (F89 restyles them with the drawer's toolbar).
+  - The avatar's ✏️ badge stands in for the mockup's "Change avatar" link (DECISIONS 77).
+  - Start sits under the roster rather than at the foot of the page.
+  - The lined rules start at the sheet's top and don't line up with the text, as before (F58). F90 sets the guesser's line rhythm.
+  - The paused and rematch veils cover the sheet's torn strip with flat paper (F91).
+- **Done-when evidence:**
+  1. CRAFT.md's Definition of done: the touched lobby and shell files pass the grep (the `lobbyLook` case "uses only Craft tokens…"). `HostDrawer` and `DrawerTurn` had one line each changed and keep F89/F91 content (DECISIONS 114). Look tests were rewritten with more cases. Screenshots and this entry are done, the ux review has run, `/verify` is green and size is within budget.
+  2. Play's desk and sheet: `lobbyLook` "lays the live page as a torn sheet…", "drops the rings…", "rings the connection dot…" and "puts the rotate cover on grained paper", plus `game.ts`.
+  3. The guest lobby: the 8 `lobbyLook` guest cases and `lobby-360x560-guesty.png`.
+  4. The host lobby: the 6 `lobbyLook` host cases and `lobby-360x560-hosty.png`.
+  5. The Change avatar sheet: the 2 `lobbyLook` dialog cases and `avatar-dialog-guesty.png`.
+  6. Fit at 360×560: the guest lobby fits, and the page never scrolls for either lobby. The host's column scroll is the F58 Kim check.
+  7. The named tests are green.
+- **Reviews:**
+  - spec-checker: PASS WITH FIXES. Its Must-fixes were this entry, the DECISIONS row, the ux review and `HostDrawer`'s leftovers, which DECISIONS 114 assigns to F89 and F91. Its Should-fixes are covered there too: `RINGS_ROW_PX` stays until F98, and `TurnUpright` alone. The dialog screenshot was checked, and the paint-cost Kim check is in the F88 check.
+  - mobile-ux-reviewer: PASS WITH FIXES, no Must-fix.
+    - Done: the dot and the Host pill now have a 2 px gap (the pill moves to `top-2.5`, checked on a cropped screenshot), and armed Leave keeps its grain on hover (`hover:bg-none` only while unarmed).
+    - Accepted: the dot on the ragged edge (its `ink` ring reads on kraft too), and the dialog's flat sides at the viewport edge.
+    - Not taken: `motion-safe` on the press's `transition`, because `cardButtonClass` has the same unguarded transition (only the translate is motion).
+    - Lines against text: F90.
+- No server, shared or ink-transport code changed, so the secrets reviewer was not needed.
+
+**Notes for next session:**
+- **F89:** restyle `ColourSwatches` and `SizeButton` in `DrawToolbar.tsx`. The lobby doodle shares them, and `lobbyLook` doesn't pin their look. Also restyle the Host pill in `HostDrawer.tsx`, keeping it at `top-2.5 right-1`, clear of the dot.
+- **Live view:** content sits on a `Sheet` with `pt-2`, so an `absolute` child is placed against the sheet, not `main`. The sheet is `isolate`, so z-indices only compete inside it.
+
+**How to try it:** `npm run dev`, start a game at `http://localhost:5173/`, then open `/play/<CODE>` in two 360×560 windows. The first is the host's grained lobby; the second is the guest's lined one. Start the game to see the turn pages on the sheet. On phones, use the F88 Kim check.
 
 ## F87 — Craft landing and join form (2026-11-26)
 **What changed:** **New dependencies:** none.

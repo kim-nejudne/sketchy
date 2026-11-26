@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Avatar } from '../../../../shared/types.js';
 import type { CopyKey, Translate } from '../../lib/copy.js';
 import type { GameSocket } from '../../lib/socket.js';
-import { SketchButton } from '../sketch/SketchButton.js';
+import { CardButton } from '../craft/CardButton.js';
+import { Sheet } from '../craft/Sheet.js';
 import { AvatarPicker } from './AvatarPicker.js';
 
 const ACK_TIMEOUT_MS = 5000;
@@ -85,25 +86,29 @@ export function ChangeAvatarDialog({
   };
 
   return (
+    // A fresh grained sheet laid over the lobby (Craft look F88), on plain paper so the lobby
+    // doesn't show through the tear.
     <div
       role="dialog"
       aria-modal="true"
       aria-labelledby="change-avatar-title"
       aria-busy={sending}
-      className="absolute inset-0 z-20 flex flex-col gap-3 overflow-y-auto overscroll-contain paper-dots bg-paper px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] font-hand text-ink"
+      className="absolute inset-0 z-20 flex flex-col overflow-y-auto overscroll-contain bg-paper pt-1 font-hand text-ink"
     >
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="change-avatar-title" className="text-[28px] leading-tight font-normal">
-          {t('changeAvatar')}
-        </h2>
-        <SketchButton ref={done} onClick={onClose} className="shrink-0">
-          {t('settingsDone')}
-        </SketchButton>
-      </div>
-      <AvatarPicker avatar={avatar} onAvatar={(next) => void pick(next)} t={t} />
-      <p role="status" className="min-h-[1.5em] text-center text-lg text-red">
-        {error ?? ''}
-      </p>
+      <Sheet className="flex flex-1 shrink-0 flex-col gap-3 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="change-avatar-title" className="text-[28px] leading-tight font-normal">
+            {t('changeAvatar')}
+          </h2>
+          <CardButton ref={done} onClick={onClose} className="shrink-0">
+            {t('settingsDone')}
+          </CardButton>
+        </div>
+        <AvatarPicker avatar={avatar} onAvatar={(next) => void pick(next)} t={t} />
+        <p role="status" className="min-h-[1.5em] text-center text-lg text-red">
+          {error ?? ''}
+        </p>
+      </Sheet>
     </div>
   );
 }

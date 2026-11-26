@@ -166,7 +166,8 @@ export function DoodlePad({ storageKey, t }: Props) {
       <div className="flex min-h-30 flex-1 justify-center [container-type:size]">
         <div
           ref={boxRef}
-          className="aspect-square w-[min(100cqw_-_2rem,100cqh)] rounded-md border-2 border-dashed border-soft bg-paper/70"
+          // A cream canvas card (Craft lobby): a `dot` hairline round it and the card's soft shadow.
+          className="aspect-square w-[min(100cqw_-_2rem,100cqh)] overflow-hidden rounded-input [background:var(--paper-grain),var(--color-canvas)] shadow-[0_0_0_1px_var(--color-dot),var(--shadow-card)]"
         >
           <canvas
             ref={canvasRef}
@@ -185,7 +186,7 @@ export function DoodlePad({ storageKey, t }: Props) {
             type="button"
             onClick={undo}
             disabled={!canUndo}
-            className="sketch-border min-h-11 min-w-11 bg-paper px-2 text-lg leading-none whitespace-nowrap text-ink hover:bg-none disabled:opacity-40"
+            className="card-stock min-h-11 min-w-11 px-2 text-lg leading-none whitespace-nowrap text-ink transition-[translate,box-shadow] duration-120 ease-snap not-disabled:active:[--stock-e:1px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen disabled:opacity-40 motion-safe:not-disabled:active:translate-y-[3px]"
           >
             {t('doodleUndo')}
           </button>

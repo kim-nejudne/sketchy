@@ -79,8 +79,8 @@ export function HostPlayerList({
           return (
             <li
               key={p.pid}
-              // Dashed rules between rows (the sketchbook's roster), in `dot`.
-              className={`flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-dashed border-dot pb-1 ${p.connected ? '' : 'opacity-60'}`}
+              // Hairlines between rows (the Craft roster), in `dot`.
+              className={`flex flex-wrap items-center justify-between gap-2 border-b border-dot pb-1 ${p.connected ? '' : 'opacity-60'}`}
             >
               <span className={`flex min-w-0 items-center gap-2 ${sz.name}`}>
                 <Avatar player={p} size={sz.avatar} />

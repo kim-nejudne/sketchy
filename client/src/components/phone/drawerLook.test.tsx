@@ -12,7 +12,7 @@ import { DEFAULT_TOOL } from '../../lib/tools.js';
 import { DrawerTurn, GuessLine, HOST_PILL_ROOM } from './DrawerTurn.js';
 import { DrawToolbar } from './DrawToolbar.js';
 import { HostDrawer } from './HostDrawer.js';
-import { RINGS_ROW_PX, SpiralRings } from '../sketch/SpiralRings.js';
+import { TORN_ROW_PX } from '../craft/Sheet.js';
 import { WordChoice } from './WordChoice.js';
 
 const noop = () => {};
@@ -256,11 +256,10 @@ describe('the Host pill', () => {
 
   it('sits in the drawer bar’s first row, a hand-bordered pill in a 44 px tap area', () => {
     const html = pill('drawer');
-    // Just under the rings (the same constant sizes their row), at the bar's right end.
-    expect(html).toMatch(
-      /^<div style="top:calc\(env\(safe-area-inset-top\) \+ 30px\)" class="absolute right-/,
-    );
-    expect(renderToStaticMarkup(<SpiralRings />)).toContain(`style="height:${RINGS_ROW_PX}px"`);
+    // On the sheet (F88), which starts under the 30 px kraft row: just past its top padding
+    // (`pt-2`), clear of the connection dot, at the bar's right end.
+    expect(html).toMatch(/^<div class="absolute top-2.5 right-1 z-30"/);
+    expect(TORN_ROW_PX).toBe(30);
     expect(html).toMatch(/<button[^>]*class="flex min-h-11 min-w-11 [^"]*items-start/);
     expect(html).toMatch(
       /<span class="[^"]*border-2 border-ink bg-paper[^"]*"><span aria-hidden="true">👑<\/span> Host<\/span>/,

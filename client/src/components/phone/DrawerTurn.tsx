@@ -224,7 +224,7 @@ export function TurnUpright({ clock, t }: { clock: string; t: Translate }) {
   return (
     <div
       role="alert"
-      className="paper-dots absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 bg-paper px-6 text-center font-hand text-ink"
+      className="paper-grain absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-6 text-center font-hand text-ink"
     >
       <svg aria-hidden viewBox="0 0 48 48" className="size-16" fill="none" stroke="currentColor">
         <rect x="14" y="6" width="20" height="36" rx="3" strokeWidth="3" />

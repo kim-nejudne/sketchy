@@ -246,17 +246,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F87 Craft landing and join form
 
-- [ ] F88 Craft phone shell and lobby
-  - Spec: UI by role and phase (Guesser phone, Host controls, Look and feel); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Lobby)
-  - Depends: F87
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - `Play.tsx` shows the kraft desk in the top `TORN_ROW_PX` (30 px, renamed from `RINGS_ROW_PX`) and the page as a `Sheet` below it. Toasts, the kicked page, the rotate-back prompt and the connection dot sit on that sheet.
-    - The guest lobby (`#craft-lobby`, guesser) is a lined sheet: disc avatar with Change avatar, the waiting line with the host's name in colour, Who's here with discs and the count, the doodle pad as a `canvas` card with `shadow-card` and its note, and Leave (still two taps).
-    - The host lobby (`#craft-lobby`, drawer frame) is a grained sheet: "Room KPRW" as a sentence-case label, "You're the host 👑", the roster on hairlines (`HostPlayerList` with Kick and the crown actions unchanged), a full-width primary card button, and the settings line with Change.
-    - The Change-avatar dialog is a sheet with disc cells.
-    - Both lobbies fit 360×560 with the doodle pad.
-  - Tests: existing `hostPhone`, `phoneViews`, `ChangeAvatar`, `ConnectionDot` and `lobbyLook` tests green (the look test rewritten)
+- [x] F88 Craft phone shell and lobby
 
 - [ ] F89 Craft drawer phone
   - Spec: UI by role and phase (Drawer phone); Canvas and drawing tools (Tools); docs/design/CRAFT.md (Surfaces: Drawer)
