@@ -109,8 +109,44 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F87 (Craft landing and join form on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/` on an iPhone (Safari) and the budget Android (Chrome); on the laptop, start a game and scan its QR with each phone · the landing is a cream sheet torn along its top under a strip of kraft, with both cards (tape on top) and Start on screen without scrolling; tapping the code cells brings up the keyboard and typed letters fill the cells in capitals; on the join form the name field shows a blue ring when focused and typing in it doesn't lag (the sheet's shadow filter), the avatar discs are easy to hit, and the page scrolls smoothly if the keyboard pushes the grid below; with the iPhone in landscape and on a notched phone, the sheet's text stays clear of the notch and home bar.
 - [ ] F88 (Craft phone shell and lobby on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome); the first to join holds the crown · every `/play` page (lobby, choosing, drawing, guessing, results) is a cream sheet torn along its top under a 30 px strip of kraft; the green connection dot sits on the torn edge at top right, clear of the drawer's 👑 Host pill; the guest lobby is lined with the doodle pad as a cream card with a soft shadow, and drawing on it doesn't lag on the Android (the full-screen sheet's shadow filter); the host lobby reads "Room ABCD" in plain grey, then the roster on thin solid lines and a pear Start card that presses down; the avatar's ✏️ opens Change avatar as a fresh torn sheet; Leave's second-tap state is brick-red card; turn the drawer's phone sideways and "Turn your phone upright" is on grained paper; in landscape on a notched phone the kraft shows beside the sheet and nothing hides under the notch. Also decide the F58 host-lobby check above (still scrolls to the pad at 360×560).
 - [ ] F89 (Craft drawer phone on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome) plus one more player; play a turn as the drawer · the word cards read as card stock with kraft tape and a coral tag and press down when tapped; drawing on the rounded pad feels as smooth as before (no lag from the grain or the rounded canvas); the swatch rings and the Size/Eraser/Undo/Clear buttons fit with nothing cut off at the edges; a near-miss shows "… is close!" on amber and a correct guess shows "✓ … got it!" for about 2 s
+- [ ] F90 (Craft guesser phone on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome) plus one more player; guess during someone else's turn · the guess field is a cream card with a blue focus ring and a blue round send button that presses down; with the keyboard up the field and the "So close!" note stay above it, and the keyboard stays up after each send; wrong tries are struck through in brick red with ✗ and a near miss is circled "close!"; after the right word: a green ✓, "Got it!" and a tilted coral +points sticker (never the word), then six round card reaction buttons that press down, the tapped one turning pear; "+N this turn" sits in the margin; the choosing page shows the drawer's disc and the blue ring
 
 <!-- entries below, newest first -->
+## F90 — Craft guesser phone (2026-11-26)
+**What changed:** **New dependencies:** none. Only `GuesserTurn.tsx` and its look test changed; the layout, the wiring and the copy are as F60 and F79 left them.
+- **Guess field:** the join form's card-stock input (`card`, `rounded-input`, a 1.5 px `soft` inset outline, `caret-pen`, the 3 px `pen` focus ring), 54 px tall with 24 px type, in the same 56 px row near the top. `outline-none` is gone, so the focus ring shows. Input attributes and keep-focus-after-send are unchanged.
+- **Send:** a 52 px `pen` disc with `card` text on a 4 px `pen-deep` edge that flattens to 1 px on a press (the 3 px move under `motion-safe` only), with a `pen` focus ring. It still never takes focus from the field.
+- **Tries:** unchanged technique (brick strike and ✗, the circled "close!"), now on the lined sheet; "So close!" sits on the pear band (`highlight`, F86).
+- **Got it:** the `Stamp` became a coral `Sticker` (+points, tilted, figures level). No word, as before.
+- **Reactions:** round `card-stock` buttons (56 px, 3×2) that press down; the one just sent is pear, the rest rest at half opacity; each has a `pen` focus ring.
+- **Choosing, mid-game join, "👀 Watch the Screen", the margin points:** already tokens only (the disc and ring recoloured in F86); unchanged.
+
+**Sizes:** `npm run size` gives join JS **118.1 of 120 KB**, and CSS and fonts **55.9 of 59.0 KB**.
+
+**Decisions:** DECISIONS row 116 (the field and its always-on focus ring, the send disc, the flush strike, the caption-less sticker, the 3×2 reactions, and the line rhythm deferred to Backlog).
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2098 tests** in 143 files, and build.
+- **Tests:** `guesserLook.test.tsx` was rewritten for the Craft look, going from 17 to 19 cases: the card-stock field, its pen focus ring without `outline-none`, the send disc and its press, the brick strike and circled close, the coral sticker (no `data-stamp`, no word), the round card-stock reactions with focus and press, the `Sticker` helper, and the DoD token grep over `GuesserTurn.tsx` and `NameInColour.tsx`. `GuesserTurn` behaviour tests and `phoneViews` are green unchanged.
+- **Playtest `.playtest/F90/` (gitignored):** `scenario.ts` uses the Screen, Mika drawing, Jun and Bea guessing, and a late joiner. All 7 steps pass, with no console errors in any role.
+  - **No overflow** (document and `main`) while choosing, drawing and after got it, at 360×560, 390×664 and 412×780.
+  - **Field:** 54 px, 14 px radius, `pen` caret, top at y≈140 of 560; it keeps focus after a send; all five input attributes are present.
+  - **Close:** "So close!" toast and a circled "close!" try. **Wrong:** ✗, no "+0" and no rank.
+  - **Got it:** ✓, "Got it!", a "+285" sticker, 6 reactions and "+285 this turn" in the margin; the word is in no guesser's DOM nor the Screen's.
+  - **Mid-game join:** the late joiner lands on the field with "Watch the Screen" and no overflow.
+  - **Screenshots:** `1-choosing`, `2-drawing`, `3-wrong`, `4-close`, `5-gotit-Jun.png` and `7-midjoin-Late.png` (360×560), next to `mockup-{choosing,drawing,close,gotit}.png` (`mockup.mjs`). The got-it shot is mid-pop, so it looks faded.
+- **What still differs from `craft.html`:**
+  - The tries sit 7–15 px above the rules (Backlog; DECISIONS 116 (6)).
+  - The reactions are a 3×2 grid, not one row of six, which would not fit right of the margin.
+  - The field shows the `pen` focus ring all turn (it always has focus); the mockup draws it unfocused.
+  - The category chip has its F86 outline, and the hint letters' count "(7, 5)" sits after the blanks, as before.
+- **Reviews:**
+  - spec-checker: PASS WITH FIXES. Done: this entry, DECISIONS 116, the measured fit at all three sizes, size and `/verify` recorded, the Kim check for the keyboard. The line rhythm is deferred with a DECISIONS row and a Backlog item. The pear band is F86's `highlight` utility, checked in `index.css`.
+  - mobile-ux-reviewer: PASS, no Must-fix. Its Should-fix (fit at the larger sizes and keyboard-up) is covered by the playtest's overflow checks at 390×664 and 412×780 and by the F90 Kim check. Nits done: the strike overhang was clipped by `truncate`, so it is back to flush; the header comment is rewrapped.
+  - The secrets reviewer was not run: no `server/`, `shared/` or ink code changed.
+
+**How to try it:** run `npm run dev`. Open `http://localhost:5173/` and Start a Screen, then join three phones at 360×560 in devtools and start. On a guesser: the choosing page, then the field; send a wrong word, a near miss, then the word. On real phones, use the F90 Kim check.
+
 
 ## F89 — Craft drawer phone (2026-11-26)
 **What changed:** **New dependencies:** none.

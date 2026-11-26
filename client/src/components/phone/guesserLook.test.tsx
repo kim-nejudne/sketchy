@@ -1,6 +1,6 @@
-// The sketchbook guesser phone (F60): markup and source checks. The look itself, the "So close!"
-// toast and the fit are checked by the F60 playtest against the mockup
-// (`sketchbook.html#sketch-drawing`, `-close`, `-gotit`, `-choosing`).
+// The Craft guesser phone (F90, after the sketchbook one of F60): markup and source checks. The
+// look itself, the "So close!" toast and the fit are checked by the F90 playtest against the mockup
+// (`craft.html#craft-drawing`, `-close`, `-gotit`, `-choosing`).
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -8,7 +8,7 @@ import { DEFAULT_SETTINGS } from '../../../../shared/constants.js';
 import type { PlayerChipView, PlayerView } from '../../../../shared/types.js';
 import { t, type Translate } from '../../lib/copy.js';
 import type { OwnGuess } from '../../lib/phone.js';
-import { Stamp } from '../sketch/Stamp.js';
+import { Sticker } from '../craft/Sticker.js';
 import { GuesserTurn } from './GuesserTurn.js';
 import { NameInColour } from './NameInColour.js';
 
@@ -91,8 +91,8 @@ const render = (v: PlayerView, misses: OwnGuess[] = [], tr: Translate = t) =>
     />,
   );
 
-describe('the guesser page (F60)', () => {
-  it('starts right of the red margin', () => {
+describe('the guesser page (F60, F90)', () => {
+  it('starts right of the margin line', () => {
     expect(render(view('DRAWING'))).toMatch(/^<div class="[^"]*pl-\[62px\]/);
   });
 
@@ -114,12 +114,14 @@ describe('the guesser page (F60)', () => {
     );
   });
 
-  it('has a pen-underlined guess line with a pen caret and a round pen send button, above the tries', () => {
+  it('has a card-stock guess field with a pen caret, keeping its input attributes, above the tries', () => {
     const html = render(view('DRAWING'), [{ text: 'pillow', close: false }]);
-    expect(html).toMatch(/<form class="[^"]*border-b-\[3px\] border-pen/);
-    expect(html).toMatch(/<input [^>]*class="[^"]*text-\[26px\][^"]*caret-pen/);
-    expect(html).toMatch(/<button type="submit" aria-label="Send" class="wobbly [^"]*bg-pen/);
-    expect(html).toMatch(/aria-label="Send"[^>]*><svg [^>]*aria-hidden="true"/);
+    expect(html).toMatch(/<form class="flex h-14 items-center/);
+    const input = html.match(/<input [^>]*>/)![0];
+    expect(input).toMatch(
+      /class="h-\[54px\] [^"]*rounded-input bg-card [^"]*shadow-\[inset_0_0_0_1\.5px_var\(--color-soft\)\] caret-pen/,
+    );
+    expect(input).toContain('text-[24px]');
     for (const attr of [
       'autocomplete="off"',
       'autocorrect="off"',
@@ -131,7 +133,29 @@ describe('the guesser page (F60)', () => {
     expect(html.indexOf('<form')).toBeLessThan(html.indexOf('data-try'));
   });
 
-  it('strikes a wrong try through in red pen with ✗ and circles a close one "close!", newest first', () => {
+  it('rings the guess field in pen on focus, never with `outline-none`', () => {
+    const input = render(view('DRAWING')).match(/<input [^>]*>/)![0];
+    expect(input).toMatch(
+      /focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen/,
+    );
+    expect(input).not.toMatch(/outline-none|outline-hidden/);
+  });
+
+  it('sends with a round pen button on a pen-deep edge that presses down', () => {
+    const send = render(view('DRAWING')).match(/<button type="submit"[^>]*>/)![0];
+    expect(send).toContain('aria-label="Send"');
+    expect(send).toMatch(/size-\[52px\][^"]*rounded-full bg-pen text-card/);
+    expect(send).toContain('shadow-[0_4px_0_0_var(--color-pen-deep)]');
+    expect(send).toContain('active:shadow-[0_1px_0_0_var(--color-pen-deep)]');
+    expect(send).toContain('motion-safe:active:translate-y-[3px]');
+    expect(send).toMatch(
+      /focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen/,
+    );
+    expect(send).not.toContain('wobbly');
+    expect(render(view('DRAWING'))).toMatch(/aria-label="Send"[^>]*><svg [^>]*aria-hidden="true"/);
+  });
+
+  it('strikes a wrong try through in brick red with ✗ and circles a close one "close!", newest first', () => {
     const html = render(view('DRAWING'), [
       { text: 'pillow', close: false },
       { text: 'slippers pls', close: true },
@@ -152,8 +176,8 @@ describe('the guesser page (F60)', () => {
   });
 });
 
-describe('this turn’s points in the margin (F60)', () => {
-  it('writes "+270 this turn" in red Nunito in the margin, and never a rank', () => {
+describe('this turn’s points in the margin (F60, F90)', () => {
+  it('writes "+270 this turn" in brick-red Nunito in the margin, and never a rank', () => {
     const html = render(view('DRAWING', { points: 270 }));
     expect(html).toMatch(
       /data-margin-points="true" class="absolute [^"]*left-0 w-\[46px\][^"]*text-red/,
@@ -173,33 +197,40 @@ describe('this turn’s points in the margin (F60)', () => {
   });
 });
 
-describe('got it (F60)', () => {
+describe('got it (F60, F90)', () => {
   const html = render(view('DRAWING', { points: 270 }));
 
-  it('shows a big ✓ in the success colour, "Got it!" and a +270 stamp, never the word', () => {
+  it('shows a big ✓ in the success colour, "Got it!" and a +270 coral sticker, never the word', () => {
     expect(html).toMatch(/data-gotit="true"/);
     expect(html).toMatch(/text-success">✓</);
     expect(html).toMatch(/text-\[44px\][^"]*">Got it!</);
-    expect(html).toMatch(/data-stamp="true" class="[^"]*border-red[^"]*">\+270</);
+    expect(html).toMatch(/data-sticker="true" class="[^"]*var\(--color-coral\)[^"]*"><span>\+270</);
+    expect(html).not.toContain('data-stamp');
     expect(html).toContain('<span class="sr-only">✓ You got it! +270</span>');
     expect(html).not.toContain('qz');
   });
 
-  it('drops the blanks and the guess line, then offers the reactions as 56 px wobbly circles', () => {
+  it('drops the blanks and the guess field, then offers the reactions as 56 px round card buttons', () => {
     expect(html).not.toContain('data-blank');
     expect(html).not.toContain('<input');
     const reactions = html.match(/<button type="button" aria-label="Send [^"]+"[^>]*>/g)!;
     expect(reactions).toHaveLength(6);
     for (const b of reactions) {
-      expect(b).toMatch(/class="wobbly /);
-      expect(b).toMatch(/\bsize-14\b/);
-      expect(b).toMatch(/border-\[2\.5px\] border-ink/);
+      expect(b).toMatch(/class="card-stock grid size-14 place-items-center rounded-full /);
+      expect(b).toContain('active:[--stock-e:1px]');
+      expect(b).toContain('motion-safe:active:translate-y-[3px]');
+      expect(b).toMatch(
+        /focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen/,
+      );
+      expect(b).not.toMatch(/wobbly|border-ink|_0_var\(--color-ink\)/);
+      // None sent yet: none pear, none resting.
+      expect(b).not.toMatch(/card-stock-primary|opacity-50/);
     }
     expect(html.indexOf('data-gotit')).toBeLessThan(html.indexOf('role="group"'));
   });
 });
 
-describe('the drawer choosing (F60)', () => {
+describe('the drawer choosing (F60, F90)', () => {
   const html = render(view('CHOOSING', { remainingMs: 10_000 }));
 
   it('shows Mika’s avatar, "Mika is choosing a word…" in her colour and the ring', () => {
@@ -223,19 +254,24 @@ describe('the helpers (F60)', () => {
     ).toBe('Waiting for ');
   });
 
-  it('Stamp is red Nunito in a red oval, with an optional caption', () => {
-    const html = renderToStaticMarkup(<Stamp value="+320" caption="for your drawing" big />);
-    expect(html).toMatch(/rounded-\[50%\] border-\[3px\] border-red font-num/);
-    expect(html).toContain('text-[44px]');
-    expect(html).toMatch(/<small class="[^"]*font-hand[^"]*">for your drawing<\/small>/);
+  it('Sticker (got it) is Nunito in ink on a tilted coral pill, its figures level', () => {
+    const html = renderToStaticMarkup(<Sticker value="+270" />);
+    expect(html).toMatch(/-rotate-4 [^"]*rounded-full [^"]*var\(--color-coral\)[^"]*font-num/);
+    expect(html).toContain('*:rotate-4');
+    expect(html).toContain('text-[30px]');
+    expect(html).toContain('text-ink');
   });
 });
 
-describe('the restyled files (F60)', () => {
-  it('use tokens only: no hex or white classes', () => {
-    for (const file of ['./GuesserTurn.tsx', './NameInColour.tsx', '../sketch/Stamp.tsx']) {
+describe('the restyled files (F90)', () => {
+  it('use only Craft tokens: no hex, white or sketchbook primitive, no hard ink shadow', () => {
+    for (const file of ['./GuesserTurn.tsx', './NameInColour.tsx']) {
       const src = read(file);
-      expect(src, file).not.toMatch(/#[0-9A-Fa-f]{6}\b|white\/\d|text-white|bg-white/);
+      expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b|white\/\d|text-white|bg-white/);
+      expect(src, file).not.toMatch(
+        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|\bTape\b|\bStamp\b|sketchButtonClass/,
+      );
+      expect(src, file).not.toMatch(/_0_var\(--color-ink\)/);
     }
   });
 

@@ -11,11 +11,11 @@ import { GUESS_NOTICE_MS, guessAnswer, type OwnGuess } from '../../lib/phone.js'
 import { formatClock, hintLetters } from '../../lib/screen.js';
 import { useCountdown } from '../../lib/useCountdown.js';
 import { Avatar } from '../Avatar.js';
+import { Sticker } from '../craft/Sticker.js';
 import { Blanks } from '../sketch/Blanks.js';
 import { CategoryChip } from '../sketch/CategoryChip.js';
 import { CountdownRing } from '../sketch/CountdownRing.js';
 import { Highlight } from '../sketch/Highlight.js';
-import { Stamp } from '../sketch/Stamp.js';
 import { copyAround, NameInColour } from './NameInColour.js';
 
 interface Props {
@@ -35,13 +35,13 @@ interface Props {
 }
 
 /**
- * A guesser's phone in CHOOSING and DRAWING (UI by role and phase, Guesser phone; Sketchbook
- * Guesser), a ruled page with a red margin: the Nunito clock and "✏️ Mika drawing", the blanks,
- * the guess line near the top (so the keyboard never covers it), "So close!" on the highlighter,
- * then this phone's tries on the lines. After a correct guess: a big ✓, "Got it!" and a +points
- * stamp, never the word, then the reactions. This turn's points sit in the margin. While the
- * drawer chooses: their avatar, "Mika is choosing a word…" and the ring. No drawing here, on
- * purpose.
+ * A guesser's phone in CHOOSING and DRAWING (UI by role and phase, Guesser phone; Craft Guesser),
+ * a lined sheet with the margin line: the Nunito clock and "✏️ Mika drawing", the blanks, the
+ * card-stock guess field near the top (so the keyboard never covers it), "So close!" on the pear
+ * band, then this phone's tries on the lines. After a correct guess: a big ✓, "Got it!" and a
+ * +points sticker, never the word, then the reactions. This turn's points sit in the margin.
+ * While the drawer chooses: their avatar, "Mika is choosing a word…" and the ring. No drawing
+ * here, on purpose.
  */
 export function GuesserTurn({
   view,
@@ -124,7 +124,7 @@ export function GuesserTurn({
   const points = view.me.turnPoints;
 
   return (
-    // A ruled page (the page's `paper-ruled`): everything sits right of the red margin, where only
+    // A lined sheet (Play's `Sheet lined`): everything sits right of the margin line, where only
     // this turn's points are written.
     <div className="relative flex h-full flex-col pt-1 pr-[22px] pb-3 pl-[62px]">
       {drawing ? (
@@ -168,11 +168,7 @@ export function GuesserTurn({
               )}
               {/* The note lives with the box, so it takes no room while empty. */}
               <div className="mt-1 flex shrink-0 flex-col">
-                <form
-                  onSubmit={submit}
-                  // The pen underline is the box; focused, it thickens (a shadow, so nothing moves).
-                  className="flex h-14 items-center gap-2 border-b-[3px] border-pen focus-within:shadow-[0_2px_0_var(--color-pen)]"
-                >
+                <form onSubmit={submit} className="flex h-14 items-center gap-2.5">
                   <input
                     ref={inputRef}
                     value={text}
@@ -186,14 +182,16 @@ export function GuesserTurn({
                     autoCapitalize="off"
                     spellCheck={false}
                     enterKeyHint="send"
-                    className="h-full w-full min-w-0 bg-transparent text-[26px] text-ink caret-pen outline-none placeholder:text-soft"
+                    // Card stock without grain, as on the join form; never `outline-none`, or the ring is lost.
+                    className="h-[54px] w-full min-w-0 rounded-input bg-card px-3.5 text-[24px] text-ink shadow-[inset_0_0_0_1.5px_var(--color-soft)] caret-pen placeholder:text-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
                   />
                   <button
                     type="submit"
                     aria-label={t('send')}
                     // Tapping send must not take focus from the box, or the keyboard drops.
                     onMouseDown={(e) => e.preventDefault()}
-                    className="wobbly grid size-12 shrink-0 place-items-center bg-pen text-paper focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-ink active:scale-95"
+                    // Round `pen` card stock on a `pen-deep` edge that presses down, as the card buttons do.
+                    className="mb-1 grid size-[52px] shrink-0 place-items-center rounded-full bg-pen text-card shadow-[0_4px_0_0_var(--color-pen-deep)] transition-[translate,box-shadow] duration-120 ease-snap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen active:shadow-[0_1px_0_0_var(--color-pen-deep)] motion-safe:active:translate-y-[3px]"
                   >
                     <SendIcon />
                   </button>
@@ -246,7 +244,7 @@ export function GuesserTurn({
 
 /**
  * This phone's own wrong and close tries (the last `OWN_GUESSES_SHOWN`), one to a ruled line,
- * newest first, so the latest sits by the "So close!" note: a wrong one struck through in red pen
+ * newest first, so the latest sits by the "So close!" note: a wrong one struck through in brick red
  * with ✗, a close one circled "close!". On a page too short for all of them, the oldest drop off
  * the bottom.
  */
@@ -294,7 +292,7 @@ function Tries({ misses, t }: { misses: OwnGuess[]; t: Translate }) {
 }
 
 /**
- * After a correct guess: a big ✓ in the success colour, "Got it!" and the points on a red stamp,
+ * After a correct guess: a big ✓ in the success colour, "Got it!" and the points on a coral sticker,
  * never the word. Screen readers hear "✓ You got it! +270" in one piece.
  */
 function GotIt({ points, t }: { points: number; t: Translate }) {
@@ -312,14 +310,14 @@ function GotIt({ points, t }: { points: number; t: Translate }) {
         {t('gotItHeading')}
       </span>
       <span aria-hidden>
-        <Stamp value={`+${points}`} />
+        <Sticker value={`+${points}`} />
       </span>
     </div>
   );
 }
 
 /**
- * This turn's points, written in red pen in the left margin: "+270" in Nunito over "this turn".
+ * This turn's points, written in brick red in the left margin: "+270" in Nunito over "this turn".
  * Never "+0" (the caller leaves it out) and never a rank.
  */
 function MarginPoints({ points, t }: { points: number; t: Translate }) {
@@ -365,6 +363,7 @@ function blanksLabel(mask: readonly string[], t: Translate): string {
 /**
  * The reactions that replace the guess box once a guesser has the word: emoji only, no free text,
  * so nobody can hint it. The server takes one a second; the row rests for that long after a tap.
+ * Each is a round card button; the one just sent turns pear.
  */
 export function ReactionRow({ onReact, t }: { onReact: (emoji: Reaction) => void; t: Translate }) {
   // The one just sent, lit while the row rests, so the guesser sees it went.
@@ -397,8 +396,8 @@ export function ReactionRow({ onReact, t }: { onReact: (emoji: Reaction) => void
               setSent(emoji);
               onReact(emoji);
             }}
-            className={`wobbly grid size-14 place-items-center border-[2.5px] border-ink text-[28px] leading-none shadow-[2px_3px_0_var(--color-ink)] transition-opacity active:translate-x-px active:translate-y-0.5 active:shadow-none ${
-              sent === emoji ? 'bg-hl' : `bg-paper ${resting ? 'opacity-50' : ''}`
+            className={`card-stock grid size-14 place-items-center rounded-full text-[28px] leading-none transition-[translate,box-shadow,opacity] duration-120 ease-snap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen active:[--stock-e:1px] motion-safe:active:translate-y-[3px] ${
+              sent === emoji ? 'card-stock-primary' : resting ? 'opacity-50' : ''
             }`}
           >
             {emoji}

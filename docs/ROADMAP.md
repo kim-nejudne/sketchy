@@ -250,18 +250,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F89 Craft drawer phone
 
-- [ ] F90 Craft guesser phone
-  - Spec: UI by role and phase (Guesser phone); Guess matching (Near misses); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Guesser)
-  - Depends: F88
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The page is a lined sheet with the margin line. The top line is the Nunito timer and "✏️ Mika drawing", then the category chip and the blanks.
-    - The guess field is a card-stock input (`card`, 14 px radius, 1.5 px `soft` outline, the `pen` caret) with a round `pen` send button on a `pen-deep` edge. It stays near the top, keeps focus after a send, and keeps its input attributes.
-    - Wrong tries are struck through in `red` with ✗; a close guess is circled "close!", with the "So close!" pear-band toast. This turn's points sit in the margin, never "+0" and never a rank.
-    - Got it (`#craft-gotit`) shows the `success` ✓, "Got it!" and a +points `Sticker`, never the word, then the reactions as round card buttons.
-    - Choosing shows the drawer's disc, "Mika is choosing a word…" and the ring. Mid-game join and "👀 Watch the Screen" are restyled.
-    - No overflow at 360×560, 390×664 or 412×780, with the keyboard-safe guess position kept.
-  - Tests: existing `GuesserTurn`, `phoneViews` and `guesserLook` tests green (the look test rewritten); no word on the got-it panel (existing secrecy tests)
+- [x] F90 Craft guesser phone
 
 - [ ] F91 Craft phone results and overlays
   - Spec: UI by role and phase (Guesser phone, Drawer phone, Host controls); Game flow and state machine (Pausing); docs/design/CRAFT.md (Surfaces: Results and overlays)
@@ -359,6 +348,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 ## Backlog
 
+- Guesser line rhythm (F90, DECISIONS 116 (6)): the tries sit 7–15 px above the lined sheet's rules because the blocks above them aren't multiples of 34 px. Snap the clock row, blanks, chip, field and toast to the 34 px grid (or offset the rules to the tries' list) if it can be done without losing room at 360×560.
 - Drawer bar at 360 px with the 👑 Host pill and a category chip: the word truncates to 3 letters ("man…") while the chip keeps "Everyd…" and the count reads "0 of 2 got …" (F89 playtest; layout unchanged since F79). Let the chip go down to its emoji first (e.g. `basis-[2.4em]` or hide its title under 380 px).
 - F86 ux review: if the Craft sheets' `paper-shadow` filter (three drop shadows) makes typing or scrolling lag on a budget Android, give `Sheet` a `shadow={false}` and use it on full-screen phone sheets.
 - Admin inputs show no keyboard focus ring: `outline-none` with `focus-visible:outline-3` resolves the style to `none` (`pages/admin/adminUi.tsx:22`, `pages/admin/Generate.tsx:184`); drop `outline-none` as F87 did for the join name field (F87 ux review).
