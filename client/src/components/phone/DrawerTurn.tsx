@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { LAST_SECONDS_MS } from '../../../../shared/constants.js';
-import type { PlayerView } from '../../../../shared/types.js';
+import type { PlayerChipView, PlayerView } from '../../../../shared/types.js';
 import type { DrawerInkLink } from '../../ink/drawerSync.js';
 import type { PadState } from '../../ink/padTools.js';
 import type { Translate } from '../../lib/copy.js';
@@ -12,6 +12,7 @@ import { useDrawLock } from '../../lib/useDrawLock.js';
 import { CategoryChip } from '../sketch/CategoryChip.js';
 import { DrawPad, type PadControls } from './DrawPad.js';
 import { DrawToolbar } from './DrawToolbar.js';
+import { NameInColour } from './NameInColour.js';
 
 interface Props {
   view: PlayerView;
@@ -21,6 +22,8 @@ interface Props {
   paused: boolean;
   /** Who is close, while "Bea is close!" is up (`closeAlert.ts`). */
   closePid: string | null;
+  /** Who just guessed it, while "✓ Jun got it!" is up (a second `closeAlert.ts` store). */
+  gotItPid?: string | null;
   /**
    * The crown holder's 👑 Host pill sits at the end of the bar's first row. The page places it
    * (outside this view, so it stays in reach while paused); the bar keeps its room free.
@@ -34,10 +37,10 @@ export const HOST_PILL_ROOM = 'pr-[5.5rem]';
 
 /**
  * The drawer's phone in DRAWING (UI by role and phase, Drawer phone and Drawer layout; Sketchbook
- * Drawer), on the page's dot grid: a 56 px bar with the word (16 px in `soft`, so the next person
+ * Drawer, Craft Drawer), on the grained sheet: a 56 px bar with the word (16 px in `soft`, so the next person
  * on the couch can't read it), the Nunito clock (`red` in the last 10 s), "2 of 4 got it", room
- * for the 👑 Host pill, and the latest wrong guess (or "Bea is close!" on an amber swash for 2 s);
- * the square pad in its ink frame, with "Start with one big shape. Anything helps!" in `pen` at
+ * for the 👑 Host pill, and the latest wrong guess (or "Bea is close!" on the amber band, or
+ * "✓ Jun got it!", for 2 s); the square `canvas` pad with a `dot` line and a card shadow, with "Start with one big shape. Anything helps!" in `pen` at
  * its top edge if nothing is drawn 10 s in; two 48 px rows. Scroll, zoom and
  * pull-to-refresh are locked while it shows (`touch-none` on the whole view, so a pinch on the bar
  * or the toolbar doesn't zoom either). The screen stays on through the page's game-long Wake Lock
@@ -53,6 +56,7 @@ export function DrawerTurn({
   ink,
   paused,
   closePid,
+  gotItPid = null,
   hostButton = false,
   t,
 }: Props) {
@@ -137,6 +141,7 @@ export function DrawerTurn({
         </p>
         <GuessLine
           close={closeName || null}
+          gotIt={view.players.find((p) => p.pid === gotItPid) ?? null}
           last={last ? { name: nameOf(last.pid), text: last.text } : null}
           t={t}
         />
@@ -187,26 +192,35 @@ export function DrawerTurn({
 }
 
 /**
- * The second line of the drawer's top bar: "Bea is close!" on an amber highlighter swash while an
- * alert is up, else the latest wrong guess as the view masked it ("•••" when masked). Polite, so it
- * never interrupts.
+ * The second line of the drawer's top bar: "Bea is close!" on the amber band, or "✓ Jun got it!"
+ * with the name in colour, while that alert is up; else the latest wrong guess as the view masked
+ * it ("•••" when masked). Polite, so it never interrupts.
  */
 export function GuessLine({
   close,
+  gotIt = null,
   last,
   t,
 }: {
   close: string | null;
+  gotIt?: Pick<PlayerChipView, 'name' | 'color'> | null;
   last: { name: string; text: string | null } | null;
   t: Translate;
 }) {
   return (
     <p aria-live="polite" className="h-6 truncate text-[17px] leading-6 text-ink">
       {close !== null ? (
-        // The swash is the `highlight` utility with its colour switched to `amber`.
+        // The band is the `highlight` utility with its colour switched to `amber`.
         <strong className="highlight font-normal [--color-hl:var(--color-amber)]">
           {t('isClose', { name: close })}
         </strong>
+      ) : gotIt ? (
+        <>
+          <span aria-hidden="true" className="text-success">
+            ✓
+          </span>{' '}
+          <NameInColour say={(name) => t('gotIt', { name })} player={gotIt} />
+        </>
       ) : last ? (
         `${last.name}: ${last.text ?? '•••'}`
       ) : (

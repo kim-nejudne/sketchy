@@ -304,6 +304,26 @@
   --stock-edge: color-mix(in oklab, var(--color-red) 65%, var(--color-ink));
   color: var(--color-paper);
 }
+/* The drawer's word card (F89): card stock with the ruled header line in `margin` at 30 px and
+   faint `rule` lines every 26 px, the stock's edge, and `shadow-card`. `card-stock-primary` turns it pear. */
+@utility word-card {
+  --stock-e: 4px;
+  border-radius: var(--radius-stock);
+  background:
+    var(--paper-grain),
+    linear-gradient(
+      transparent 30px,
+      var(--color-margin) 30px,
+      var(--color-margin) 32px,
+      transparent 32px
+    ),
+    repeating-linear-gradient(transparent 0 25px, var(--color-rule) 25px 26px),
+    var(--stock, var(--color-card));
+  box-shadow:
+    inset 0 0 0 1.5px var(--stock-edge, var(--color-edge)),
+    0 var(--stock-e) 0 0 var(--stock-edge, var(--color-edge)),
+    var(--shadow-card);
+}
 /* Kraft gummed tape: opaque, with fibre, its long edge torn (the tear strip at 30×4 px). */
 @utility kraft-tape {
   background: var(--paper-fibre), var(--color-tape);

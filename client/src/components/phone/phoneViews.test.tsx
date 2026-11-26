@@ -282,10 +282,8 @@ describe('drawer phone', () => {
     expect(swatches).toHaveLength(9);
     expect(html).toMatch(/aria-label="Black" aria-pressed="true"/);
     expect(html.match(/class="(?:group )?grid size-11 [^"]*"/g)).toHaveLength(8);
-    // F59: wobbly crayons in an ink ring (the sketchbook swatches).
-    expect(
-      html.match(/class="wobbly block size-10 border-\[2\.5px\] border-ink[^"]*"/g),
-    ).toHaveLength(8);
+    // F89: 40 px circles with a card rim and an edge ring (the Craft swatches).
+    expect(html.match(/class="block size-10 rounded-full shadow-\[[^"]*"/g)).toHaveLength(8);
     expect(html).toContain('aria-label="Brush size: medium. Tap to change"');
     expect(html).toMatch(/aria-pressed="false"[^>]*><svg[^>]*>.*?<\/svg>Eraser<\/button>/);
     // Nothing drawn yet: Undo and Clear do nothing.

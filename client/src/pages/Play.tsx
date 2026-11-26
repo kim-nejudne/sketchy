@@ -28,7 +28,7 @@ import { PhoneLobby } from '../components/phone/PhoneLobby.js';
 import { PhoneStandings } from '../components/phone/PhoneStandings.js';
 import { WordChoice } from '../components/phone/WordChoice.js';
 import { createDrawerSync, type DrawerInkLink, type DrawerSync } from '../ink/drawerSync.js';
-import { createCloseAlert } from '../lib/closeAlert.js';
+import { createCloseAlert, routeBarAlert } from '../lib/closeAlert.js';
 import { createConnection } from '../lib/connection.js';
 import { t, type CopyKey } from '../lib/copy.js';
 import {
@@ -98,6 +98,10 @@ export function Play() {
   // The drawer's "Bea is close!" for 2 s (F36), cleared when DRAWING ends.
   const closeAlert = useMemo(() => createCloseAlert(), []);
   const closePid = useSyncExternalStore(closeAlert.subscribe, closeAlert.getSnapshot);
+  // "✓ Jun got it!" on the drawer's bar: the same 2 s store, fed by `correct`. The newer of the two
+  // alerts takes the line.
+  const gotItAlert = useMemo(() => createCloseAlert(), []);
+  const gotItPid = useSyncExternalStore(gotItAlert.subscribe, gotItAlert.getSnapshot);
   // A new player's first view decides whether they joined mid-turn (F23): that turn gets the
   // "You're in!" line on the guess box. A silent rejoin never sets it.
   const freshJoin = useRef(false);
@@ -214,7 +218,10 @@ export function Play() {
       if (gainedCrown(viewRef.current, view)) setCrownToast((n) => n + 1);
       // The drawer never reopens by itself on a crown regained later, or in the next game.
       if (!view.host || view.phase === 'LOBBY') setHostOpen(false);
-      if (view.phase !== 'DRAWING') closeAlert.clear();
+      if (view.phase !== 'DRAWING') {
+        closeAlert.clear();
+        gotItAlert.clear();
+      }
       viewRef.current = view;
       setState({ view, at: performance.now() });
     });
@@ -222,7 +229,7 @@ export function Play() {
       const vibrate = fxVibration(fx);
       if (vibrate !== null) navigator.vibrate?.(vibrate);
       if (fx.kind === 'notEnoughPlayers') setNeedTwoToast((n) => n + 1);
-      if (fx.kind === 'closeAlert') closeAlert.push(fx.pid);
+      routeBarAlert(fx, closeAlert, gotItAlert);
       if (fx.kind === 'wrong' || fx.kind === 'nearMiss') {
         const close = fx.kind === 'nearMiss';
         const text = pendingGuesses.current.shift();
@@ -259,7 +266,7 @@ export function Play() {
       socket.disconnect();
       closeInk();
     };
-  }, [code, validCode, socket, join, closeInk, debugClock, closeAlert, connection]);
+  }, [code, validCode, socket, join, closeInk, debugClock, closeAlert, gotItAlert, connection]);
 
   const startJoin = (name: string, avatar: Avatar) => {
     identityRef.current = { playerKey: newPlayerKey(), name, avatar };
@@ -550,6 +557,7 @@ export function Play() {
               ink={drawerInk}
               paused={view.paused !== null}
               closePid={closePid}
+              gotItPid={gotItPid}
               hostButton={hostInDrawerBar}
               t={t}
             />

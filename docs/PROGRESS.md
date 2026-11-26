@@ -108,8 +108,52 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F86 (Craft primitives on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/dev/sketch` on an iPhone (Safari) and the budget Android (Chrome), and scroll to the kraft section under the sketchbook one · both sheets have a torn top edge with a pale fibre line under the tear and a soft shadow (no straight top edge, no missing paper: the iOS mask works); the grain is a fine speckle, not blotches; pressing Join, Start and Tap again moves each card down onto its edge with no lag; scrolling the page stays smooth on the Android (grain and the sheets' drop-shadow filter repaint cheaply); the kraft tape has torn long edges; the stickers' figures are level while the pill tilts.
 - [ ] F87 (Craft landing and join form on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/` on an iPhone (Safari) and the budget Android (Chrome); on the laptop, start a game and scan its QR with each phone · the landing is a cream sheet torn along its top under a strip of kraft, with both cards (tape on top) and Start on screen without scrolling; tapping the code cells brings up the keyboard and typed letters fill the cells in capitals; on the join form the name field shows a blue ring when focused and typing in it doesn't lag (the sheet's shadow filter), the avatar discs are easy to hit, and the page scrolls smoothly if the keyboard pushes the grid below; with the iPhone in landscape and on a notched phone, the sheet's text stays clear of the notch and home bar.
 - [ ] F88 (Craft phone shell and lobby on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome); the first to join holds the crown · every `/play` page (lobby, choosing, drawing, guessing, results) is a cream sheet torn along its top under a 30 px strip of kraft; the green connection dot sits on the torn edge at top right, clear of the drawer's 👑 Host pill; the guest lobby is lined with the doodle pad as a cream card with a soft shadow, and drawing on it doesn't lag on the Android (the full-screen sheet's shadow filter); the host lobby reads "Room ABCD" in plain grey, then the roster on thin solid lines and a pear Start card that presses down; the avatar's ✏️ opens Change avatar as a fresh torn sheet; Leave's second-tap state is brick-red card; turn the drawer's phone sideways and "Turn your phone upright" is on grained paper; in landscape on a notched phone the kraft shows beside the sheet and nothing hides under the notch. Also decide the F58 host-lobby check above (still scrolls to the pad at 360×560).
+- [ ] F89 (Craft drawer phone on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome) plus one more player; play a turn as the drawer · the word cards read as card stock with kraft tape and a coral tag and press down when tapped; drawing on the rounded pad feels as smooth as before (no lag from the grain or the rounded canvas); the swatch rings and the Size/Eraser/Undo/Clear buttons fit with nothing cut off at the edges; a near-miss shows "… is close!" on amber and a correct guess shows "✓ … got it!" for about 2 s
 
 <!-- entries below, newest first -->
+
+## F89 — Craft drawer phone (2026-11-26)
+**What changed:** **New dependencies:** none.
+- **Choosing (`WordChoice.tsx`):** three word cards, made with a new `word-card` utility in `index.css`. Each card is card stock with grain, the `margin` header line and faint `rule` lines, a 4 px `edge`, `shadow-card`, and `KraftTape top`. The level tag is a small coral pill with `ink` text. The tapped card turns pear (`card-stock-primary`), and a press flattens the edge and moves the card 3 px under `motion-safe` only. "You draw next!" uses the same cards.
+- **Drawing bar (`DrawerTurn.tsx`):** still 56 px.
+  - Row 2 can now show "✓ Jun got it!", with a `success` ✓ and the name in the player's colour, for 2 s.
+  - A second `createCloseAlert` store in `Play.tsx` drives it, fed by the `correct` fx. `routeBarAlert` (`lib/closeAlert.ts`) lets the newer of "close" and "got it" take the line.
+  - "Jun is close!" stays on the amber band.
+- **Host pill (`HostDrawer.tsx`):** `ink` with `paper` text, and a `pen` focus ring. The sheet it opens is still F91's.
+- **Pad (`DrawPad.tsx`):** `rounded-[10px] bg-canvas shadow-card ring-1 ring-dot`, with no tape. The box and the formula are unchanged.
+- **Toolbar (`DrawToolbar.tsx`):**
+  - **Swatches:** 40 px circles with a 2 px `card` rim, a 1.5 px `edge` ring and a 3 px `edge` below. The active one has a 3 px `pen` outline 3 px out. Each has a focus ring.
+  - **Size, Eraser, Undo and Clear:** 44 px `card-stock` buttons, top-aligned in the 48 px row. The Eraser is pear while it is on.
+  - **Lobby doodle pad:** shares the swatches and the Size button, so it changed too.
+
+**Sizes:** `npm run size` gives join JS **118.0 of 120 KB**, and CSS and fonts **56.0 of 59.0 KB**.
+
+**Decisions:** DECISIONS row 115. Two departures from CRAFT.md: the swatch outline is 3 px out, not 4, and "✓ … got it!" on the drawer bar is new behaviour, using existing copy.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2096 tests** in 143 files, and build.
+- **Tests:**
+  - `drawerLook.test.tsx` was rewritten for the Craft look, going from 17 to 22 cases. It covers the word cards, the coral tag, the pear pick, the got-it line, the pad, the swatches and their focus, the card-stock tools, the pear eraser, the ink pill and its focus, and a DoD token grep over the four drawer files and the pill.
+  - `closeAlert.test.ts` gains 3 `routeBarAlert` cases.
+  - `phoneViews` has its swatch look assertion updated, with no behaviour changed.
+- **Playtest `.playtest/F89/` (gitignored):** `scenario.ts` uses the Screen plus three phones. Every step passes, with no console errors in any role.
+  - **No overflow** while choosing or drawing at 360×560, 390×664 and 412×780.
+  - **Pad sizes:** **352 / 382 / 404**, the same as before.
+  - **Rows:** both rows are 48 px, and the tool buttons plus their edge end exactly at the viewport bottom.
+  - **Close:** "castl" for "castle" showed "Jun is close!".
+  - **Got it:** an exact guess showed "✓ Bea got it!" and "1 of 2 got it", gone after 2.6 s.
+  - **Eraser:** turns pear, and tapping a colour leaves it.
+  - **Screenshots:** `2-choosing`, `3-drawing`, `4-close` and `5-gotit-Mika.png`, next to `mockup-{choosing,drawing,close,gotit}.png`.
+- **What still differs from `craft.html`:**
+  - The app's bar has the category chip, so at 360 px with the Host pill the word truncates ("man…") and so can the count. The layout is unchanged since F79; it is in Backlog.
+  - The level tag is a little larger, and the word sits at the card's top, as since F59.
+  - The Host pill sits above the choosing heading, which the mockup omits.
+- **Reviews:**
+  - spec-checker: PASS WITH FIXES. Done: the playtest artefacts, the ux review and this entry, and a test for the got-it wiring (`routeBarAlert`). Its Should-fix about the old `border-ink` buttons in `HostDrawer`'s sheet is left to F91 (DECISIONS 114).
+  - mobile-ux-reviewer: PASS WITH FIXES, with no Must-fix. Done: the active swatch's focus ring is distinct, the end swatches' ring is no longer clipped, the Host pill has a focus ring, the tool focus ring is no longer clipped, and the picked card has the `hl-deep` edge.
+  - The secrets reviewer was not run: no `server/`, `shared/` or ink-path code changed. The `correct` fx carries only the pid, points and order, and the got-it line renders a name only.
+
+**How to try it:** run `npm run dev`. Open `http://localhost:5173/` and Start a Screen, then join three phones at 360×560 in devtools and start. On the drawer: the word cards, then the pad and the toolbar. Send a near-miss and then the word from a guesser to see the bar's row 2. On real phones, use the Kim check.
 
 ## F88 — Craft phone shell and lobby (2026-11-26)
 **What changed:** **New dependencies:** none.

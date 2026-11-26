@@ -1,5 +1,5 @@
-// The sketchbook drawer phone (F59): markup and source checks. The look itself is checked by the
-// F59 playtest against the mockup (`sketchbook.html#sketch-choosing`, `-drawing`, `-close`).
+// The Craft drawer phone (F89, F59 before it): markup and source checks. The look itself is checked
+// by the F89 playtest against the mockup (`craft.html#craft-choosing`, `-drawing`, `-close`, `-gotit`).
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -93,7 +93,7 @@ const drawing = (remainingMs: number, hostButton = false) =>
     />,
   );
 
-describe('choosing (sketch-choosing)', () => {
+describe('choosing (craft-choosing)', () => {
   const html = renderToStaticMarkup(
     <WordChoice view={view('CHOOSING', 10_000)} receivedAt={0} onChoose={async () => null} t={t} />,
   );
@@ -106,25 +106,43 @@ describe('choosing (sketch-choosing)', () => {
     expect(html).toContain('data-low="false"');
   });
 
-  it('shows three ruled, taped index cards with a red-pen level tag, the word large and nothing under it', () => {
+  it('shows three word cards of ruled card stock under kraft tape, the word large and nothing under it', () => {
     expect(
-      html.match(/<li class="relative[^"]*"><span aria-hidden="true" data-tape="top"/g),
+      html.match(
+        /<li class="relative[^"]*"><span aria-hidden="true" data-tape="top" class="kraft-tape /g,
+      ),
     ).toHaveLength(3);
-    const cards = html.match(/<button[^>]*class="index-card [^"]*"/g) ?? [];
+    const cards = html.match(/<button[^>]*class="word-card [^"]*"/g) ?? [];
     expect(cards).toHaveLength(3);
-    for (const card of cards)
-      expect(card).toMatch(/border-2 border-ink.*shadow-\[3px_3px_0_var\(--color-ink\)\]/);
-    for (const level of ['Easy', 'Medium', 'Hard']) {
-      expect(html).toMatch(
-        new RegExp(`<span class="absolute [^"]*border-red[^"]*text-red[^"]*">${level}</span>`),
-      );
+    for (const card of cards) {
+      expect(card).not.toMatch(/border-ink|_0_var\(--color-ink\)/);
+      // It presses like a card button: the edge flattens, and it moves only under motion-safe.
+      expect(card).toContain('active:[--stock-e:1px]');
+      expect(card).toContain('motion-safe:active:translate-y-[3px]');
     }
     expect(html).toMatch(
       /<span class="[^"]*text-\[clamp\(1\.625rem,9vw,2\.125rem\)\][^"]*"><span aria-hidden="true" class="float-right h-5 w-\[4\.5rem\]"><\/span>toaster<\/span>/,
     );
     // No drawer-only description under the word (F70): the card holds the word and its tag only.
-    const card = html.match(/<button[^>]*class="index-card [^"]*"[^>]*>(.*?)<\/button>/)![1]!;
+    const card = html.match(/<button[^>]*class="word-card [^"]*"[^>]*>(.*?)<\/button>/)![1]!;
     expect(card.match(/<span/g)).toHaveLength(3); // the word, its float spacer, the level tag
+  });
+
+  it('tags each card with its level on a small coral sticker in ink', () => {
+    for (const level of ['Easy', 'Medium', 'Hard']) {
+      expect(html).toMatch(
+        new RegExp(
+          `<span class="absolute [^"]*rounded-full \\[background:var\\(--paper-grain\\),var\\(--color-coral\\)\\][^"]*text-ink">${level}</span>`,
+        ),
+      );
+    }
+    expect(html).not.toMatch(/border-red|text-red/);
+  });
+
+  it('turns the tapped card pear and fades the others', () => {
+    // The pressed state is client-only; the pear stock and its `hl-deep` edge come from
+    // `card-stock-primary`, which `word-card` reads, never a literal.
+    expect(read('./WordChoice.tsx')).toMatch(/sent === index\s*\? 'card-stock-primary'/);
   });
 
   it('gives "You draw next!" the same cards', () => {
@@ -135,12 +153,12 @@ describe('choosing (sketch-choosing)', () => {
       <WordChoice view={next} receivedAt={0} onChoose={async () => null} next t={t} />,
     );
     expect(up).toContain('You draw next! Pick a word');
-    expect(up.match(/class="index-card /g)).toHaveLength(3);
+    expect(up.match(/class="word-card /g)).toHaveLength(3);
     expect(up.match(/data-tape="top"/g)).toHaveLength(3);
   });
 });
 
-describe('drawing (sketch-drawing, -close)', () => {
+describe('drawing (craft-drawing, -close, -gotit)', () => {
   it('has a 56 px bar: the word 16 px in soft, the Nunito clock, "N of 4 got it", then the latest guess', () => {
     const html = drawing(47_000);
     expect(html).toContain('style="height:56px"');
@@ -170,7 +188,7 @@ describe('drawing (sketch-drawing, -close)', () => {
     expect(drawing(47_000, false)).not.toContain(HOST_PILL_ROOM);
   });
 
-  it('puts "Bea is close!" on an amber swash, level, in place of the guess', () => {
+  it('puts "Bea is close!" on the amber band, level, in place of the guess', () => {
     const html = renderToStaticMarkup(
       <GuessLine close="Bea" last={{ name: 'Bea', text: 'sandals' }} t={t} />,
     );
@@ -178,10 +196,25 @@ describe('drawing (sketch-drawing, -close)', () => {
     expect(html).not.toContain('sandals');
   });
 
-  it('frames the pad with an ink border and a hard shadow, with no tape', () => {
-    expect(read('./DrawPad.tsx')).toContain(
-      'bg-canvas shadow-[0_0_0_2px_var(--color-ink),3px_3px_0_2px_var(--color-ink)]',
+  it('puts "✓ Jun got it!" in place of the guess, the ✓ in success and the name in colour', () => {
+    const html = renderToStaticMarkup(
+      <GuessLine
+        close={null}
+        gotIt={{ name: 'Jun', color: '#1F6B41' }}
+        last={{ name: 'Bea', text: 'sandals' }}
+        t={t}
+      />,
     );
+    expect(html).toMatch(/<span aria-hidden="true" class="text-success">✓<\/span> /);
+    expect(html).toContain('<span class="sr-only">Jun got it!</span>');
+    expect(html).toContain('<span style="color:#1F6B41">Jun</span> got it!');
+    expect(html).not.toContain('sandals');
+  });
+
+  it('makes the pad the canvas card: a 10 px radius, a 1 px dot line and the card shadow, no tape', () => {
+    const src = read('./DrawPad.tsx');
+    expect(src).toContain('rounded-[10px] bg-canvas shadow-card ring-1 ring-dot');
+    expect(src).not.toMatch(/_0_var\(--color-ink\)|border-ink/);
     expect(drawing(47_000)).not.toContain('data-tape');
   });
 
@@ -215,29 +248,47 @@ describe('the toolbar', () => {
       />,
     );
 
-  it('keeps two 48 px rows: 8 crayons (40 px in 44 px), the picked one outlined', () => {
+  it('keeps two 48 px rows: 8 swatches (40 px circles in 44 px), the picked one outlined in pen', () => {
     const html = bar(false);
     expect(html.match(/style="height:48px"/g)).toHaveLength(2);
     expect(html.match(/class="group grid size-11 /g)).toHaveLength(8);
-    expect(html.match(/wobbly block size-10 border-\[2\.5px\] border-ink/g)).toHaveLength(8);
-    expect(html.match(/outline-\[3px\] outline-offset-\[1px\] outline-pen/g)).toHaveLength(1);
+    // A 2 px card rim, a 1.5 px edge ring and a 3 px edge below.
+    expect(
+      html.match(
+        /block size-10 rounded-full shadow-\[0_0_0_2px_var\(--color-card\),0_0_0_3\.5px_var\(--color-edge\),0_3px_0_0_var\(--color-edge\)\]/g,
+      ),
+    ).toHaveLength(8);
+    expect(html.match(/outline-3 outline-offset-\[3px\] outline-pen/g)).toHaveLength(1);
+    expect(html).not.toMatch(/wobbly|border-ink/);
   });
 
-  it('has hand-bordered Size (a dot and S/M/L), Eraser, Undo and Clear with pen icons', () => {
+  it('gives every swatch a visible keyboard focus, outside the active one’s pen ring', () => {
+    const html = bar(false);
+    expect(html.match(/class="group grid size-11 [^"]*focus-visible:outline-pen/g)).toHaveLength(8);
+    expect(html).toMatch(
+      /aria-label="Black" aria-pressed="true"[^>]*focus-visible:outline-offset-\[6px\]/,
+    );
+    expect(html.match(/focus-visible:outline-offset-2/g)).toHaveLength(7);
+  });
+
+  it('has Size (a dot and S/M/L), Eraser, Undo and Clear as 44 px card buttons with pen icons', () => {
     const html = bar(false);
     const row2 = html.slice(html.lastIndexOf('style="height:48px"'));
-    expect(row2.match(/<button[^>]*class="sketch-border /g)).toHaveLength(4);
+    expect(row2.match(/<button[^>]*class="card-stock [^"]*h-11 /g)).toHaveLength(4);
+    expect(row2.match(/not-disabled:active:\[--stock-e:1px\]/g)).toHaveLength(4);
+    // The buttons sit at the row's top, so their 4 px edge ends at the row's 48 px.
+    expect(row2).toMatch(/^style="height:48px" class="[^"]*items-start/);
     expect(row2).toMatch(
-      /aria-label="Brush size: medium\. Tap to change"[^>]*>.*rounded-full border border-ink.*M<\/span><\/button>/,
+      /aria-label="Brush size: medium\. Tap to change"[^>]*>.*rounded-full ring-1 ring-edge.*M<\/span><\/button>/,
     );
     expect(row2.match(/<svg[^>]*class="size-5 shrink-0 text-pen"/g)).toHaveLength(3);
     for (const label of ['Eraser', 'Undo', 'Clear'])
       expect(row2).toContain(`</svg>${label}</button>`);
   });
 
-  it('puts the eraser on the highlighter while it is on', () => {
-    expect(bar(true)).toMatch(/aria-pressed="true"[^>]*class="[^"]*\bbg-hl\b/);
-    expect(bar(false)).not.toMatch(/aria-pressed="false"[^>]*class="[^"]*\bbg-hl\b[^"]*"><svg/);
+  it('puts the eraser on pear card stock while it is on', () => {
+    expect(bar(true)).toMatch(/aria-pressed="true"[^>]*class="[^"]*\bcard-stock-primary\b/);
+    expect(bar(false)).not.toContain('card-stock-primary');
   });
 });
 
@@ -254,7 +305,7 @@ describe('the Host pill', () => {
       />,
     );
 
-  it('sits in the drawer bar’s first row, a hand-bordered pill in a 44 px tap area', () => {
+  it('sits in the drawer bar’s first row, an ink pill with paper text in a 44 px tap area', () => {
     const html = pill('drawer');
     // On the sheet (F88), which starts under the 30 px kraft row: just past its top padding
     // (`pt-2`), clear of the connection dot, at the bar's right end.
@@ -262,14 +313,15 @@ describe('the Host pill', () => {
     expect(TORN_ROW_PX).toBe(30);
     expect(html).toMatch(/<button[^>]*class="flex min-h-11 min-w-11 [^"]*items-start/);
     expect(html).toMatch(
-      /<span class="[^"]*border-2 border-ink bg-paper[^"]*"><span aria-hidden="true">👑<\/span> Host<\/span>/,
+      /<span class="rounded-full bg-ink [^"]*text-paper"><span aria-hidden="true">👑<\/span> Host<\/span>/,
     );
     expect(pill('bar')).toMatch(/^<div class="relative z-30 flex shrink-0/);
+    expect(html).toMatch(/<button[^>]*class="[^"]*focus-visible:outline-pen/);
   });
 });
 
 describe('tokens', () => {
-  it('uses only sketchbook tokens on the restyled drawer surfaces', () => {
+  it('uses only Craft tokens and primitives on the restyled drawer surfaces (M15 DoD)', () => {
     for (const file of [
       './DrawerTurn.tsx',
       './WordChoice.tsx',
@@ -278,7 +330,16 @@ describe('tokens', () => {
     ]) {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{6}\b|white\/\d|text-white|bg-white/);
+      expect(src, file).not.toMatch(
+        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketchButtonClass|_0_var\(--color-ink\)/,
+      );
     }
+  });
+
+  it('draws the Host pill without the sketchbook border', () => {
+    expect(read('./HostDrawer.tsx')).not.toContain(
+      'rounded-[12px_4px_12px_4px] border-2 border-ink bg-paper px-2 py-px',
+    );
   });
 });
 

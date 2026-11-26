@@ -248,17 +248,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F88 Craft phone shell and lobby
 
-- [ ] F89 Craft drawer phone
-  - Spec: UI by role and phase (Drawer phone); Canvas and drawing tools (Tools); docs/design/CRAFT.md (Surfaces: Drawer)
-  - Depends: F88
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - Choosing (`#craft-choosing`) shows the heading and the countdown ring (12 s, never low), then three word cards: card stock with kraft tape on top, the ruled header, a coral level sticker and the word large. "You draw next!" during the reveal gets the same cards.
-    - Drawing (`#craft-drawing`, `-close`, `-gotit`) keeps the exact 56 px bar: the word in `soft`, the Nunito timer (`red` at ≤ 10 s), "N of 4 got it", and the Host pill in `ink` with `paper` text; row 2 has the latest wrong guess, "Jun is close!" on the `amber` band for 2 s, or "✓ Jun got it!".
-    - The pad is the `canvas` with a 10 px radius, a 1 px `dot` line and `shadow-card`, and no tape.
-    - The toolbar keeps exactly two 48 px rows: 8 swatches (40 px circles, 2 px `card` rim, `edge` ring and edge, 44 px hit areas, the active one with a 3 px `pen` outline), then Size, Eraser, Undo and Clear as card buttons with their icons.
-    - The pad size formula is unchanged; no overflow at 360×560, 390×664 or 412×780.
-  - Tests: existing `DrawerTurn`, `WordChoice`, `DrawToolbar`, `padTools` and `drawerLook` tests green (the look test rewritten)
+- [x] F89 Craft drawer phone
 
 - [ ] F90 Craft guesser phone
   - Spec: UI by role and phase (Guesser phone); Guess matching (Near misses); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Guesser)
@@ -369,6 +359,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 ## Backlog
 
+- Drawer bar at 360 px with the 👑 Host pill and a category chip: the word truncates to 3 letters ("man…") while the chip keeps "Everyd…" and the count reads "0 of 2 got …" (F89 playtest; layout unchanged since F79). Let the chip go down to its emoji first (e.g. `basis-[2.4em]` or hide its title under 380 px).
 - F86 ux review: if the Craft sheets' `paper-shadow` filter (three drop shadows) makes typing or scrolling lag on a budget Android, give `Sheet` a `shadow={false}` and use it on full-screen phone sheets.
 - Admin inputs show no keyboard focus ring: `outline-none` with `focus-visible:outline-3` resolves the style to `none` (`pages/admin/adminUi.tsx:22`, `pages/admin/Generate.tsx:184`); drop `outline-none` as F87 did for the join name field (F87 ux review).
 - Admin: push the lobby's category list to open lobbies right after an edit (today it shows on the next state emit; F81 secrets review).

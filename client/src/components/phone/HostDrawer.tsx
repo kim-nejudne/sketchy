@@ -64,19 +64,19 @@ export function HostDrawer({
             : 'relative z-30 flex shrink-0 justify-end px-3 pt-1'
         }
       >
-        {/* A 44 px tap area around a small hand-bordered pill; in the drawer's bar the pill sits
-            in the first row and the tap area hangs below it. */}
+        {/* A 44 px tap area around a small `ink` pill with `paper` text (Craft Drawer); in the
+            drawer's bar the pill sits in the first row and the tap area hangs below it. */}
         <button
           ref={button}
           type="button"
           onClick={() => onOpenChange(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
-          className={`flex min-h-11 min-w-11 touch-manipulation justify-center px-1 font-hand text-ink ${
+          className={`flex min-h-11 min-w-11 touch-manipulation justify-center px-1 font-hand text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen ${
             inBar ? 'items-start pt-[3px]' : 'items-center'
           }`}
         >
-          <span className="rounded-[12px_4px_12px_4px] border-2 border-ink bg-paper px-2 py-px text-[15px] leading-5 whitespace-nowrap">
+          <span className="rounded-full bg-ink px-2.5 py-px text-[15px] leading-5 whitespace-nowrap text-paper">
             <span aria-hidden="true">👑</span> {t('hostButton')}
           </span>
         </button>

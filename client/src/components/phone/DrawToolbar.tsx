@@ -18,6 +18,9 @@ const SIZE_NAMES = ['sizeSmall', 'sizeMedium', 'sizeLarge'] as const;
 const SIZE_LETTERS = ['S', 'M', 'L'] as const;
 /** The size button's dot, in CSS px, for S/M/L (4/10/24 grid units, compressed to stay visible). */
 const SIZE_DOT_PX = [6, 12, 22] as const;
+/** A swatch's look (the mockup's `.sw`): the colour comes from `style`. */
+const SWATCH =
+  'block size-10 rounded-full shadow-[0_0_0_2px_var(--color-card),0_0_0_3.5px_var(--color-edge),0_3px_0_0_var(--color-edge)]';
 
 interface SwatchProps {
   tool: DrawTool;
@@ -28,8 +31,10 @@ interface SwatchProps {
 }
 
 /**
- * The 8 colour swatches (Sketchbook): wobbly 40 px crayons in a 2.5 px `ink` ring, in 44 px
- * buttons. The pen's colour gets a `pen` outline, none while the eraser is on. Shared by the
+ * The 8 colour swatches (Craft table): 40 px circles with a 2 px `card` rim, a 1.5 px `edge` ring
+ * and a 3 px `edge` below, in 44 px buttons. The pen's colour gets a 3 px `pen` outline 3 px out
+ * (4 in CRAFT.md; 3 keeps the end swatches' ring inside the screen at any width),
+ * none while the eraser is on. Shared by the
  * drawer's toolbar and the lobby doodle pad.
  */
 export function ColourSwatches({ tool, onTool, disabled, t, className = '' }: SwatchProps) {
@@ -46,14 +51,13 @@ export function ColourSwatches({ tool, onTool, disabled, t, className = '' }: Sw
             disabled={disabled}
             onClick={() => onTool(pickColor(tool, i))}
             // Hover brightens the ring instead of the button wash, which the swatch would hide.
-            className="group grid size-11 shrink-0 place-items-center rounded-full hover:bg-none disabled:opacity-40"
+            // The active swatch's focus ring sits outside its pen ring, so focus still shows on it.
+            className={`group grid size-11 shrink-0 place-items-center rounded-full hover:bg-none focus-visible:outline-3 focus-visible:outline-pen disabled:opacity-40 ${on ? 'focus-visible:outline-offset-[6px]' : 'focus-visible:outline-offset-2'}`}
           >
             <span
               aria-hidden
               style={{ background: colour }}
-              className={`wobbly block size-10 border-[2.5px] border-ink ${
-                on ? 'outline-[3px] outline-offset-[1px] outline-pen' : ''
-              }`}
+              className={`${SWATCH} ${on ? 'outline-3 outline-offset-[3px] outline-pen' : ''}`}
             />
           </button>
         );
@@ -63,7 +67,14 @@ export function ColourSwatches({ tool, onTool, disabled, t, className = '' }: Sw
 }
 
 /**
- * One hand-bordered button that cycles S → M → L, shown as a dot of that size (the pen's colour,
+ * A card button sized for the toolbar's shares: 44 px tall, the 4 px edge below it. Its focus ring
+ * sits 1 px out, so it ends where the row and the screen do.
+ */
+const TOOL_BUTTON =
+  'card-stock flex h-11 items-center justify-center text-ink transition-[translate,box-shadow] duration-120 ease-snap not-disabled:active:[--stock-e:1px] motion-safe:not-disabled:active:translate-y-[3px] not-disabled:hover:brightness-[.97] focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-pen disabled:opacity-40';
+
+/**
+ * One card button that cycles S → M → L, shown as a dot of that size (the pen's colour,
  * the canvas's while erasing) and the letter in Nunito.
  */
 export function SizeButton({ tool, onTool, disabled, t, className = '' }: SwatchProps) {
@@ -74,7 +85,7 @@ export function SizeButton({ tool, onTool, disabled, t, className = '' }: Swatch
       aria-label={t('brushSize', { size: t(SIZE_NAMES[tool.size] ?? 'sizeMedium') })}
       disabled={disabled}
       onClick={() => onTool(cycleSize(tool))}
-      className={`sketch-border flex min-h-11 min-w-11 items-center justify-center gap-1.5 bg-paper px-2 font-num font-black text-ink hover:bg-none disabled:opacity-40 ${className}`.trim()}
+      className={`${TOOL_BUTTON} min-w-11 gap-1.5 px-2 font-num font-black ${className}`.trim()}
     >
       <span className="grid size-6 place-items-center" aria-hidden>
         <span
@@ -83,7 +94,7 @@ export function SizeButton({ tool, onTool, disabled, t, className = '' }: Swatch
             height: dot,
             background: tool.eraser ? CANVAS_COLOR : DRAW_COLORS[tool.color],
           }}
-          className="block rounded-full border border-ink"
+          className="block rounded-full ring-1 ring-edge"
         />
       </span>
       <span aria-hidden>{SIZE_LETTERS[tool.size]}</span>
@@ -127,15 +138,14 @@ function PenIcon({ name }: { name: keyof typeof ICONS }) {
 }
 
 /**
- * The drawer's two 48 px toolbar rows under the pad (Drawer layout, Sketchbook Drawer): the 8
- * crayons, then the hand-bordered Size, Eraser, Undo and Clear, each with a `pen` icon. The eraser
- * is on the highlighter while it's on. Undo and Clear are greyed out when they would do nothing.
+ * The drawer's two 48 px toolbar rows under the pad (Drawer layout, Craft Drawer): the 8 swatches,
+ * then Size, Eraser, Undo and Clear as card buttons, each with a `pen` icon. The eraser is pear card
+ * stock while it's on. Undo and Clear are greyed out when they would do nothing.
  */
 export function DrawToolbar({ tool, onTool, pad, onUndo, onClear, disabled, t }: ToolbarProps) {
   // Four equal shares of the row: the labels scale with the width so the longest label ("Eraser")
   // still fits its share at 360 px (as long as the Size button stays this small).
-  const button =
-    'sketch-border flex h-11 min-w-0 flex-1 items-center justify-center gap-0.5 overflow-hidden px-0.5 text-[clamp(0.875rem,4.4vw,1.0625rem)] leading-none whitespace-nowrap text-ink hover:bg-none disabled:opacity-40';
+  const button = `${TOOL_BUTTON} min-w-0 flex-1 gap-0.5 overflow-hidden px-0.5 text-[clamp(0.875rem,4.4vw,1.0625rem)] leading-none whitespace-nowrap`;
   return (
     <>
       <div
@@ -152,21 +162,22 @@ export function DrawToolbar({ tool, onTool, pad, onUndo, onClear, disabled, t }:
       </div>
       <div
         style={{ height: DRAWER_TOOL_ROW_PX }}
-        className="mx-auto flex w-full max-w-md shrink-0 items-center gap-1.5 px-1"
+        // Top-aligned, so the 44 px buttons and their 4 px edge fill the row exactly.
+        className="mx-auto flex w-full max-w-md shrink-0 items-start gap-1.5 px-1"
       >
         <SizeButton
           tool={tool}
           onTool={onTool}
           disabled={disabled}
           t={t}
-          className="h-11 min-w-0 flex-1"
+          className="min-w-0 flex-1"
         />
         <button
           type="button"
           aria-pressed={tool.eraser}
           disabled={disabled}
           onClick={() => onTool(toggleEraser(tool))}
-          className={`${button} ${tool.eraser ? 'bg-hl' : 'bg-paper'}`}
+          className={`${button} ${tool.eraser ? 'card-stock-primary' : ''}`}
         >
           <PenIcon name="eraser" />
           {t('eraser')}
@@ -175,7 +186,7 @@ export function DrawToolbar({ tool, onTool, pad, onUndo, onClear, disabled, t }:
           type="button"
           disabled={disabled || !pad.canUndo}
           onClick={onUndo}
-          className={`${button} bg-paper`}
+          className={button}
         >
           <PenIcon name="undo" />
           {t('undo')}
@@ -184,7 +195,7 @@ export function DrawToolbar({ tool, onTool, pad, onUndo, onClear, disabled, t }:
           type="button"
           disabled={disabled || !pad.canClear}
           onClick={onClear}
-          className={`${button} bg-paper`}
+          className={button}
         >
           <PenIcon name="clear" />
           {t('clear')}

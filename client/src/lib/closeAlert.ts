@@ -1,6 +1,9 @@
 // The drawer's "Bea is close!" (UI by role and phase, Drawer phone): a `closeAlert` fx puts the
 // guesser's name in the top bar, in amber, for 2 s. A newer one takes its place and restarts the
-// 2 s. A store for `useSyncExternalStore`; the phone clears it when DRAWING ends.
+// 2 s. A store for `useSyncExternalStore`; the phone clears it when DRAWING ends. A second store
+// holds "✓ Jun got it!" (F89), fed by `correct`; `routeBarAlert` feeds both.
+
+import type { Fx } from '../../../shared/types.js';
 
 /** "Bea is close!" stays up this long. */
 export const CLOSE_ALERT_MS = 2_000;
@@ -39,4 +42,15 @@ export function createCloseAlert(): CloseAlert {
     },
     getSnapshot: () => pid,
   };
+}
+
+/** Feeds the drawer bar's two alerts from an `fx`: the newer of "close" and "got it" takes the line. */
+export function routeBarAlert(fx: Fx, close: CloseAlert, gotIt: CloseAlert): void {
+  if (fx.kind === 'closeAlert') {
+    gotIt.clear();
+    close.push(fx.pid);
+  } else if (fx.kind === 'correct') {
+    close.clear();
+    gotIt.push(fx.pid);
+  }
 }

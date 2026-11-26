@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { CLOSE_ALERT_MS, createCloseAlert } from './closeAlert.js';
+import { CLOSE_ALERT_MS, createCloseAlert, routeBarAlert } from './closeAlert.js';
 
 beforeEach(() => vi.useFakeTimers());
 afterEach(() => vi.useRealTimers());
@@ -50,5 +50,35 @@ describe('the drawer\'s "Bea is close!" (F36)', () => {
     off();
     alert.push('jun');
     expect(seen).toEqual(['bea', null]);
+  });
+});
+
+describe('the drawer bar\'s "✓ Jun got it!" (F89)', () => {
+  const bar = () => ({ close: createCloseAlert(), gotIt: createCloseAlert() });
+
+  it('shows who got it for 2 s on a `correct` fx, with no word in it', () => {
+    const { close, gotIt } = bar();
+    routeBarAlert({ kind: 'correct', pid: 'jun', points: 270, order: 1 }, close, gotIt);
+    expect(gotIt.getSnapshot()).toBe('jun');
+    expect(close.getSnapshot()).toBeNull();
+    vi.advanceTimersByTime(CLOSE_ALERT_MS);
+    expect(gotIt.getSnapshot()).toBeNull();
+  });
+
+  it('lets the newer of "close" and "got it" take the line', () => {
+    const { close, gotIt } = bar();
+    routeBarAlert({ kind: 'correct', pid: 'jun', points: 270, order: 1 }, close, gotIt);
+    routeBarAlert({ kind: 'closeAlert', pid: 'bea' }, close, gotIt);
+    expect([close.getSnapshot(), gotIt.getSnapshot()]).toEqual(['bea', null]);
+    routeBarAlert({ kind: 'correct', pid: 'bea', points: 200, order: 2 }, close, gotIt);
+    expect([close.getSnapshot(), gotIt.getSnapshot()]).toEqual([null, 'bea']);
+  });
+
+  it('ignores every other fx', () => {
+    const { close, gotIt } = bar();
+    routeBarAlert({ kind: 'closeAlert', pid: 'bea' }, close, gotIt);
+    routeBarAlert({ kind: 'hint' }, close, gotIt);
+    routeBarAlert({ kind: 'turnEnd', reason: 'allGuessed' }, close, gotIt);
+    expect([close.getSnapshot(), gotIt.getSnapshot()]).toEqual(['bea', null]);
   });
 });

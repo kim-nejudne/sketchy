@@ -3,7 +3,7 @@ import type { Ack, ChoiceIndex, ChoiceView, PlayerView } from '../../../../share
 import type { CopyKey, Translate } from '../../lib/copy.js';
 import { useCountdown } from '../../lib/useCountdown.js';
 import { CountdownRing } from '../sketch/CountdownRing.js';
-import { Tape } from '../sketch/Tape.js';
+import { KraftTape } from '../craft/KraftTape.js';
 
 interface Props {
   view: PlayerView;
@@ -29,8 +29,8 @@ const LEVEL: Record<ChoiceView['difficulty'], CopyKey> = {
 /**
  * The drawer's phone in CHOOSING, and the next drawer's during REVEAL and SCOREBOARD (UI by role
  * and phase, Drawer phone; Sketchbook Drawer): the heading, "Hold your phone close 🤫" and the 12 s
- * countdown ring, then three ruled index cards, easiest first, taped on top, each with its red-pen
- * level tag and the word large (unlike the small word in the drawing bar). The server auto-picks
+ * countdown ring, then three word cards, easiest first: ruled card stock with kraft tape on top, a
+ * coral level sticker and the word large (unlike the small word in the drawing bar). The server auto-picks
  * the easiest when the time runs out; the phone only sends the tap.
  */
 export function WordChoice({ view, receivedAt, onChoose, next = false, t }: Props) {
@@ -78,18 +78,19 @@ export function WordChoice({ view, receivedAt, onChoose, next = false, t }: Prop
           return (
             // The tape sits on the card's top edge, outside the button, so the button can clip.
             <li key={index} className="relative flex max-h-48 min-h-0 flex-1">
-              <Tape place="top" />
+              <KraftTape place="top" />
               <button
                 type="button"
                 onClick={() => choose(index)}
                 disabled={sent !== null}
                 aria-pressed={sent === index}
-                className={`index-card relative flex min-h-16 w-full flex-col justify-start overflow-hidden rounded-[4px] border-2 border-ink px-4 pt-5 pb-2 text-left text-ink shadow-[3px_3px_0_var(--color-ink)] transition-colors ${
+                // Card stock that presses like a card button; the picked card turns pear.
+                className={`word-card relative flex min-h-16 w-full flex-col justify-start overflow-hidden px-4 pt-5 pb-2 text-left text-ink transition-[translate,box-shadow,opacity] duration-120 ease-snap focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen ${
                   sent === index
-                    ? 'bg-hl'
+                    ? 'card-stock-primary'
                     : sent !== null
-                      ? 'bg-canvas opacity-50'
-                      : 'bg-canvas active:bg-hl'
+                      ? 'opacity-50'
+                      : 'active:card-stock-primary active:[--stock-e:1px] motion-safe:active:translate-y-[3px]'
                 }`}
               >
                 <span className="min-w-0 shrink-0 text-[clamp(1.625rem,9vw,2.125rem)] leading-[1.1] break-words">
@@ -98,8 +99,8 @@ export function WordChoice({ view, receivedAt, onChoose, next = false, t }: Prop
                   <span aria-hidden className="float-right h-5 w-[4.5rem]" />
                   {choice.word}
                 </span>
-                {/* The red-pen level tag, written in the card's top-right corner. */}
-                <span className="absolute top-2.5 right-3 rounded-[10px_4px_10px_4px] border-2 border-red px-[7px] text-[15px] leading-5 text-red">
+                {/* The level tag: a small coral sticker in the card's top-right corner. */}
+                <span className="absolute top-2.5 right-3 rounded-full [background:var(--paper-grain),var(--color-coral)] px-2.5 text-[15px] leading-5 text-ink">
                   {t(choice.custom ? 'levelOurs' : LEVEL[choice.difficulty])}
                 </span>
               </button>
