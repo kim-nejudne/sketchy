@@ -4,8 +4,9 @@ import type { Translate } from '../../lib/copy.js';
 
 /**
  * The current word's category (UI by role and phase): "🍔 Food", or "Custom" for one of the room's
- * own words, as a small pill with a pen border, at the caller's type size. One line; a long title
- * truncates, so the chip never widens its row or pushes the blanks beside it.
+ * own words, as a small pill of grained `card` with `shadow-card` (Craft look), at the caller's
+ * type size. One line; a long title truncates, so the chip never widens its row or pushes the
+ * blanks beside it.
  */
 export function CategoryChip({
   category,
@@ -23,7 +24,7 @@ export function CategoryChip({
     <span
       data-category-chip
       style={style}
-      className={`inline-flex max-w-full min-w-0 items-center gap-[0.3em] rounded-full border-[1.5px] border-pen bg-paper px-[0.55em] py-[0.15em] leading-tight whitespace-nowrap text-ink ${className}`}
+      className={`inline-flex max-w-full min-w-0 items-center gap-[0.3em] rounded-full border-[1.5px] border-dot [background:var(--paper-grain),var(--color-card)] px-[0.55em] py-[0.15em] leading-tight whitespace-nowrap text-ink shadow-card ${className}`}
     >
       <span className="sr-only">{t('categoryLabel', { name })}</span>
       {category.kind === 'category' && (

@@ -259,7 +259,9 @@ describe('the reveal (F65)', () => {
   it('keeps the drawing taped where it was', () => {
     for (const layout of ['landscape', 'portrait'] as const) {
       const html = render(view('REVEAL'), layout);
-      expect(html, layout).toMatch(/data-drawing="true" class="[^"]*border-ink bg-canvas/);
+      // The Craft canvas card (F94), held by its two kraft tapes.
+      expect(html, layout).toMatch(/data-drawing="true" class="[^"]*bg-canvas shadow-card/);
+      expect(html.match(/data-tape="t[lr]" class="kraft-tape/g), layout).toHaveLength(2);
       expect(html, layout).not.toMatch(/data-drawing="true" class="[^"]*invisible/);
     }
   });

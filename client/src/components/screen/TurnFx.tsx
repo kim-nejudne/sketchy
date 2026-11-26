@@ -4,9 +4,9 @@ import type { Translate } from '../../lib/copy.js';
 import type { GotIt, ScreenFxState } from '../../lib/screenFx.js';
 
 /**
- * "Jun got it!" on a highlighter swash, the name in Jun's colour (several names when they land
+ * "Jun got it!" on the pear band, the name in Jun's colour (several names when they land
  * together), for `ANNOUNCE_MS`. It takes the place of a line on the right page or the portrait top
- * bar, never the drawing's. It is large text (≥ 24 px), so every crayon keeps 3:1 on the swash.
+ * bar, never the drawing's. It is large text (≥ 24 px), so every crayon keeps 3:1 on the band.
  */
 export function GotItLine({
   gotIt,
@@ -118,8 +118,8 @@ export function placeLaneBubble(
  * bubble pops out left of the guesser's tab over the right page (`placeTabBubble`); portrait: up
  * from the tab into the lane under the drawing (`data-bubble-lane`, `placeLaneBubble`). Either way
  * never over the drawing. A reaction rises from the tab's top corner, in portrait only as far as
- * the lane's top. A bubble is paper with a border in the guesser's colour; under reduced motion
- * everything fades.
+ * the lane's top. A bubble is grained `card` with a border in the guesser's colour and
+ * `shadow-card`; under reduced motion everything fades.
  */
 export function TurnFx({
   fx,
@@ -197,7 +197,7 @@ export function TurnFx({
       '•••'
     );
   const BUBBLE =
-    'max-w-full shrink-0 truncate border-solid bg-paper px-[0.45em] font-hand leading-[1.15] text-ink motion-safe:animate-bubble motion-reduce:animate-fade';
+    'max-w-full shrink-0 truncate border-solid [background:var(--paper-grain),var(--color-card)] px-[0.45em] font-hand leading-[1.15] text-ink shadow-card motion-safe:animate-bubble motion-reduce:animate-fade';
   const bubbleStyle = (color: string) => ({
     borderColor: color,
     borderWidth: 'max(2.5px, 0.35vmin)',

@@ -1,6 +1,8 @@
-// The Screen's landscape turn in the sketchbook (F64): the spread with the drawing taped onto the
-// left page as the largest square, the right page's clock, round, blanks, drawer line, banner and
-// feed, the tabs' ✏️ and "✓ +points", bubbles kept on the right page, and the mockup's motion.
+// The Screen's landscape turn on the Craft table (F64, F94; docs/design/CRAFT.md, Turn): the
+// drawing as a `canvas` card held by kraft tape on the left sheet as the largest square, the right
+// sheet's clock, round, blanks, category chip, drawer line, pear "got it" band and feed on
+// hairlines, the tags' ✏️ and "✓ +points", grained card bubbles kept on the right sheet, and the
+// calm motion.
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -112,11 +114,18 @@ describe('the landscape spread', () => {
     expect(page(html, 'right')).not.toContain('<canvas');
   });
 
-  it('tapes the white drawing on by two corners, with an ink border', () => {
+  it('makes the drawing a cream `canvas` card held by kraft tape at two corners, with no ink border', () => {
     const left = page(render(view()), 'left');
     const frame = left.slice(left.indexOf('data-drawing'));
-    expect(frame).toMatch(/^data-drawing="true" class="[^"]*border-ink bg-canvas/);
+    const cls = frame.match(/^data-drawing="true" class="([^"]*)"/)![1]!.split(' ');
+    expect(cls).toEqual(
+      expect.arrayContaining(['rounded-[10px]', 'bg-canvas', 'shadow-card', 'ring-1', 'ring-dot']),
+    );
+    expect(cls.join(' ')).not.toMatch(/border-ink|border-\[/);
+    expect(frame.match(/data-tape="t[lr]" class="kraft-tape/g)).toHaveLength(2);
     expect(frame.match(/data-tape="(tl|tr)"/g)).toEqual(['data-tape="tl"', 'data-tape="tr"']);
+    // The canvas itself takes the card's 10 px corners.
+    expect(frame).toMatch(/<canvas class="block bg-canvas rounded-\[10px\]"/);
   });
 
   it('keeps the drawing, taped, on the left page at the reveal', () => {
@@ -206,7 +215,7 @@ describe('the right page while drawing', () => {
     expect(right).toContain('<span style="color:#C2410C">Mika</span> is drawing');
   });
 
-  it('writes the feed on dashed rules at the foot, newest last and popping in, masked ones as •••', () => {
+  it('writes the feed on 1 px `dot` hairlines at the foot, newest last and popping in, masked ones as •••', () => {
     const feed = [
       { pid: 'bea', text: 'pillow' },
       { pid: 'jun', text: null },
@@ -217,11 +226,14 @@ describe('the right page while drawing', () => {
     expect(list).toMatch(/^data-feed="true" class="[^"]*mt-auto/);
     const items = [...list.matchAll(/<li class="([^"]*)">(.*?)<\/li>/g)];
     expect(items.map((m) => text(m[2]!))).toEqual(['Bea: pillow', 'Jun: •••', 'Bea: sandals']);
-    for (const m of items) expect(m[1]).toContain('border-dashed border-dot');
+    for (const m of items) {
+      expect(m[1]).toContain('border-b border-dot');
+      expect(m[1]).not.toContain('dashed');
+    }
     expect(items.map((m) => m[1]!.includes('animate-pop'))).toEqual([false, false, true]);
   });
 
-  it('says "Jun got it!" on the highlighter, the name in colour, in the drawer line’s place', () => {
+  it('says "Jun got it!" on the pear band, the name in colour, in the drawer line’s place', () => {
     const right = page(render(view(), { ...NO_FX, gotIt: [{ id: 1, pid: 'jun' }] }), 'right');
     expect(right).toMatch(
       /role="status" aria-live="polite"[^>]*><p class="highlight [^"]*motion-safe:animate-pop[^"]*"><span style="color:#1A7A4A">Jun<\/span> got it!<\/p>/,
@@ -229,11 +241,13 @@ describe('the right page while drawing', () => {
     expect(right).not.toContain('is drawing');
   });
 
-  it('shows the drawer-reconnecting note as a sticky note over the drawing’s top edge', () => {
+  it('shows the drawer-reconnecting note as a grained sticky note with a soft shadow over the drawing’s top edge', () => {
     const left = page(render(view('DRAWING', { drawerReconnecting: true })), 'left');
-    expect(left).toMatch(
-      /<p class="[^"]*sketch-border bg-sticky[^"]*text-ink[^"]*">Mika’s phone reconnecting…<\/p>/,
-    );
+    const note = left.match(/<p class="([^"]*)">Mika’s phone reconnecting…<\/p>/)![1]!;
+    expect(note).toContain('[background:var(--paper-grain),var(--color-sticky)]');
+    expect(note).toContain('shadow-card');
+    expect(note).toContain('text-ink');
+    expect(note).not.toMatch(/sketch-border|_0_var/);
   });
 
   it('never has the word, even when the guesser has it right', () => {
@@ -299,11 +313,12 @@ describe('wrong-guess bubbles from the tabs', () => {
     expect(placeTabBubble({ ...tab, left: 760 }, page, 47, 18, 720)).toBeNull();
   });
 
-  it('are paper with a border in the guesser’s colour, in Patrick Hand at ≥ 5 vh, popping and fading (or only fading)', () => {
+  it('are grained card with a border in the guesser’s colour and a soft shadow, in Patrick Hand at ≥ 5 vh, popping and fading (or only fading)', () => {
     const src = read('./TurnFx.tsx');
     expect(src).toMatch(
-      /BUBBLE =\s*'[^']*bg-paper[^']*font-hand[^']*text-ink[^']*motion-safe:animate-bubble motion-reduce:animate-fade'/,
+      /BUBBLE =\s*'[^']*\[background:var\(--paper-grain\),var\(--color-card\)\][^']*font-hand[^']*text-ink shadow-card motion-safe:animate-bubble motion-reduce:animate-fade'/,
     );
+    expect(src).not.toMatch(/bg-paper/);
     expect(src).toContain('borderColor: color');
     expect(src).toContain("fontSize: 'max(5vh, 20px)'");
     expect(src).toContain('motion-safe:animate-float-up motion-reduce:animate-fade');
@@ -330,16 +345,20 @@ describe('motion', () => {
 });
 
 describe('the restyled turn files', () => {
-  it('use only the sketchbook tokens: no hex, no white/NN, no display face, no dark page', () => {
+  it('use only the Craft tokens: no hex, no white/NN, no display face, no dark page, no sketchbook primitive or hard ink shadow', () => {
     for (const file of [
       './ScreenTurn.tsx',
       './TurnFx.tsx',
       './PlayerChip.tsx',
       './ScreenDesk.tsx',
+      '../sketch/CategoryChip.tsx',
     ]) {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);
       expect(src, file).not.toMatch(/white\/\d|text-white|bg-black|font-display|font-bold|legacy-/);
+      expect(src, file).not.toMatch(
+        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketchButtonClass|_0_var\(--color-ink\)/,
+      );
     }
     // No phase sits on the dark page any more: the standings left it in F66.
     const screen = read('../../pages/Screen.tsx');
@@ -365,6 +384,15 @@ describe('the restyled turn files', () => {
 
 describe('the category chip (F79)', () => {
   const FOOD = { kind: 'category', title: 'Food', emoji: '🍔' } as const;
+
+  it('is a grained `card` pill with a soft shadow, no pen border (Craft look)', () => {
+    const right = page(render(view('DRAWING', { category: FOOD })), 'right');
+    const cls = right.match(/data-category-chip="true" class="([^"]*)"/)![1]!;
+    expect(cls).toContain('[background:var(--paper-grain),var(--color-card)]');
+    expect(cls).toContain('shadow-card');
+    expect(cls).toContain('rounded-full');
+    expect(cls).not.toMatch(/border-pen|bg-paper/);
+  });
   const portrait = (v: ScreenView) =>
     renderToStaticMarkup(
       <ScreenTurn view={v} receivedAt={0} ink={createScreenInk()} layout="portrait" t={t} />,

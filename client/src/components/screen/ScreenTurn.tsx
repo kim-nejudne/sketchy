@@ -20,21 +20,21 @@ import { NameInColour } from '../phone/NameInColour.js';
 import { Blanks } from '../sketch/Blanks.js';
 import { CategoryChip } from '../sketch/CategoryChip.js';
 import { CountdownRing } from '../sketch/CountdownRing.js';
-import { Tape } from '../sketch/Tape.js';
+import { KraftTape } from '../craft/KraftTape.js';
 import { InkCanvas } from './InkCanvas.js';
 import { ScreenDesk } from './ScreenDesk.js';
 import { GotItLine, TurnFx } from './TurnFx.js';
 
 /**
- * CHOOSING, DRAWING and REVEAL, in the notebook on the desk (Sketchbook look, F64, F65). Landscape
- * (and near-square): a spread whose left page holds the drawing, taped on by two corners, as the
- * largest square that fits (while choosing, who is choosing, large, with the ring); the right page
- * is the sidebar (clock, round and turn, blanks, the drawer line or "Jun got it!", the feed on
- * dashed rules; at the reveal the word and who got it), and the players are index tabs outside the
- * right edge, with ✏️ and "✓ +270". Portrait: the right page becomes a top bar over the drawing's
- * page (clock and blanks, the drawer line, the latest guess; at the reveal "It was…" and the word),
- * the rings run across, and the tabs stand along the bottom. Wrong-guess bubbles pop from the
- * tabs, never over the drawing.
+ * CHOOSING, DRAWING and REVEAL on the craft table (F64, F65; Craft look F94). Landscape (and
+ * near-square): two torn sheets whose left one holds the drawing, a `canvas` card held by kraft
+ * tape at two corners, as the largest square that fits (while choosing, who is choosing, large,
+ * with the ring); the right sheet is the sidebar (clock, round and turn, blanks, the drawer line
+ * or "Jun got it!" on the pear band, the feed on hairlines; at the reveal the word and who got
+ * it), and the players are card tags outside the right edge, with ✏️ and "✓ +270". Portrait:
+ * the right sheet becomes a top bar over the drawing's sheet (clock and blanks, the drawer line,
+ * the latest guess; at the reveal "It was…" and the word), the mat runs across, and the tags
+ * stand along the bottom. Wrong-guess bubbles pop from the tags, never over the drawing.
  */
 export function ScreenTurn({
   view,
@@ -142,8 +142,8 @@ function DrawingPage({
 }
 
 /**
- * The live drawing on white, taped by its two top corners, and over it while the drawer is still
- * choosing, who is choosing. In the 2 s before a `drawerAway` pause, a small "Mika's phone
+ * The live drawing, a `canvas` card held by kraft tape at its two top corners, and over it while
+ * the drawer is still choosing, who is choosing. In the 2 s before a `drawerAway` pause, a small "Mika's phone
  * reconnecting…" note along its top edge.
  */
 function Drawing({
@@ -164,11 +164,11 @@ function Drawing({
     <>
       <div
         data-drawing
-        className={`relative size-full border-[length:max(2px,0.28vmin)] border-ink bg-canvas ${choosing ? 'invisible' : ''}`}
+        className={`relative size-full rounded-[10px] bg-canvas shadow-card ring-1 ring-dot ${choosing ? 'invisible' : ''}`}
       >
-        <Tape place="tl" />
-        <Tape place="tr" />
-        <InkCanvas ink={ink} label={t('liveDrawing')} className="" />
+        <KraftTape place="tl" />
+        <KraftTape place="tr" />
+        <InkCanvas ink={ink} label={t('liveDrawing')} className="rounded-[10px]" />
       </div>
       {choosing && <Choosing view={view} turn={turn} receivedAt={receivedAt} t={t} />}
       {/* Always mounted, so the note is announced when it appears. */}
@@ -178,7 +178,7 @@ function Drawing({
         className="pointer-events-none absolute inset-x-0 top-[2vmin] z-[4] flex justify-center px-[2vmin]"
       >
         {turn.drawerReconnecting && (
-          <p className="max-w-[90%] sketch-border bg-sticky px-[3vmin] py-[1vmin] text-center text-[max(4.5vmin,22px)] leading-tight text-ink shadow-[0.42vmin_0.56vmin_0_var(--color-ink)]">
+          <p className="max-w-[90%] rounded-[0.6vmin_0.6vmin_2vmin_0.6vmin] [background:var(--paper-grain),var(--color-sticky)] px-[3vmin] py-[1vmin] text-center text-[max(4.5vmin,22px)] leading-tight text-ink shadow-card">
             {t('drawerReconnecting', { name: turn.drawerName })}
           </p>
         )}
@@ -411,7 +411,7 @@ function PortraitDrawingPage({
 }
 
 /**
- * The latest wrong guesses, newest last, each on a dashed rule, the name in the guesser's colour
+ * The latest wrong guesses, newest last, each on a 1 px `dot` hairline, the name in the guesser's colour
  * ("•••" for a masked one); the newest pops in. `fill` (the right page): up to the last 8 at the
  * page's foot; when the height runs out the oldest are cut off at the top, never below two lines.
  */
@@ -442,7 +442,7 @@ function Feed({
           <li
             // The newest gets a key of its own, so it pops each time one comes in.
             key={last ? `new:${view.feed.length}:${g.pid}:${g.text ?? ''}` : i}
-            className={`shrink-0 truncate border-b-[1.5px] border-dashed border-dot py-[0.3vmin] ${last ? 'origin-left motion-safe:animate-pop' : ''}`}
+            className={`shrink-0 truncate border-b border-dot py-[0.3vmin] ${last ? 'origin-left motion-safe:animate-pop' : ''}`}
           >
             <span style={{ color: names.get(g.pid)?.color }}>{names.get(g.pid)?.name}</span>:{' '}
             {g.text ?? '•••'}
@@ -492,7 +492,7 @@ export function Caption({
 /**
  * The right page during CHOOSING and DRAWING: the Nunito clock (red in the last 10 s) with the
  * round and turn beside it in `soft`, the blanks with their counts, "✏️ Mika is drawing" (or,
- * for 2 s, "Jun got it!" on the highlighter in its place), and the feed at the foot. While the
+ * for 2 s, "Jun got it!" on the pear band in its place), and the feed at the foot. While the
  * drawer is choosing, "Next up: ✏️ Mika" (the ring is on the left page).
  */
 function TurnPanel({

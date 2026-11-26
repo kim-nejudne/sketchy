@@ -258,17 +258,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F93 Craft Screen host UI
 
-- [ ] F94 Craft Screen turn, landscape
-  - Spec: UI by role and phase (Screen); Guess feed and rude guesses; DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Turn, Motion)
-  - Depends: F92
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - Choosing (`#craft-choosing`, landscape) shows the drawer's large disc, the name in colour and the ring on the left sheet.
-    - The drawing (`#craft-drawing`, `-close`, `-gotit`) is the `canvas` card on the left sheet, held by kraft tape at two corners, and is the largest square that fits.
-    - The right sheet shows the Nunito clock (`red` at ≤ 10 s), round/turn, the blanks with counts, the category chip, "✏️ Mika is drawing", the feed on hairlines, the turn-1 and turn-2 caption and the drawer-reconnecting badge.
-    - The tags get ✏️ and "✓ +points" in `success`. Bubbles are grained `card` with a border in the guesser's colour, never over the drawing, at most 3 at once, for 2 s. Reactions float from the tags. "Jun got it!" is on the pear band for 2 s.
-    - `TurnFx` uses `pop`, `bubble` and `float` on the spec's timings, with the end state or `fade` under reduced motion. The paused veil is `paper`.
-  - Tests: existing `ScreenTurn` and `turnLook` tests green (feed masking, bubble cap, no word before REVEAL; the look test rewritten)
+- [x] F94 Craft Screen turn, landscape
 
 - [ ] F95 Craft Screen portrait and reveal
   - Spec: UI by role and phase (Screen); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Portrait and reveal)
@@ -276,7 +266,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
   - Done when:
     - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
     - The portrait turn (`#craft-drawing` with `O`) puts the right sheet as a top bar over the square: timer, blanks, drawer line and the latest guess, following the spec's portrait priority (round, turn and the chip dropped). Then the horizontal `sugar` mat, the square and the tags. It fits 3:4 and 9:16.
-    - Reveal (`#craft-reveal`, both orientations) shows "It was…" and the word in Nunito 900 on the pear band, the largest text (≥ 12 vh), with `pop`. Then the "Got it" rows in corrected order, "Almost:" struck in `red` (close guesses first), the drawer line only when above 0, and "Next: Jun draws". "Nobody got it!" has no point rows.
+    - Reveal (`#craft-reveal`, both orientations) shows "It was…" and the word in Nunito 900 on the pear band, the largest text (≥ 12 vh), with `pop`. Then the "Got it" rows in corrected order, "Almost:" struck in `red` (close guesses first), the drawer line only when above 0, and "Next: Jun draws". "Nobody got it!" has no point rows. The "Got it" rows sit on 1 px solid `dot` hairlines (F94 left them dashed, DECISIONS 120).
   - Tests: existing `ScreenTurn` reveal tests and `revealLook` green (the look test rewritten)
 
 - [ ] F96 Craft Screen scoreboard and final
