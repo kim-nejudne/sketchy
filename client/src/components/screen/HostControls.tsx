@@ -19,8 +19,8 @@ import {
 import { hostRefusalCopy } from '../../lib/hostSend.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { PlayersDialog } from './PlayersDialog.js';
-import { sketchButtonClass, type SketchVariant } from '../sketch/SketchButton.js';
-import { Tape } from '../sketch/Tape.js';
+import { cardButtonClass, type CardVariant } from '../craft/CardButton.js';
+import { KraftTape } from '../craft/KraftTape.js';
 import {
   loadSoundLevel,
   nextSoundLevel,
@@ -264,7 +264,7 @@ function TokenScreenControls({
           role="status"
           className={
             status
-              ? 'mx-[3vmin] sketch-border bg-sticky px-[3vmin] py-[1vmin] text-center text-[max(3vmin,16px)] text-ink shadow-[0.42vmin_0.56vmin_0_var(--color-ink)]'
+              ? 'mx-[3vmin] rounded-[0.6vmin_0.6vmin_2vmin_0.6vmin] [background:var(--paper-grain),var(--color-sticky)] px-[3vmin] py-[1vmin] text-center text-[max(3vmin,16px)] text-ink shadow-card'
               : 'sr-only'
           }
         >
@@ -305,11 +305,11 @@ function TokenScreenControls({
 }
 
 /**
- * A control on the bar or the `?` card: a small sketch button (hand-drawn border, hard shadow) in
- * vmin with a 44 px floor. `primary` is the highlighter, `ghost` paper, `armed` red pen.
+ * A control on the bar or the `?` card: a small card button in vmin with a 44 px floor. `primary`
+ * is pear card stock, `ghost` cream card, `armed` brick red.
  */
-export const barButton = (variant: SketchVariant) =>
-  `min-h-11 min-w-11 ${sketchButtonClass(variant)} min-h-11! gap-[0.5ch] px-[2.2vmin]! py-[0.6vmin]! text-[max(2.6vmin,16px)]! shadow-[0.28vmin_0.42vmin_0_var(--color-ink)]! not-disabled:active:shadow-none! aria-disabled:opacity-75`;
+export const barButton = (variant: CardVariant) =>
+  `min-h-11 min-w-11 ${cardButtonClass(variant)} min-h-11! gap-[0.5ch] px-[2.2vmin]! py-[0.6vmin]! text-[max(2.6vmin,16px)]! aria-disabled:opacity-75`;
 
 /** The bar itself: the phase's controls on the left, fullscreen, sound and `?` on the right. */
 export function ControlBar({
@@ -358,13 +358,11 @@ export function ControlBar({
       role="group"
       aria-label={t('hostControls')}
       data-host-bar
-      className="relative mx-[2vmin] flex flex-wrap items-center justify-between gap-[1.5vmin] px-[3vmin] py-[1vmin]"
+      // A strip of card stock along the bottom edge, level. It is opaque, so the code strip it lies
+      // over doesn't show through while it is up; its buttons are card stock on card stock.
+      className="mx-[2vmin] flex flex-wrap items-center justify-between gap-[1.5vmin] card-stock px-[3vmin] pt-[1.2vmin] pb-[1.6vmin]"
     >
-      {/* A strip of masking tape stuck along the bottom edge; only the tape tilts. The desk under
-          it is opaque, so the code strip it lies over doesn't show through while it is up. The backing tilts with the tape: it is part of the strip. */}
-      <span aria-hidden className="pointer-events-none absolute inset-0 -rotate-[0.6deg] bg-desk" />
-      <Tape place="wide" />
-      <div className="relative z-[4] flex flex-wrap gap-[1.5vmin]">
+      <div className="flex flex-wrap gap-[1.5vmin]">
         {barControls(view).map((control) => (
           <button
             key={control}
@@ -389,7 +387,7 @@ export function ControlBar({
           </button>
         )}
       </div>
-      <div className="relative z-[4] flex flex-wrap gap-[1.5vmin]">
+      <div className="flex flex-wrap gap-[1.5vmin]">
         {fullscreen !== null && (
           <button type="button" onClick={onFullscreen} className={barButton('ghost')}>
             {t(fullscreen ? 'ctlExitFullscreen' : 'ctlFullscreen')}
@@ -412,9 +410,9 @@ export function ControlBar({
 }
 
 /**
- * The `?` overlay: every shortcut, in the spec's order, on a ruled index card taped to a paper veil
- * (F63): a red header line under the title, then one shortcut to a blue rule. Esc, `?`, Close or
- * the veil close it.
+ * The `?` overlay: every shortcut, in the spec's order, on a lined card taped to a paper veil
+ * (F93): grained card with the `margin` header line under the title, then one shortcut to a `rule`
+ * line, each key a small card-stock cap. Esc, `?`, Close or the veil close it.
  */
 export function ShortcutsHelp({ onClose, t }: { onClose: () => void; t: Translate }) {
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -441,10 +439,10 @@ export function ShortcutsHelp({ onClose, t }: { onClose: () => void; t: Translat
           closeButton.current?.focus();
         }}
         aria-labelledby="shortcuts-title"
-        data-index-card
-        className="relative flex max-h-full max-w-[min(96vw,1200px)] cursor-auto flex-col rounded-[0.6vmin] border-[length:max(2px,0.28vmin)] border-ink bg-paper text-[max(2.8vmin,16px)] text-ink shadow-[0.8vmin_1vmin_0_var(--color-ink)]"
+        data-lined-card
+        className="relative flex max-h-full max-w-[min(96vw,1200px)] cursor-auto flex-col rounded-card [background:var(--paper-grain),var(--paper-fibre),var(--color-card)] text-[max(2.8vmin,16px)] text-ink shadow-card"
       >
-        <Tape place="top" />
+        <KraftTape place="top" />
         <h2
           id="shortcuts-title"
           className="shrink-0 border-b-[length:max(2px,0.3vmin)] border-margin px-[4vmin] pt-[3vmin] pb-[1vmin] text-[max(4.4vmin,22px)] leading-tight"
@@ -463,7 +461,7 @@ export function ShortcutsHelp({ onClose, t }: { onClose: () => void; t: Translat
                     {s.keys.split(', ').map((k, i) => (
                       <span key={i}>
                         {i > 0 && ', '}
-                        <kbd className="inline-block min-w-[1.6em] rounded-[0.6vmin_0.3vmin_0.7vmin_0.3vmin] border-2 border-ink bg-paper px-[1vmin] text-center font-hand leading-snug shadow-[0.2vmin_0.3vmin_0_var(--color-ink)]">
+                        <kbd className="mb-[3px] inline-block min-w-[1.6em] card-stock rounded-[0.8vmin]! px-[1vmin] text-center font-hand leading-snug [--stock-e:2px]!">
                           {k}
                         </kbd>
                       </span>

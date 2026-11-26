@@ -1,4 +1,4 @@
-import type { ComponentPropsWithoutRef } from 'react';
+import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 
 /** The desk row above a phone's torn sheet: the height the sketchbook's rings used (`RINGS_ROW_PX`). */
 export const TORN_ROW_PX = 30;
@@ -31,6 +31,19 @@ export function Sheet({
         />
       </div>
       {children}
+    </div>
+  );
+}
+
+/**
+ * A full-page sheet (Settings, Add your own words, F93): a torn `Sheet` covering the lobby it was
+ * opened from. The dialog inside it scrolls (`FULL_SHEET`), so the tear's mask never sits on a
+ * scroller (iOS Safari repaints masked scrollers badly).
+ */
+export function FullSheet({ children }: { children: ReactNode }) {
+  return (
+    <div className="absolute inset-0 z-20">
+      <Sheet className="h-full">{children}</Sheet>
     </div>
   );
 }

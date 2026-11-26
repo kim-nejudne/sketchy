@@ -233,7 +233,7 @@ describe('Categories in the settings sheet (F78)', () => {
     ]);
   });
 
-  it('chips are 44 px paper options like the other settings', () => {
+  it('chips are 44 px card-stock options like the other settings', () => {
     const html = panel(chosen, null, CATS);
     const classes = [
       ...html
@@ -241,7 +241,8 @@ describe('Categories in the settings sheet (F78)', () => {
         .matchAll(/<button[^>]*aria-pressed="[^"]*"[^>]*class="([^"]*)"/g),
     ].map((m) => m[1]!);
     expect(classes).toHaveLength(3);
-    for (const c of classes) expect(c).toMatch(/min-h-11 min-w-11.*border-ink bg-paper/);
+    for (const c of classes)
+      expect(c).toMatch(/card-stock .*min-h-11 min-w-11.*aria-pressed:card-stock-primary/);
   });
 
   it('ticked chips show the count in ink, unticked in soft grey', () => {

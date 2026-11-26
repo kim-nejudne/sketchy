@@ -4,7 +4,8 @@ import type { Translate } from '../lib/copy.js';
 import { parseCustomWords } from '../lib/customWords.js';
 import { STATUS_MS } from '../lib/hostSend.js';
 import type { GameSocket } from '../lib/socket.js';
-import { FULL_SHEET, HAND_INPUT, SHEET_TITLE, sheetButton } from './sketch/sheet.js';
+import { CARD_INPUT, FULL_SHEET, SHEET_TITLE, sheetButton } from './craft/hostSheet.js';
+import { FullSheet } from './craft/Sheet.js';
 
 /**
  * The lobby button that opens "Add your own words", on the token Screen and the crown phone, with
@@ -139,77 +140,79 @@ export function CustomWordsPanel({
   };
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="custom-words-title"
-      data-sheet="custom-words"
-      className={`${FULL_SHEET} px-[max(5vmin,env(safe-area-inset-left))] pt-[max(3vmin,env(safe-area-inset-top))] pb-[max(3vmin,env(safe-area-inset-bottom))] text-[max(3.2vmin,16px)]`}
-    >
-      <div className="mx-auto flex max-w-[150vmin] flex-col gap-[2vmin]">
-        <div className="flex items-center justify-between gap-[3vmin]">
-          <h2 id="custom-words-title" className={`${SHEET_TITLE} text-[max(5vmin,24px)]`}>
-            {t('customWords')}
-          </h2>
-          <button type="button" onClick={onClose} className={sheetButton('primary')}>
-            {t('settingsDone')}
-          </button>
-        </div>
+    <FullSheet>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="custom-words-title"
+        data-sheet="custom-words"
+        className={`${FULL_SHEET} px-[max(5vmin,env(safe-area-inset-left))] pt-[max(3vmin,env(safe-area-inset-top))] pb-[max(3vmin,env(safe-area-inset-bottom))] text-[max(3.2vmin,16px)]`}
+      >
+        <div className="mx-auto flex max-w-[150vmin] flex-col gap-[2vmin]">
+          <div className="flex items-center justify-between gap-[3vmin]">
+            <h2 id="custom-words-title" className={`${SHEET_TITLE} text-[max(5vmin,24px)]`}>
+              {t('customWords')}
+            </h2>
+            <button type="button" onClick={onClose} className={sheetButton('primary')}>
+              {t('settingsDone')}
+            </button>
+          </div>
 
-        <p className="text-soft">{t('customWordsHint', { max: CUSTOM_WORDS_MAX })}</p>
-        {onScreen && (
-          <p className="self-start sketch-border bg-sticky px-[2.5vmin] py-[0.8vmin] shadow-[0.28vmin_0.42vmin_0_var(--color-ink)]">
-            {t('customWordsScreenNote')}
-          </p>
-        )}
+          <p className="text-soft">{t('customWordsHint', { max: CUSTOM_WORDS_MAX })}</p>
+          {onScreen && (
+            <p className="self-start rounded-[0.6vmin_0.6vmin_2vmin_0.6vmin] [background:var(--paper-grain),var(--color-sticky)] px-[2.5vmin] py-[0.8vmin] text-ink shadow-card">
+              {t('customWordsScreenNote')}
+            </p>
+          )}
 
-        {/* Add sits above the box: an on-screen keyboard opening under the box can't cover it. */}
-        <div className="flex flex-wrap items-center justify-between gap-[2vmin]">
-          <p role="status" className="min-h-[1.5em] text-red">
-            {error ?? (clearArmed ? t('customWordsClearConfirm') : '')}
-          </p>
-          <button
-            type="button"
-            onClick={add}
-            aria-disabled={sending || text.trim() === ''}
-            className={sheetButton('primary')}
-          >
-            {t('customWordsAdd')}
-          </button>
-        </div>
-
-        <label className="flex flex-col gap-[1vmin]">
-          <span className="sr-only">{t('customWordsLabel')}</span>
-          <textarea
-            ref={box}
-            value={text}
-            onChange={(e) => {
-              setText(e.target.value);
-              setError(null);
-            }}
-            rows={5}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            className={`${HAND_INPUT} resize-none text-[max(3.2vmin,16px)]`}
-          />
-        </label>
-
-        <div className="flex flex-wrap items-center justify-between gap-[2vmin] border-t-[1.5px] border-dashed border-dot pt-[2vmin]">
-          <p>{t('customWordsCount', { n: count })}</p>
-          {count > 0 && (
+          {/* Add sits above the box: an on-screen keyboard opening under the box can't cover it. */}
+          <div className="flex flex-wrap items-center justify-between gap-[2vmin]">
+            <p role="status" className="min-h-[1.5em] text-red">
+              {error ?? (clearArmed ? t('customWordsClearConfirm') : '')}
+            </p>
             <button
               type="button"
-              onClick={clear}
-              aria-disabled={sending}
-              className={sheetButton(clearArmed ? 'armed' : 'ghost')}
+              onClick={add}
+              aria-disabled={sending || text.trim() === ''}
+              className={sheetButton('primary')}
             >
-              {clearArmed ? t('customWordsClearConfirm') : t('customWordsClear')}
+              {t('customWordsAdd')}
             </button>
-          )}
+          </div>
+
+          <label className="flex flex-col gap-[1vmin]">
+            <span className="sr-only">{t('customWordsLabel')}</span>
+            <textarea
+              ref={box}
+              value={text}
+              onChange={(e) => {
+                setText(e.target.value);
+                setError(null);
+              }}
+              rows={5}
+              autoComplete="off"
+              autoCorrect="off"
+              autoCapitalize="none"
+              spellCheck={false}
+              className={`${CARD_INPUT} resize-none text-[max(3.2vmin,16px)]`}
+            />
+          </label>
+
+          <div className="flex flex-wrap items-center justify-between gap-[2vmin] border-t border-dot pt-[2vmin]">
+            <p>{t('customWordsCount', { n: count })}</p>
+            {count > 0 && (
+              <button
+                type="button"
+                onClick={clear}
+                aria-disabled={sending}
+                className={sheetButton(clearArmed ? 'armed' : 'ghost')}
+              >
+                {clearArmed ? t('customWordsClearConfirm') : t('customWordsClear')}
+              </button>
+            )}
+          </div>
         </div>
       </div>
-    </div>
+    </FullSheet>
   );
 }

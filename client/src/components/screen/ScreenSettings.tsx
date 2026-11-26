@@ -11,7 +11,8 @@ import type { LobbyCategoryView, RoomSettings } from '../../../../shared/types.j
 import type { CopyKey, Translate } from '../../lib/copy.js';
 import { PRESET_IDS, presetOf, saveCategoryPick, toggleCategory } from '../../lib/settings.js';
 import type { GameSocket } from '../../lib/socket.js';
-import { FULL_SHEET, OPTION, SHEET_TITLE, sheetButton } from '../sketch/sheet.js';
+import { FULL_SHEET, OPTION, SHEET_TITLE, sheetButton } from '../craft/hostSheet.js';
+import { FullSheet } from '../craft/Sheet.js';
 
 const PRESET_COPY: Record<PresetId, { label: CopyKey; note: CopyKey }> = {
   quick: { label: 'presetQuick', note: 'presetQuickNote' },
@@ -104,7 +105,7 @@ export function SettingsButton({
   open: boolean;
   onOpen: () => void;
   t: Translate;
-  /** The lobby's look for it (F62: a small hand-bordered paper button). */
+  /** The lobby's look for it (a small cream card button). */
   className: string;
 }) {
   return (
@@ -215,82 +216,84 @@ export function SettingsPanel({
   const preset = presetOf(settings);
   const table = rows(t);
   return (
-    <div
-      ref={ref}
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="settings-title"
-      tabIndex={-1}
-      data-sheet="settings"
-      className={`${FULL_SHEET} px-[max(5vmin,env(safe-area-inset-left))] pt-[max(3vmin,env(safe-area-inset-top))] pb-[max(12vmin,env(safe-area-inset-bottom))] text-[max(3.2vmin,16px)] outline-none`}
-    >
-      <div className="mx-auto flex max-w-[150vmin] flex-col gap-[2vmin]">
-        <div className="flex items-center justify-between gap-[3vmin]">
-          <h2 id="settings-title" className={`${SHEET_TITLE} text-[max(5vmin,26px)]`}>
-            {t('settings')} <span aria-hidden="true">⚙</span>
-          </h2>
-          <button type="button" onClick={onClose} className={sheetButton('primary')}>
-            {t('settingsDone')}
-          </button>
-        </div>
+    <FullSheet>
+      <div
+        ref={ref}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="settings-title"
+        tabIndex={-1}
+        data-sheet="settings"
+        className={`${FULL_SHEET} px-[max(5vmin,env(safe-area-inset-left))] pt-[max(3vmin,env(safe-area-inset-top))] pb-[max(12vmin,env(safe-area-inset-bottom))] text-[max(3.2vmin,16px)] outline-none`}
+      >
+        <div className="mx-auto flex max-w-[150vmin] flex-col gap-[2vmin]">
+          <div className="flex items-center justify-between gap-[3vmin]">
+            <h2 id="settings-title" className={`${SHEET_TITLE} text-[max(5vmin,26px)]`}>
+              {t('settings')} <span aria-hidden="true">⚙</span>
+            </h2>
+            <button type="button" onClick={onClose} className={sheetButton('primary')}>
+              {t('settingsDone')}
+            </button>
+          </div>
 
-        <fieldset className="flex flex-col gap-[1vmin]">
-          <legend className="mb-[1vmin] text-soft">
-            {t('presets')}
-            {preset === null && <> · {t('presetCustom')}</>}
-          </legend>
-          <div className="grid grid-cols-1 gap-[2vmin] [@media(min-aspect-ratio:1/1)]:grid-cols-3">
-            {PRESET_IDS.map((id) => (
-              <button
-                key={id}
-                type="button"
-                aria-pressed={preset === id}
-                aria-disabled={sending}
-                onClick={() => {
-                  if (!sending) onSend(PRESETS[id].settings);
-                }}
-                className={`${OPTION} flex flex-col items-center py-[1.5vmin]`}
-              >
-                <span className="text-[max(3.5vmin,18px)]">{t(PRESET_COPY[id].label)}</span>
-                <span>
-                  {t('secondsShort', { n: PRESETS[id].settings.drawSeconds })} ·{' '}
-                  {PRESETS[id].settings.cycles === 1
-                    ? t('roundOne')
-                    : t('rounds', { n: PRESETS[id].settings.cycles })}
-                </span>
-                <span>{t(PRESET_COPY[id].note)}</span>
-              </button>
+          <fieldset className="flex flex-col gap-[1vmin]">
+            <legend className="mb-[1vmin] text-soft">
+              {t('presets')}
+              {preset === null && <> · {t('presetCustom')}</>}
+            </legend>
+            <div className="grid grid-cols-1 gap-[2vmin] [@media(min-aspect-ratio:1/1)]:grid-cols-3">
+              {PRESET_IDS.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={preset === id}
+                  aria-disabled={sending}
+                  onClick={() => {
+                    if (!sending) onSend(PRESETS[id].settings);
+                  }}
+                  className={`${OPTION} flex flex-col items-center py-[1.5vmin]`}
+                >
+                  <span className="text-[max(3.5vmin,18px)]">{t(PRESET_COPY[id].label)}</span>
+                  <span>
+                    {t('secondsShort', { n: PRESETS[id].settings.drawSeconds })} ·{' '}
+                    {PRESETS[id].settings.cycles === 1
+                      ? t('roundOne')
+                      : t('rounds', { n: PRESETS[id].settings.cycles })}
+                  </span>
+                  <span>{t(PRESET_COPY[id].note)}</span>
+                </button>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="grid grid-cols-1 gap-x-[3vmin] gap-y-[2vmin] [@media(min-aspect-ratio:1/1)]:grid-cols-2 [@media(min-aspect-ratio:16/10)]:grid-cols-3">
+            {SETTING_KEYS.map((key) => (
+              <SettingRow
+                key={key}
+                label={table[key].label}
+                options={table[key].options as Option<typeof key>[]}
+                value={settings[key]}
+                disabled={sending}
+                onPick={(value) => onSend({ [key]: value })}
+              />
             ))}
           </div>
-        </fieldset>
 
-        <div className="grid grid-cols-1 gap-x-[3vmin] gap-y-[2vmin] [@media(min-aspect-ratio:1/1)]:grid-cols-2 [@media(min-aspect-ratio:16/10)]:grid-cols-3">
-          {SETTING_KEYS.map((key) => (
-            <SettingRow
-              key={key}
-              label={table[key].label}
-              options={table[key].options as Option<typeof key>[]}
-              value={settings[key]}
-              disabled={sending}
-              onPick={(value) => onSend({ [key]: value })}
-            />
-          ))}
+          <CategoryChips
+            categories={categories}
+            chosen={settings.categories}
+            disabled={sending}
+            onPick={(ids) => onSend({ categories: ids })}
+            t={t}
+          />
+
+          <p role="status" className="min-h-[1.5em] text-red">
+            {error ?? ''}
+          </p>
+          {children}
         </div>
-
-        <CategoryChips
-          categories={categories}
-          chosen={settings.categories}
-          disabled={sending}
-          onPick={(ids) => onSend({ categories: ids })}
-          t={t}
-        />
-
-        <p role="status" className="min-h-[1.5em] text-red">
-          {error ?? ''}
-        </p>
-        {children}
       </div>
-    </div>
+    </FullSheet>
   );
 }
 
@@ -338,7 +341,7 @@ function CategoryChips({
                   {c.emoji}
                 </span>
                 <span className="min-w-0 break-words">{c.title}</span>
-                {/* Soft grey is too faint on the highlighter, so a ticked chip's count is ink. */}
+                {/* Soft grey is too faint on pear, so a ticked chip's count is ink. */}
                 <span className={on ? 'shrink-0' : 'shrink-0 text-soft'}>
                   · {t('categoryWords', { n: c.wordCount })}
                 </span>

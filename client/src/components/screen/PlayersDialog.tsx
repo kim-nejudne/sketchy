@@ -3,13 +3,14 @@ import type { PlayerChipView } from '../../../../shared/types.js';
 import type { Translate } from '../../lib/copy.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { HostPlayerList } from '../HostPlayerList.js';
-import { SHEET_DOTS, SHEET_TITLE, sheetButton } from '../sketch/sheet.js';
+import { Sheet } from '../craft/Sheet.js';
+import { SHEET_TITLE, sheetButton } from '../craft/hostSheet.js';
 
 /**
  * The token Screen's players dialog (Host controls): one player, from tapping their lobby chip, or
  * everyone, from the control bar's Players button. Give host crown and Kick for each. Esc, Close
- * or the veil close it, and focus goes back to what opened it. A dot-grid sheet with a hard shadow
- * on a paper veil (F63).
+ * or the veil close it, and focus goes back to what opened it. A grained sheet torn along its top,
+ * under the paper shadow, on a paper veil (F93); the dialog inside it scrolls.
  */
 export function PlayersDialog({
   players,
@@ -45,25 +46,27 @@ export function PlayersDialog({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div
-        ref={dialog}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="players-title"
-        tabIndex={-1}
-        data-sheet="players"
-        className={`flex max-h-full w-[min(96vw,110vmin)] cursor-auto flex-col gap-[2vmin] overflow-y-auto overscroll-contain rounded-[0.6vmin] border-[length:max(2px,0.28vmin)] border-ink bg-paper ${SHEET_DOTS} p-[4vmin] text-ink shadow-[0.8vmin_1vmin_0_var(--color-ink)] outline-none`}
-      >
-        <div className="flex items-center justify-between gap-[3vmin]">
-          <h2 id="players-title" className={`${SHEET_TITLE} truncate text-[max(4.4vmin,22px)]`}>
-            {title}
-          </h2>
-          <button type="button" onClick={onClose} className={sheetButton('primary')}>
-            {t('close')}
-          </button>
+      <Sheet className="flex max-h-full w-[min(96vw,110vmin)] cursor-auto flex-col">
+        <div
+          ref={dialog}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="players-title"
+          tabIndex={-1}
+          data-sheet="players"
+          className="flex min-h-0 flex-col gap-[2vmin] overflow-y-auto overscroll-contain p-[4vmin] outline-none"
+        >
+          <div className="flex items-center justify-between gap-[3vmin]">
+            <h2 id="players-title" className={`${SHEET_TITLE} truncate text-[max(4.4vmin,22px)]`}>
+              {title}
+            </h2>
+            <button type="button" onClick={onClose} className={sheetButton('primary')}>
+              {t('close')}
+            </button>
+          </div>
+          <HostPlayerList players={players} socket={socket} t={t} size="screen" />
         </div>
-        <HostPlayerList players={players} socket={socket} t={t} size="screen" />
-      </div>
+      </Sheet>
     </div>
   );
 }

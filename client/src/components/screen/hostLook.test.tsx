@@ -1,5 +1,6 @@
-// F63: the token Screen's host UI in the Sketchbook look. The behaviour stays pinned by the
-// HostControls, ScreenSettings, CustomWords and PlayersDialog tests; these pin the look.
+// F93: the token Screen's host UI in the Craft table look (docs/design/CRAFT.md, Host UI). The
+// behaviour stays pinned by the HostControls, ScreenSettings, CustomWords and PlayersDialog tests;
+// these pin the look.
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -80,67 +81,85 @@ const player = (pid: string, name: string, crown = false): PlayerChipView => ({
   rank: null,
 });
 
-describe('the control bar (F63)', () => {
-  it('is a strip of tape along the bottom edge with the buttons on it', () => {
+const NO_SKETCHBOOK =
+  /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketchButtonClass|_0_var\(--color-ink\)/;
+
+describe('the control bar (F93)', () => {
+  it('is a level strip of card stock along the bottom edge with the buttons on it', () => {
     const html = bar(view('DRAWING'));
-    expect(html).toMatch(/^<div role="group" aria-label="Host controls" data-host-bar/);
-    const tape = html.indexOf('data-tape="wide"');
-    expect(tape).toBeGreaterThan(0);
-    expect(tape).toBeLessThan(html.indexOf('<button'));
-    expect(html).not.toMatch(/backdrop-blur|bg-black/);
+    expect(html).toMatch(
+      /^<div role="group" aria-label="Host controls" data-host-bar="true" class="[^"]*card-stock px-/,
+    );
+    expect(html).not.toMatch(/data-tape|rotate|backdrop-blur|bg-black|bg-desk/);
   });
 
-  it('every control is a sketch button with a hard shadow and a 44 px floor', () => {
+  it('every control is a card button that presses, with a 44 px floor', () => {
     const html = bar(view('DRAWING'));
     const classes = [...html.matchAll(/<button[^>]*class="([^"]*)"/g)].map((m) => m[1]!);
     expect(classes).toHaveLength(8);
     for (const c of classes) {
-      expect(c).toContain('sketch-border');
+      expect(c).toContain('card-stock');
       expect(c).toContain('font-hand');
       expect(c).toContain('min-h-11');
-      expect(c).toMatch(/shadow-\[[^\]]*var\(--color-ink\)\]/);
-      // The press collapses the shadow, over the smaller `!` one.
-      expect(c).toContain('not-disabled:active:shadow-none!');
+      // The press flattens the edge always and moves the card only under motion-safe.
+      expect(c).toContain('not-disabled:active:[--stock-e:1px]');
+      expect(c).toContain('motion-safe:not-disabled:active:translate-y-[3px]');
+      expect(c).toContain('focus-visible:outline-pen');
+      expect(c).not.toMatch(NO_SKETCHBOOK);
     }
   });
 
-  it('Next, Resume and Rematch are on the highlighter, the rest on paper', () => {
-    expect(buttonClass(bar(view('REVEAL')), 'Next')).toContain('bg-hl');
-    expect(buttonClass(bar(view('REVEAL', true)), 'Resume')).toContain('bg-hl');
-    expect(buttonClass(bar(view('FINAL')), 'Rematch')).toContain('bg-hl');
-    for (const label of ['Pause', 'Skip turn', 'Guess feed', 'End game', 'Players', 'Shortcuts'])
-      expect(buttonClass(bar(view('DRAWING')), label), label).toContain('bg-paper');
+  it('Next, Resume and Rematch are pear card stock, the rest cream card', () => {
+    expect(buttonClass(bar(view('REVEAL')), 'Next')).toContain('card-stock-primary');
+    expect(buttonClass(bar(view('REVEAL', true)), 'Resume')).toContain('card-stock-primary');
+    expect(buttonClass(bar(view('FINAL')), 'Rematch')).toContain('card-stock-primary');
+    for (const label of ['Pause', 'Skip turn', 'Guess feed', 'End game', 'Players', 'Shortcuts']) {
+      const c = buttonClass(bar(view('DRAWING')), label);
+      expect(c, label).toContain('card-stock');
+      expect(c, label).not.toMatch(/card-stock-(primary|armed)/);
+    }
   });
 
-  it('a first tap turns the button red pen until the second', () => {
-    const armed = buttonClass(bar(view('DRAWING'), 'skip'), 'Tap again to skip');
-    expect(armed).toContain('bg-red');
-    expect(armed).toContain('text-paper');
-    expect(buttonClass(bar(view('DRAWING')), 'Skip turn')).not.toContain('bg-red');
+  it('a first tap turns the button brick red until the second', () => {
+    expect(buttonClass(bar(view('DRAWING'), 'skip'), 'Tap again to skip')).toContain(
+      'card-stock-armed',
+    );
+    expect(buttonClass(bar(view('DRAWING')), 'Skip turn')).not.toContain('card-stock-armed');
+  });
+
+  it('the status line is a grained sticky note with a soft shadow', () => {
+    const src = read('./HostControls.tsx');
+    expect(src).toMatch(
+      /\[background:var\(--paper-grain\),var\(--color-sticky\)\][^']*text-ink shadow-card'/,
+    );
   });
 });
 
-describe('the shortcuts overlay (F63)', () => {
+describe('the shortcuts overlay (F93)', () => {
   const html = renderToStaticMarkup(<ShortcutsHelp onClose={noop} t={t} />);
 
-  it('is a ruled index card, taped on a paper veil', () => {
+  it('is a lined card with kraft tape on a paper veil', () => {
     expect(html).toMatch(/^<div class="[^"]*bg-paper\/80/);
-    expect(html).toMatch(/role="dialog"[^>]*data-index-card[^>]*class="[^"]*bg-paper[^"]*"/);
+    expect(html).toMatch(
+      /role="dialog"[^>]*data-lined-card[^>]*class="[^"]*rounded-card \[background:var\(--paper-grain\),var\(--paper-fibre\),var\(--color-card\)\][^"]*shadow-card/,
+    );
+    expect(html).toMatch(/data-tape="top" class="kraft-tape/);
     expect(html.indexOf('data-tape="top"')).toBeLessThan(html.indexOf('Keyboard shortcuts'));
-    // The red header line under the title, then one shortcut to each blue rule.
+    // The margin header line under the title, then one shortcut to each rule line.
     expect(html).toMatch(/<h2 id="shortcuts-title" class="[^"]*border-margin/);
     expect(html.match(/<tr class="border-b border-rule">/g)).toHaveLength(11);
+    expect(html).not.toMatch(NO_SKETCHBOOK);
   });
 
-  it('keys are hand-bordered paper caps, and Close is a sketch button', () => {
-    const caps = html.match(/<kbd class="([^"]*)"/g)!;
+  it('keys are small card-stock caps, and Close is a pear card button', () => {
+    const caps = [...html.matchAll(/<kbd class="([^"]*)"/g)].map((m) => m[1]!);
     expect(caps.length).toBeGreaterThanOrEqual(11);
-    for (const c of caps) expect(c).toMatch(/border-ink bg-paper/);
-    expect(buttonClass(html, 'Close')).toMatch(/sketch-border.*bg-hl/);
+    for (const c of caps) expect(c).toMatch(/card-stock .*\[--stock-e:2px\]!/);
+    expect(buttonClass(html, 'Close')).toMatch(/card-stock .*card-stock-primary/);
   });
 });
 
-describe('the settings sheet (F63)', () => {
+describe('the settings sheet (F93)', () => {
   const html = renderToStaticMarkup(
     <SettingsPanel
       settings={{ ...DEFAULT_SETTINGS, categories: ['en-food'] }}
@@ -156,49 +175,69 @@ describe('the settings sheet (F63)', () => {
     />,
   );
 
-  it('is a dot-grid sheet with a pen-underlined title and Done on the highlighter', () => {
-    expect(html).toMatch(/role="dialog"[^>]*data-sheet="settings" class="[^"]*bg-paper paper-dots/);
-    expect(html).toMatch(/<h2 id="settings-title" class="[^"]*border-pen[^"]*font-normal/);
-    expect(buttonClass(html, 'Done')).toMatch(/sketch-border.*bg-hl/);
-    expect(buttonClass(html, 'Done')).toContain('not-disabled:active:shadow-none!');
+  it('is a full-page torn Sheet with a scrolling dialog, a plain title and Done a pear card button', () => {
+    // The torn Sheet holds the paper; the dialog inside it scrolls, so no mask sits on a scroller.
+    expect(html).toMatch(
+      /^<div class="absolute inset-0 z-20"><div data-sheet="grain"[^>]*>.*paper-shadow.*torn-top.*<div role="dialog"[^>]*data-sheet="settings" class="h-full overflow-y-auto/,
+    );
+    expect(html).not.toMatch(/<div role="dialog"[^>]*class="[^"]*torn-top/);
+    expect(html).toMatch(/<h2 id="settings-title" class="min-w-0 leading-tight font-normal/);
+    expect(buttonClass(html, 'Done')).toMatch(/card-stock .*card-stock-primary/);
+    expect(buttonClass(html, 'Done')).toContain('min-h-11!');
+    expect(html).not.toMatch(NO_SKETCHBOOK);
   });
 
-  it('each choice is hand-bordered paper, the room’s value on the highlighter', () => {
+  it('each choice is cream card stock that presses, the room’s value pear', () => {
     const options = [
       ...html.matchAll(/<button[^>]*aria-pressed="(true|false)"[^>]*class="([^"]*)"/g),
     ];
     expect(options.length).toBeGreaterThan(20);
-    for (const [, , c] of options) expect(c).toMatch(/border-ink bg-paper.*aria-pressed:bg-hl/);
+    for (const [, , c] of options) {
+      expect(c).toMatch(/^card-stock .*active:\[--stock-e:1px\].*aria-pressed:card-stock-primary/);
+      expect(c).toContain('min-h-11 min-w-11');
+    }
     expect(html).toContain('<legend class="mb-[1vmin] text-soft">');
   });
 
-  it('writes a refusal in red pen', () => {
+  it('writes a refusal in brick red', () => {
     expect(html).toMatch(/<p role="status" class="[^"]*text-red">Could not change that/);
   });
 });
 
-describe('the custom words sheet (F63)', () => {
+describe('the custom words sheet (F93)', () => {
   const panel = (count: number, onScreen: boolean) =>
     renderToStaticMarkup(
       <CustomWordsPanel count={count} socket={socket} t={t} onClose={noop} onScreen={onScreen} />,
     );
 
-  it('is a dot-grid sheet with a hand-bordered box and sketch buttons', () => {
+  it('is a full-page torn Sheet with a card-stock box and card buttons', () => {
     const html = panel(3, true);
-    expect(html).toMatch(/role="dialog"[^>]*data-sheet="custom-words" class="[^"]*paper-dots/);
-    expect(html).toMatch(/<textarea[^>]*class="sketch-border w-full bg-paper[^"]*caret-pen/);
-    expect(buttonClass(html, 'Done')).toContain('bg-hl');
-    expect(buttonClass(html, 'Add words')).toContain('bg-hl');
-    expect(buttonClass(html, 'Clear all')).toMatch(/sketch-border.*bg-paper/);
+    expect(html).toMatch(
+      /^<div class="absolute inset-0 z-20"><div data-sheet="grain"[^>]*>.*torn-top.*<div role="dialog"[^>]*data-sheet="custom-words" class="h-full overflow-y-auto/,
+    );
+    expect(html).toMatch(
+      /<textarea[^>]*class="w-full rounded-input bg-card [^"]*shadow-\[inset_0_0_0_1\.5px_var\(--color-soft\)\] caret-pen[^"]*focus-visible:outline-pen/,
+    );
+    expect(buttonClass(html, 'Done')).toContain('card-stock-primary');
+    expect(buttonClass(html, 'Add words')).toContain('card-stock-primary');
+    const clear = buttonClass(html, 'Clear all')!;
+    expect(clear).toContain('card-stock');
+    expect(clear).not.toMatch(/card-stock-(primary|armed)/);
+    // The count sits under a 1 px solid hairline, not a dashed rule.
+    expect(html).toMatch(/class="[^"]*border-t border-dot pt-\[2vmin\]"/);
+    expect(html).not.toMatch(/border-dashed/);
+    expect(html).not.toMatch(NO_SKETCHBOOK);
   });
 
-  it('the Screen’s “everyone can see this” is a sticky note', () => {
-    expect(panel(0, true)).toMatch(/<p class="[^"]*bg-sticky[^"]*">Everyone can see this screen/);
+  it('the Screen’s “everyone can see this” is a grained sticky note', () => {
+    expect(panel(0, true)).toMatch(
+      /<p class="[^"]*\[background:var\(--paper-grain\),var\(--color-sticky\)\][^"]*shadow-card">Everyone can see this screen/,
+    );
   });
 });
 
-describe('the players sheet (F63)', () => {
-  it('is a dot-grid sheet with a hard shadow on a paper veil, Close a sketch button, its list card stock (F91)', () => {
+describe('the players sheet (F93)', () => {
+  it('is a torn grained Sheet on a paper veil, Close a pear card button, its list card stock', () => {
     const html = renderToStaticMarkup(
       <PlayersDialog
         players={[player('a', 'Mika', true), player('b', 'Jun')]}
@@ -209,32 +248,34 @@ describe('the players sheet (F63)', () => {
       />,
     );
     expect(html).toMatch(/^<div class="[^"]*bg-paper\/80/);
-    expect(html).toMatch(
-      /data-sheet="players" class="[^"]*border-ink bg-paper paper-dots[^"]*shadow-\[0\.8vmin_1vmin_0_var\(--color-ink\)\]/,
-    );
-    expect(buttonClass(html, 'Close')).toMatch(/sketch-border.*bg-hl/);
-    // HostPlayerList is shared with the phone's Host sheet, which F91 moved to card stock.
+    // The Sheet holds the paper (torn top, fringe, paper shadow); the dialog inside it scrolls.
+    expect(html).toMatch(/data-sheet="grain"[^>]*>.*paper-shadow.*torn-top/);
+    expect(html.indexOf('data-sheet="grain"')).toBeLessThan(html.indexOf('role="dialog"'));
+    expect(html).toMatch(/role="dialog"[^>]*data-sheet="players" class="[^"]*overflow-y-auto/);
+    expect(buttonClass(html, 'Close')).toMatch(/card-stock .*card-stock-primary/);
+    // HostPlayerList is shared with the phone's Host sheet (F91).
     expect(buttonClass(html, 'Give host crown')).toMatch(/card-stock .*text-ink/);
+    expect(html).not.toMatch(NO_SKETCHBOOK);
   });
 });
 
 describe('the restyled host files', () => {
-  it('use only the sketchbook tokens: no hex, no white/NN, no display face, no dark wrapper', () => {
+  it('use only the Craft tokens: no hex, no white/NN, no display face, no sketchbook primitive', () => {
     for (const file of [
       './HostControls.tsx',
       './ScreenSettings.tsx',
       './PlayersDialog.tsx',
-      './ScreenLobby.tsx',
       '../CustomWords.tsx',
       '../HostPlayerList.tsx',
-      '../sketch/sheet.ts',
-      '../phone/PhoneLobby.tsx',
-      '../../pages/Screen.tsx',
+      '../craft/hostSheet.ts',
+      '../craft/Sheet.tsx',
     ]) {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);
       expect(src, file).not.toMatch(/white\/\d|text-white|bg-white|bg-black|font-display/);
       expect(src, file).not.toContain('legacy-ink');
+      expect(src, file).not.toMatch(NO_SKETCHBOOK);
+      expect(src, file).not.toMatch(/sketch\/sheet|border-dashed/);
     }
     expect(read('../../index.css')).not.toContain('legacy-ink');
   });

@@ -256,15 +256,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F92 Craft Screen frame and lobby
 
-- [ ] F93 Craft Screen host UI
-  - Spec: UI by role and phase (Host controls); Settings; Words (Custom words); docs/design/CRAFT.md (Surfaces: Host UI)
-  - Depends: F92
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The host control bar is a card-stock strip along the bottom edge; auto-hide and the keyboard shortcuts are unchanged.
-    - The `?` shortcuts overlay is a lined card.
-    - Settings, custom words and the players dialog are grained sheets with card buttons and card-stock inputs; every control and two-tap state behaves as before.
-  - Tests: existing `HostControls`, `ScreenSettings`, `CustomWords`, `PlayersDialog` and `hostLook` tests green (the look test rewritten)
+- [x] F93 Craft Screen host UI
 
 - [ ] F94 Craft Screen turn, landscape
   - Spec: UI by role and phase (Screen); Guess feed and rude guesses; DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Turn, Motion)
