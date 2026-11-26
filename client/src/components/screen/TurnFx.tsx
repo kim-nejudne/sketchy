@@ -113,7 +113,7 @@ export function placeLaneBubble(
 }
 
 /**
- * Wrong-guess speech bubbles and floating reactions (the mockup's sk-bubble and sk-float), drawn
+ * Wrong-guess speech bubbles and floating reactions (`animate-bubble` and `animate-float-up`), drawn
  * from each player's index tab (`data-tab`). The layer lies over the whole desk. Landscape: a
  * bubble pops out left of the guesser's tab over the right page (`placeTabBubble`); portrait: up
  * from the tab into the lane under the drawing (`data-bubble-lane`, `placeLaneBubble`). Either way

@@ -203,7 +203,9 @@ describe('the drawer choosing (F60)', () => {
   const html = render(view('CHOOSING', { remainingMs: 10_000 }));
 
   it('shows Mika’s avatar, "Mika is choosing a word…" in her colour and the ring', () => {
-    expect(html).toMatch(/data-avatar="true"[^>]*style="border-color:#B0307F[^"]*width:64px/);
+    expect(html).toMatch(
+      /data-avatar="true"[^>]*style="box-shadow:inset 0 0 0 calc\(2px \+ 64px \* 0\.015\) #B0307F[^"]*width:64px/,
+    );
     expect(html).toContain('<span class="sr-only">Mika is choosing a word…</span>');
     expect(html).toContain(`<span style="color:${MIKA}">Mika</span> is choosing a word…`);
     expect(html).toMatch(/<span role="timer" aria-label="10s"><span [^>]*style="width:96px/);

@@ -174,9 +174,9 @@ describe('the scoreboard page (F66)', () => {
     expect(html).toMatch(/data-row="Jun"[^>]*motion-safe:animate-move/);
     expect(html).toMatch(/motion-safe:animate-grow/);
     const css = read('../../index.css');
-    expect(css).toContain('--animate-move: sk-move');
-    expect(css).toContain('--animate-grow: sk-grow');
-    expect(css).toMatch(/@keyframes sk-move \{\s*from \{\s*transform: translate\(var\(--move-x/);
+    expect(css).toContain('--animate-move: move 0.9s');
+    expect(css).toContain('--animate-grow: grow 1s');
+    expect(css).toMatch(/@keyframes move \{\s*from \{\s*transform: translate\(var\(--move-x/);
   });
 
   it('in two columns a row slides across as well as up', () => {
@@ -291,7 +291,12 @@ describe('the final page (F66)', () => {
     expect(delay(3)).toBeLessThan(delay(2));
     expect(delay(2)).toBeLessThan(delay(1));
     expect(html).toMatch(/data-podium-place="1"[^>]*motion-safe:animate-rise/);
-    expect(read('../../index.css')).toContain('--animate-rise: sk-rise');
+    const css = read('../../index.css');
+    expect(css).toContain('--animate-rise: rise 0.7s var(--ease-snap) both;');
+    // Blocks rise about 40 px on a 720 px frame and fade in, with no overshoot.
+    expect(css).toMatch(
+      /@keyframes rise \{\s*from \{\s*transform: translateY\(5\.5vmin\);\s*opacity: 0;/,
+    );
   });
 
   it('4th and later sit on one line, after the podium', () => {

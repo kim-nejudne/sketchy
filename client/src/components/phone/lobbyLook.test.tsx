@@ -167,7 +167,7 @@ describe('the phone shell (F58)', () => {
     const body = css.slice(css.indexOf('html,\nbody {'));
     expect(body).toMatch(/background: var\(--color-paper\);\s+color: var\(--color-ink\);/);
     expect(body).toContain('color-scheme: light;');
-    expect(read('../../../index.html')).toContain('<meta name="theme-color" content="#F8F8F3" />');
+    expect(read('../../../index.html')).toContain('<meta name="theme-color" content="#F8F5EC" />');
   });
 
   it('uses only sketchbook tokens on the restyled surfaces', () => {

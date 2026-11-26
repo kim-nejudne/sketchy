@@ -209,8 +209,8 @@ export const DRAW_COLORS = [
 ] as const;
 /** `color` 8: the eraser paints the canvas colour. */
 export const ERASER_COLOR_INDEX = 8;
-/** The drawing square. */
-export const CANVAS_COLOR = '#FFFFFF';
+/** The drawing square: cream (`canvas` in `client/src/index.css`). */
+export const CANVAS_COLOR = '#FCFAF4';
 /** One batch, encoded as JSON. */
 export const INK_BATCH_MAX_BYTES = 4 * 1024;
 /** Points in one `p` op. */
@@ -242,8 +242,8 @@ export const INK_INVALID_BATCHES_MAX = 20;
 
 // ---------- Look and feel ----------
 
-/** The sketchbook paper behind everything (Look and feel; `paper` in `client/src/index.css`). */
-export const BACKGROUND_COLOR = '#F8F8F3';
+/** The craft table's paper behind everything (Look and feel; `paper` in `client/src/index.css`). */
+export const BACKGROUND_COLOR = '#F8F5EC';
 /** The old dark look's accent, marker orange; goes with the dark look (F67). */
 export const ACCENT_COLOR = '#FF6B35';
 /**

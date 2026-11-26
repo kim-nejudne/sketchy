@@ -105,8 +105,54 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F83 (word generation with the real Claude API, laptop and iPhone): on the droplet append the key as `deploy` (root `>>` fails there): `printf 'SKETCHY_ANTHROPIC_API_KEY=%s\n' 'sk-ant-…' | runuser -u deploy -- tee -a /opt/sketchy/.env >/dev/null`, then `cd /opt/sketchy && docker compose up -d` (or wait for the next deploy) and check `docker compose logs app | grep 'Word generation'` says `on (Claude)`. Sign in at https://sketchy.kimnejudne.dev/admin on the laptop. Under **Generate a category** enter "Kitchen", keep 40, click **Generate 40 words** · it shows "Writing words…" then "Checking words…", and within about 2 minutes "Kitchen: N of 40 words ready" (N about 30–40). Click **Review** · the emoji fits, no word needs letters or numbers to draw (no "clock showing 3", no brand names), alternates are real spellings (US/UK), no word is another word's alternate. Untick two words, change one word's level and alternates, change the emoji, **Save** · it opens "Kitchen" with the **Hidden** badge and "Added N words.", and the lobby picker on a new game doesn't show it until you untick Hidden. On its page use **Generate more** with 20 · the draft repeats none of its words or alternates; save it. Then open https://console.anthropic.com usage for the day · two models (Sonnet 5.5 and Haiku 5.5), a few cents per generation. On the iPhone, open the review page · one column, every checkbox and field usable. Finally remove the key line, restart, and check the panel says "Generation is off: the server has no SKETCHY_ANTHROPIC_API_KEY." with the button held.
 - [ ] F84 (generation spend on the droplet): after F83's key is set and the deploy is done, sign in at https://sketchy.kimnejudne.dev/admin and generate one category of 40 words · the **This month**, **All time** and **Last generation** tiles show a few cents (expect about $0.05–0.10), **History (1)** lists it with "N of 40 kept", and the amount is close to the usage shown in the Anthropic console for that key. On the droplet, `ls -l /opt/sketchy/data/generation-history.json` exists, owned by 1000. To change the cap, append `SKETCHY_GENERATION_CAP_USD=…` to `/opt/sketchy/.env` as `deploy` (see F83's check) and restart; with `0.01` after one generation, Generate is held with "This month's generation spend is $0.0…, and the cap is $0.0100 … opens again on 1 December (UTC)."
 - [ ] F85 (M14 end to end on live, laptop plus real phones): follow README → **Admin**. (1) As root on the droplet, check `grep -c '^SKETCHY_ADMIN_SETUP_CODE=' /opt/sketchy/.env` is 1, and add the key with the README's `read -rs KEY … runuser -u deploy -- tee -a` line, then `cd /opt/sketchy && docker compose up -d` and `docker compose logs app | grep -E 'Admin:|Word generation'`. (2) On the laptop open https://sketchy.kimnejudne.dev/admin, set the password with the setup code, **Sign out**, sign in again. (3) Sign out, use **Forgot password?** with the setup code and a new password, sign in with it; the old password must be refused. (4) Generate a category (e.g. "Kitchen gadgets", 40), review it, untick a couple, **Save**, then untick **Hidden** on it. (5) Open the lobby on the TV, join 3 real phones (one on mobile data), tick only that category in the picker and play a full cycle. (6) Back to lobby, tick everything except **Spicy** and play another cycle · the log lines name the mode and never print the code or key; the old password is refused after the reset; the generated category plays and its chip shows on the Screen and phones after each choice; with Spicy unticked no word from 🌶️ Spicy ever appears in the drawer's three choices or at a reveal; the spend tiles show the generation's cost.
+- [ ] F86 (Craft primitives on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/dev/sketch` on an iPhone (Safari) and the budget Android (Chrome), and scroll to the kraft section under the sketchbook one · both sheets have a torn top edge with a pale fibre line under the tear and a soft shadow (no straight top edge, no missing paper: the iOS mask works); the grain is a fine speckle, not blotches; pressing Join, Start and Tap again moves each card down onto its edge with no lag; scrolling the page stays smooth on the Android (grain and the sheets' drop-shadow filter repaint cheaply); the kraft tape has torn long edges; the stickers' figures are level while the pill tilts.
 
 <!-- entries below, newest first -->
+
+## F86 — Craft foundation (2026-11-26)
+**What changed:** **New dependencies:** none.
+- **Tokens** (`client/src/index.css` `@theme`): the existing names take the CRAFT.md values (paper `#F8F5EC`, ink `#261D18`, pen `#13619D`, red `#B63C2E`, hl `#F0D777`, desk kraft `#B08A64`, cream `canvas` `#FCFAF4`…). New: `card`, `sugar`, `pen-deep`, `coral`, `hl-deep`, `edge`, `fringe`, `mint`. Also `--shadow-card`, `--radius-card/stock/input` and `--ease-snap`. `ring` stays until F98. In `:root`: `--paper-grain`, `--paper-fibre`, `--tear`, `--tear-2` and `--drop-shadow-paper` (a full filter; see DECISIONS 112).
+- **Utilities:** `paper-grain`, `paper-lined`, `torn-top` (`--torn` picks the strip), `card-stock` plus `card-stock-primary` and `card-stock-armed`, `kraft-tape` and `paper-shadow`. `highlight` is now the pear band. The old utilities stay until F98.
+- **`client/src/components/craft/`:** `Sheet` (`lined` option, plus `TORN_ROW_PX` = 30), `CardButton` and `cardButtonClass` (the same variants and sizes as `sketchButtonClass`, plus a `min-w-12` floor), `KraftTape` (the `Tape` places) and `Sticker` (the `Stamp` props). `Avatar` now draws the disc everywhere: grained card, an inset ring of `2px + size × 0.015`, and `shadow-card`.
+- **Motion:** the keyframes are now `pop`, `bubble`, `float`, `move`, `grow` and `rise`. They settle on `--ease-snap` with no overshoot or scale-up; `rise` moves 5.5 vmin. The `animate-*` names and every duration are unchanged.
+- **Other changes:**
+  - `CANVAS_COLOR` is `#FCFAF4` and `BACKGROUND_COLOR` is `#F8F5EC`. The `index.html` theme colour follows the paper.
+  - `/dev/sketch` shows a kraft section of Craft primitives under the sketchbook ones, with `overflow-x-clip` because the old corner tape stuck out at 360 px.
+  - The look tests (`turnLook`, `revealLook`, `standingsLook`, `Avatar`, `guesserLook`, `lobbyLook`) were rewritten for the new names and the disc, with as many cases.
+
+**Sizes:** `npm run size` gives join JS **117.4 of 120 KB**, CSS **15.2 KB**, CSS and fonts **55.8 of 59.0 KB** (F85: 54.4). The budget was not raised.
+
+**Decisions:** DECISIONS row 112:
+- `--drop-shadow-paper` lives in `:root` with a `paper-shadow` utility, because Tailwind breaks a list in a theme drop-shadow.
+- Durations are kept, and only the keyframes and easing change.
+- The card-stock variables are described there.
+- `paper-lined` keeps the old line offset.
+- `TORN_ROW_PX` sits next to `RINGS_ROW_PX`.
+- The theme colour follows the paper.
+- Lightning CSS supplies `-webkit-mask`.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2075 tests** in 143 files, and build.
+- New tests:
+  - `shared/constants.test.ts`: the paper and canvas tokens equal the constants; player colours are at least 4.5:1 on paper and on card; `DRAW_COLORS` is pinned.
+  - `client/src/components/craft/primitives.test.tsx`: 17 cases covering Sheet, CardButton, KraftTape, Sticker, Avatar, the theme and the keyframes.
+- `grep -n 'sk-' client/src/index.css` finds nothing.
+- The built CSS has `-webkit-mask` on `torn-top` and `kraft-tape`.
+- Playtest `.playtest/F86/` (gitignored): `/dev/sketch` at 1920×1080, 360×560 and Pixel 7. The tokens resolve at runtime, every primitive renders, and there are no console errors. Screenshots are `craft-tv.png`, `craft-phone.png` and `craft-pixel.png`.
+- **What still differs from `craft.html`:** no surface uses the primitives yet; F87–F97 apply them. The tape has no lift shadow, because the mask clips a box shadow.
+- **Reviews:**
+  - spec-checker: PASS WITH FIXES. This entry and the ux review were its Must-fixes; the DECISIONS row covers its Should-fix.
+  - secrets-fairness-reviewer: PASS.
+  - mobile-ux-reviewer: PASS WITH FIXES, with no Must-fix. Done: the dead tape box-shadow was dropped, and `min-w-12` was added to card buttons. The paint cost and the Sticker caption size are carried as notes below, with a Kim check for paint cost.
+
+**Notes for next session:**
+- **Swapping a caller** means `Paper` → `Sheet` (`lined` for ruled), `SketchButton`/`sketchButtonClass` → `CardButton`/`cardButtonClass`, `Tape` → `KraftTape`, `Stamp` → `Sticker`, and `RINGS_ROW_PX` → `TORN_ROW_PX` (desk row above the sheet).
+- **`Sheet` stacks its paper behind its children** with `isolate`/`-z-10`. Give the content top padding: the tear eats about 9 px.
+- **Grain on a card colour** goes in one arbitrary background, e.g. `[background:var(--paper-grain),var(--color-card)]`. `paper-grain` paints `paper`, and combining it with `bg-*` depends on Tailwind's class order.
+- **Paint cost (ux review):** the sheet's `paper-shadow` is a three-layer filter. On full-screen phone sheets, watch repaint while typing on a budget Android. If it lags, drop the filter on phones; it is in Backlog.
+- **Sticker caption:** it is 15 px `ink` on coral (about 4.9:1). Make it bigger where the Screen shows it (F90, F96).
+
+**How to try it:** `npm run dev`, then open `http://localhost:5173/dev/sketch` and scroll past the sketchbook primitives to the kraft section. On phones, use the Kim check above.
 
 ## F85 — Admin and categories docs and cleanup (2026-11-03)
 **What changed:** docs only, no code. **New dependencies:** none.

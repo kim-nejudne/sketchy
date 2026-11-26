@@ -587,7 +587,7 @@ export function blanksLabel(mask: readonly string[], t: Translate): string {
  * far as its longest word needs to fit the page on one line (an uppercase black letter is up to
  * about 0.82 em: M, W, O; with room for the pop's 1.06 overshoot and the swash's ends). Landscape
  * wraps between words, never inside one; portrait (`oneLine`) fits the whole phrase on one line
- * in the top bar. It pops in (the mockup's sk-pop), each time a new word comes.
+ * in the top bar. It pops in (`animate-pop`), each time a new word comes.
  */
 function RevealWord({
   word,

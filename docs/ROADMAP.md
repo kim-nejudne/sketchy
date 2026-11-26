@@ -242,20 +242,7 @@ The Craft table restyle of every page, phones first: cream sheets torn from a pa
 
 Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits them before launching autopilot for F86 onwards; until then, features cite that section.
 
-- [ ] F86 Craft foundation
-  - Spec: UI by role and phase (Look and feel); Canvas and drawing tools (Canvas model); Tech stack and architecture (Performance budget); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Tokens, Type, Primitives, Motion)
-  - Depends: none
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The CRAFT.md tokens are under `@theme` in `client/src/index.css`: the existing names take their new values, the new names (`card`, `sugar`, `pen-deep`, `coral`, `hl-deep`, `edge`, `fringe`, `mint`) are added, and `--shadow-card`, `--drop-shadow-paper`, the three radii and the `--paper-grain`, `--paper-fibre`, `--tear` and `--tear-2` custom properties are defined. `ring` stays until F98.
-    - `CANVAS_COLOR` in `shared/constants.ts` is `#FCFAF4`, and a test checks it equals `--color-canvas` in `index.css` and that `BACKGROUND_COLOR` equals `--color-paper`.
-    - `constants.test.ts` checks every `PLAYER_COLORS` entry is ≥ 4.5:1 on the new `paper` and on `card`, and that `DRAW_COLORS` is unchanged.
-    - New utilities in `index.css`: `paper-grain`, `paper-lined`, `card-stock` (with primary and armed forms) and the torn-top mask; the `highlight` utility takes the pear-band look. The old utilities stay until F98.
-    - `client/src/components/craft/` holds `Sheet` (a torn-top sheet with its fringe layer and paper shadow; `lined` option), `cardButtonClass` and `CardButton` (the `primary`, `ghost` and `armed` variants and the three sizes of `sketchButtonClass`; the `:active` press), `KraftTape` (the `Tape` places) and `Sticker` (the `Stamp` props). `Avatar` draws the disc.
-    - The keyframes in `index.css` are renamed from `sk-*` to `pop`, `bubble`, `float`, `move`, `grow`, `rise` with the CRAFT.md Motion look; the `animate-*` utility names and every duration are unchanged. `grep -n 'sk-' client/src/index.css` finds nothing.
-    - Fonts are unchanged. `npm run size` passes without raising `BUDGET.playerCssAndFonts`, and PROGRESS records the measured CSS and CSS+fonts. If it doesn't fit, the budget is raised to the measured size plus 2 KB and DECISIONS records the bytes.
-    - `/dev/sketch` shows the new primitives next to the old ones, so the playtest can screenshot them.
-  - Tests: `constants.test.ts` (contrast on the new paper and card, canvas and background match the CSS), `primitives.test.tsx` for `Sheet`, `CardButton`, `KraftTape`, `Sticker` and `Avatar`, `bundle.test.ts` within the budget
+- [x] F86 Craft foundation
 
 - [ ] F87 Craft landing and join form
   - Spec: UI by role and phase (Landing page, Look and feel); Roles and devices (Creating and joining a room); docs/design/CRAFT.md (Surfaces: Landing, Join form)
@@ -400,6 +387,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 ## Backlog
 
+- F86 ux review: if the Craft sheets' `paper-shadow` filter (three drop shadows) makes typing or scrolling lag on a budget Android, give `Sheet` a `shadow={false}` and use it on full-screen phone sheets.
 - Admin: push the lobby's category list to open lobbies right after an edit (today it shows on the next state emit; F81 secrets review).
 - Admin: an undo (or inline confirm) for deleting a word, and a URL per open category so Back works (F81 mobile-ux review).
 - Admin: import an Export all file (`sketchy-categories.json`, an array of packs) as a restore, with one clash choice per taken id; today import takes one category's file and refuses the array with a message (F82 spec review).

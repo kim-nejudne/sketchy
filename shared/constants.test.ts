@@ -1,7 +1,9 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import * as C from './constants.js';
 import {
   BACKGROUND_COLOR,
+  CANVAS_COLOR,
   DEFAULT_PRESET,
   DEFAULT_SETTINGS,
   DRAW_COLORS,
@@ -181,14 +183,38 @@ describe('palettes', () => {
     expect(new Set(all).size).toBe(all.length);
   });
 
-  it('the background is the sketchbook paper', () => {
-    expect(BACKGROUND_COLOR).toBe('#F8F8F3');
+  // The client's tokens (client/src/index.css), read as text: `--color-<name>: #rrggbb`.
+  const css = readFileSync(new URL('../client/src/index.css', import.meta.url), 'utf8');
+  const token = (name: string) =>
+    css.match(new RegExp(`--color-${name}: (#[0-9a-f]{6});`))?.[1]?.toUpperCase();
+
+  it('the background is the craft table paper, and the canvas the cream card (F86)', () => {
+    expect(BACKGROUND_COLOR).toBe('#F8F5EC');
+    expect(CANVAS_COLOR).toBe('#FCFAF4');
+    expect(token('paper')).toBe(BACKGROUND_COLOR);
+    expect(token('canvas')).toBe(CANVAS_COLOR);
   });
 
-  it('player colours are readable on paper (≥ 4.5:1), since names are written in them', () => {
+  it('player colours are readable on paper and on card (≥ 4.5:1), since names are written in them', () => {
+    const card = token('card')!;
+    expect(card).toBe('#FCFAF4');
     for (const color of PLAYER_COLORS) {
       expect(contrast(color, BACKGROUND_COLOR), color).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(color, card), color).toBeGreaterThanOrEqual(4.5);
     }
+  });
+
+  it('keeps the drawing colours as they were (only the canvas behind them changed)', () => {
+    expect(DRAW_COLORS).toEqual([
+      '#1D1B22',
+      '#E5383B',
+      '#F48C06',
+      '#FFC300',
+      '#2DC653',
+      '#2F80ED',
+      '#8E44AD',
+      '#8B5A2B',
+    ]);
   });
 
   it('player colours stay distinct from every drawing colour and from each other', () => {

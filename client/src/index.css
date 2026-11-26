@@ -31,46 +31,63 @@
   --font-hand: 'Patrick Hand', 'Comic Sans MS', 'Chalkboard SE', cursive;
   --font-num: 'Nunito', ui-rounded, 'SF Pro Rounded', system-ui, sans-serif;
 
-  /* The sketchbook's tokens (docs/design/SKETCHBOOK.md). Components use these as Tailwind
-     colours (`bg-paper`, `text-ink`, `border-pen`), never a literal hex. */
-  --color-paper: #f8f8f3; /* every page and sheet (= BACKGROUND_COLOR) */
-  --color-dot: #c3c7d2; /* dot grid, dashed rules, ring track */
-  --color-rule: #b9cbea; /* ruled lines */
-  --color-margin: #e8978f; /* the red margin line on ruled pages */
-  --color-ink: #26282e; /* text, outlines, hard shadows */
-  --color-soft: #6a6e79; /* secondary text */
-  --color-pen: #2846c8; /* ballpoint: underlines, guess line, send, ordinals, countdown ring */
-  --color-red: #d2372c; /* red pen: strikes, ✗, stamps, level tags, the low timer */
-  --color-hl: #ffe14d; /* highlighter, primary sketch button */
-  --color-sticky: #fff3a6; /* sticky notes */
-  --color-success: #1a7a4a; /* the got-it ✓ (the crayon green, 5.0:1 on paper) */
-  --color-amber: #ffb547; /* "Jun is close!" on the drawer phone */
-  --color-tape: rgb(236 222 170 / 0.82); /* masking tape */
-  --color-tape-edge: rgb(190 172 110 / 0.55); /* its dotted ends */
-  --color-ring: #6f737c; /* spiral wire */
-  --color-desk: #dcdfe6; /* behind the Screen's notebook, and the rings' punched holes */
-  --color-canvas: #ffffff; /* the drawing stays pure white (= CANVAS_COLOR) */
+  /* The Craft table's tokens (docs/design/CRAFT.md, F86). Components use these as Tailwind
+     colours (`bg-paper`, `text-ink`, `bg-card`), never a literal hex. Each accent has one job. */
+  --color-paper: #f8f5ec; /* every page and sheet (= BACKGROUND_COLOR) */
+  --color-card: #fcfaf4; /* cut card: tiles, tags, chips, inputs, the doodle pad, the QR card */
+  --color-canvas: #fcfaf4; /* the drawing, cream (= CANVAS_COLOR) */
+  --color-desk: #b08a64; /* kraft paper behind the sheets */
+  --color-sugar: #c6dfef; /* the sugar-paper mat between the Screen's pages */
+  --color-dot: #d6d0c4; /* hairlines, the ring track, bar tracks */
+  --color-rule: #bfd5e2; /* ruled lines */
+  --color-margin: #e6a49e; /* the margin line on ruled pages, the word cards' header */
+  --color-ink: #261d18; /* text, and text on pear, coral, mint and sticky */
+  --color-soft: #665b53; /* secondary text, input outlines */
+  --color-pen: #13619d; /* blue: links, focus, the caret, send, ordinals, the countdown ring */
+  --color-pen-deep: #0c3f68; /* the send button's card-stock edge */
+  --color-red: #b63c2e; /* brick red: strikes, ✗, close!, the low timer, margin points */
+  --color-coral: #df695c; /* sticker fills */
+  --color-hl: #f0d777; /* pear: primary card stock, the highlighter band */
+  --color-hl-deep: #a1790c; /* the pear card stock's edge and outline */
+  --color-edge: #9e805e; /* the card stock's edge and outline */
+  --color-fringe: #fdfcf7; /* the torn edge's pale fibre core */
+  --color-sticky: #f2e9bb; /* award notes */
+  --color-success: #1f6b41; /* the got-it ✓, "✓ +270", ↑n, the bar outline */
+  --color-mint: #95deae; /* growth: score bars */
+  --color-amber: #dfb67b; /* "Jun is close!" on the drawer phone */
+  --color-tape: rgb(196 156 113 / 0.92); /* kraft gummed tape */
+  --color-tape-edge: rgb(169 123 83 / 0.7); /* the tape's torn ends, if a surface needs a line */
+  --color-ring: #6f737c; /* the sketchbook's spiral wire; retired by F98 */
 
-  /* The Screen's turn effects (F34), in the mockup's motion (F64: sk-pop, sk-bubble, sk-float).
-     Each is used behind `motion-safe:`; reduced motion gets `fade`, or nothing. */
-  --animate-pop: sk-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
-  --animate-bubble: sk-bubble 2s ease-out both;
-  --animate-float-up: sk-float 2s ease-out both;
+  /* Cut card: tiles, tags, chips, discs. Light from the top left: no shadow falls up or left.
+     The torn sheets' `--drop-shadow-paper` is in `:root` below. */
+  --shadow-card: 0 1px 2px rgb(38 29 24 / 0.08), 0 10px 22px -12px rgb(38 29 24 / 0.3);
+  --radius-card: 18px;
+  --radius-stock: 16px;
+  --radius-input: 14px;
+  /* Short fades that settle: no overshoot, no spring. */
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* The Screen's turn effects (F34) in the Craft table's motion (F86: pop, bubble, float): calm
+     fades that settle, no overshoot. Each is used behind `motion-safe:`; reduced motion gets
+     `fade`, or nothing. */
+  --animate-pop: pop 0.45s var(--ease-snap) both;
+  --animate-bubble: bubble 2s ease-out both;
+  --animate-float-up: float 2s ease-out both;
   --animate-fade: fade 2s linear both;
-  /* The reveal's word (F35, F65): the mockup's sk-reveal-big pop, 0.5 → 1.06 → 1 from its left
-     edge; the word is sized with room for the overshoot. */
-  --animate-reveal: sk-pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25) both;
+  /* The reveal's word (F35, F65): the same pop from its left edge, a little longer. */
+  --animate-reveal: pop 0.5s var(--ease-snap) both;
   /* The laptop landing's drawing draws itself on (F57): a stroke with `pathLength=1` and a
      `1 2` dash, from hidden to drawn. Transparent until its turn, so no round cap shows as a dot
      while it waits. Used behind `motion-safe:` only. */
   --animate-ink-draw: ink-draw 0.7s ease-out both;
-  /* A text caret's 1 s blink (the mockup's sk-blink). Behind `motion-safe:`. */
+  /* A text caret's 1 s blink. Behind `motion-safe:`. */
   --animate-blink: blink 1s steps(1) infinite;
-  /* The Screen's scoreboard and podium (F66, the mockup's sk-move, sk-grow and sk-rise). Each is
-     used behind `motion-safe:`; reduced motion shows the rows, bars and blocks in place. */
-  --animate-move: sk-move 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) 0.25s both;
-  --animate-grow: sk-grow 1s ease-out 0.4s both;
-  --animate-rise: sk-rise 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  /* The Screen's scoreboard and podium (F66): rows slide from their old rank, bars grow from 0,
+     blocks rise. Each is used behind `motion-safe:`; reduced motion shows them in place. */
+  --animate-move: move 0.9s cubic-bezier(0.3, 0.8, 0.3, 1) 0.25s both;
+  --animate-grow: grow 1s ease-out 0.4s both;
+  --animate-rise: rise 0.7s var(--ease-snap) both;
 
   @keyframes blink {
     50% {
@@ -92,54 +109,51 @@
     }
   }
 
-  /* scale .5 → 1.06 → 1 (the mockup's sk-pop). */
-  @keyframes sk-pop {
-    0% {
-      transform: scale(0.5);
+  /* scale .92 → 1 with a fade. */
+  @keyframes pop {
+    from {
+      transform: scale(0.92);
       opacity: 0;
     }
-    70% {
-      transform: scale(1.06);
+    to {
+      transform: none;
       opacity: 1;
     }
-    100% {
-      transform: scale(1);
-    }
   }
-  /* scale .6 → 1, hold, fade (the mockup's sk-bubble). */
-  @keyframes sk-bubble {
+  /* scale .9 → 1, hold, fade. */
+  @keyframes bubble {
     0% {
-      transform: scale(0.6);
+      transform: scale(0.9);
       opacity: 0;
     }
     10%,
     80% {
-      transform: scale(1);
+      transform: none;
       opacity: 1;
     }
     100% {
       opacity: 0;
     }
   }
-  /* Rise about 90 px on a 720 px frame (12.5 vmin; `--rise` caps it near an edge) and fade (the
-     mockup's sk-float). */
-  @keyframes sk-float {
+  /* Rise about 90 px on a 720 px frame (12.5 vmin; `--rise` caps it near an edge) and fade, no
+     scale. */
+  @keyframes float {
     0% {
-      transform: translateY(0) scale(0.6);
+      transform: translateY(0);
       opacity: 0;
     }
     15% {
-      transform: translateY(calc(var(--rise, 12.5vmin) * -0.11)) scale(1.1);
+      transform: translateY(calc(var(--rise, 12.5vmin) * -0.11));
       opacity: 1;
     }
     100% {
-      transform: translateY(calc(var(--rise, 12.5vmin) * -1)) scale(1);
+      transform: translateY(calc(var(--rise, 12.5vmin) * -1));
       opacity: 0;
     }
   }
   /* A scoreboard row slides from its place before the round's last turn (`--move-x`, `--move-y`
      in its own widths and heights plus the gaps). */
-  @keyframes sk-move {
+  @keyframes move {
     from {
       transform: translate(var(--move-x, 0), var(--move-y, 0));
     }
@@ -147,16 +161,16 @@
       transform: none;
     }
   }
-  /* A crayon bar fills its track from empty. */
-  @keyframes sk-grow {
+  /* A bar fills its track from empty. */
+  @keyframes grow {
     from {
       width: 0;
     }
   }
-  /* A podium block rises about 60 px on a 720 px frame, with an overshoot. */
-  @keyframes sk-rise {
+  /* A podium block rises about 40 px on a 720 px frame and fades in, no overshoot. */
+  @keyframes rise {
     from {
-      transform: translateY(8.5vmin);
+      transform: translateY(5.5vmin);
       opacity: 0;
     }
     to {
@@ -212,7 +226,7 @@
 @utility wobbly {
   border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%;
 }
-/* A highlighter swash behind the text; only the swash tilts. */
+/* The pear band (F86): `hl` at 75 % behind the x-height, tilted −1°; the text stays level. */
 @utility highlight {
   position: relative;
   z-index: 0;
@@ -221,12 +235,81 @@
     content: '';
     position: absolute;
     z-index: -1;
-    inset: 0.18em -0.18em 0.02em;
-    background: var(--color-hl);
-    border-radius: 3px 10px 4px 12px;
-    transform: rotate(-1.2deg);
-    opacity: 0.85;
+    inset: 0.3em -0.16em 0.04em;
+    background: color-mix(in srgb, var(--color-hl) 75%, transparent);
+    border-radius: 4px;
+    transform: rotate(-1deg);
   }
+}
+
+/* The Craft table's paper (F86, docs/design/CRAFT.md): grain and fibre are `feTurbulence` SVG
+   tiles, rendered once and cached; the tear strips are masks. Custom properties, not tokens. */
+:root {
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .15 0 0 0 0 .1 0 0 0 .32 -.12'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --paper-fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.004 .09' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .4 0 0 0 .5 -.32'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V5L6 3 11 6 17 2 23 5 30 3 36 7 42 4 49 5 55 2 61 6 68 3 74 5 80 2 87 6 93 4 99 6 106 2 112 5 120 4V10Z'/%3E%3C/svg%3E");
+  --tear-2: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 10' preserveAspectRatio='none'%3E%3Cpath d='M0 10V3L5 5 12 2 18 4 25 1 31 5 37 2 44 4 50 1 57 5 63 2 70 4 76 1 83 5 89 2 95 4 102 1 108 5 114 2 120 3V10Z'/%3E%3C/svg%3E");
+  /* The torn sheets' paper shadow: a filter, so it follows the tear. Three stacked drop shadows,
+     so a custom property used by the `paper-shadow` utility: Tailwind's theme `--drop-shadow-*`
+     wraps its value in one `drop-shadow()`, which a list breaks. */
+  --drop-shadow-paper: drop-shadow(0 0 0.6px rgb(38 29 24 / 0.32))
+    drop-shadow(1.5px 2.5px 1.5px rgb(38 29 24 / 0.1))
+    drop-shadow(6px 14px 16px rgb(38 29 24 / 0.13));
+}
+@utility paper-shadow {
+  filter: var(--drop-shadow-paper);
+}
+/* Grained paper: grain and fibre over `paper`. No dots. */
+@utility paper-grain {
+  background: var(--paper-grain), var(--paper-fibre), var(--color-paper);
+}
+/* Lined paper: grain, `rule` lines every 34 px and the 2 px `margin` line at 46 px, as
+   `paper-ruled`; text sits on the lines. */
+@utility paper-lined {
+  background:
+    var(--paper-grain),
+    linear-gradient(
+      90deg,
+      transparent 46px,
+      var(--color-margin) 46px,
+      var(--color-margin) 48px,
+      transparent 48px
+    ),
+    repeating-linear-gradient(transparent 0 33px, var(--color-rule) 33px 34px), var(--color-paper);
+}
+/* A page torn along its top: the tear strip repeated along the edge, over a solid layer below
+   it. `--torn` picks the strip (the fringe under it uses `--tear-2`). */
+@utility torn-top {
+  mask:
+    var(--torn, var(--tear)) 0 0 / 120px 10px repeat-x,
+    linear-gradient(#000 0 0) 0 9px / 100% calc(100% - 9px) no-repeat;
+}
+/* Card stock: grain and fibre on `card`, a 1.5 px outline and a 4 px solid edge below in `edge`
+   (3:1 on paper). `card-stock-primary` is pear on `hl-deep`, `card-stock-armed` brick red with
+   paper text. A press sets `--stock-e: 1px` (`cardButtonClass`). */
+@utility card-stock {
+  --stock-e: 4px;
+  border-radius: var(--radius-stock);
+  background: var(--paper-grain), var(--paper-fibre), var(--stock, var(--color-card));
+  box-shadow:
+    inset 0 0 0 1.5px var(--stock-edge, var(--color-edge)),
+    0 var(--stock-e) 0 0 var(--stock-edge, var(--color-edge));
+}
+@utility card-stock-primary {
+  --stock: var(--color-hl);
+  --stock-edge: var(--color-hl-deep);
+}
+@utility card-stock-armed {
+  --stock: var(--color-red);
+  --stock-edge: color-mix(in oklab, var(--color-red) 65%, var(--color-ink));
+  color: var(--color-paper);
+}
+/* Kraft gummed tape: opaque, with fibre, its long edge torn (the tear strip at 30×4 px). */
+@utility kraft-tape {
+  background: var(--paper-fibre), var(--color-tape);
+  mask:
+    var(--tear) 0 0 / 30px 4px repeat-x,
+    linear-gradient(#000 0 0) 0 3px / 100% calc(100% - 3px) no-repeat;
 }
 
 /* Paper everywhere (F58): light only. */

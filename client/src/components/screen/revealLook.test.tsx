@@ -269,9 +269,10 @@ describe('the reveal (F65)', () => {
     expect(wordSize(8)).toBe('min(12vh, calc(100cqw / 7.35))');
   });
 
-  it('pops the word in with the mockup’s overshoot, under motion-safe only', () => {
+  it('pops the word in with the Craft table’s settle (no overshoot), under motion-safe only', () => {
     const css = read('../../index.css');
-    expect(css).toMatch(/--animate-reveal: sk-pop 0\.5s cubic-bezier\(0\.2, 0\.9, 0\.3, 1\.25\)/);
+    expect(css).toContain('--animate-reveal: pop 0.5s var(--ease-snap) both;');
+    expect(css).toContain('--ease-snap: cubic-bezier(0.22, 1, 0.36, 1);');
     expect(read('./ScreenTurn.tsx')).not.toMatch(/(?<!motion-safe:)animate-reveal/);
   });
 

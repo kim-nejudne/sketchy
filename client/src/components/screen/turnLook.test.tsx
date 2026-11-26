@@ -313,17 +313,18 @@ describe('wrong-guess bubbles from the tabs', () => {
 describe('motion', () => {
   const css = read('../../index.css');
 
-  it('uses the mockup’s sk-pop, sk-bubble and sk-float on the spec’s 2 s', () => {
-    expect(css).toContain('--animate-pop: sk-pop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;');
-    expect(css).toContain('--animate-bubble: sk-bubble 2s ease-out both;');
-    expect(css).toContain('--animate-float-up: sk-float 2s ease-out both;');
+  it('uses the Craft table’s pop, bubble and float on the spec’s 2 s', () => {
+    expect(css).toContain('--animate-pop: pop 0.45s var(--ease-snap) both;');
+    expect(css).toContain('--animate-bubble: bubble 2s ease-out both;');
+    expect(css).toContain('--animate-float-up: float 2s ease-out both;');
     expect(css).toMatch(
-      /@keyframes sk-pop \{\s*0% \{\s*transform: scale\(0\.5\);\s*opacity: 0;\s*\}\s*70% \{\s*transform: scale\(1\.06\);/,
+      /@keyframes pop \{\s*from \{\s*transform: scale\(0\.92\);\s*opacity: 0;\s*\}\s*to \{\s*transform: none;\s*opacity: 1;/,
     );
     expect(css).toMatch(
-      /@keyframes sk-bubble \{\s*0% \{\s*transform: scale\(0\.6\);\s*opacity: 0;\s*\}\s*10%,\s*80% \{\s*transform: scale\(1\);\s*opacity: 1;\s*\}\s*100% \{\s*opacity: 0;/,
+      /@keyframes bubble \{\s*0% \{\s*transform: scale\(0\.9\);\s*opacity: 0;\s*\}\s*10%,\s*80% \{\s*transform: none;\s*opacity: 1;\s*\}\s*100% \{\s*opacity: 0;/,
     );
-    expect(css).toMatch(/@keyframes sk-float \{[^}]*translateY\(0\) scale\(0\.6\)/);
+    expect(css).toMatch(/@keyframes float \{\s*0% \{\s*transform: translateY\(0\);\s*opacity: 0;/);
+    expect(css).not.toMatch(/@keyframes float \{[^@]*scale/);
     expect(css).toContain('--rise, 12.5vmin');
   });
 });
