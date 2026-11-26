@@ -14,7 +14,9 @@ import {
   type ScreenGallery as GalleryStore,
 } from '../../lib/gallery.js';
 import { staticInk } from '../../lib/ink.js';
-import { Tape } from '../sketch/Tape.js';
+import { CARD_PRESS } from '../craft/CardButton.js';
+import { KraftTape } from '../craft/KraftTape.js';
+import { DESK, Sheet } from '../craft/Sheet.js';
 import { InkCanvas } from './InkCanvas.js';
 
 type Drawing = ScreenView['gallery'][number];
@@ -26,9 +28,9 @@ interface Drawer {
 
 /**
  * FINAL's gallery (UI by role and phase, Final): every drawing of the game in turn order, each a
- * taped white sheet with its word and drawer under it (F66), filling the height the final's right
- * page leaves in one or two rows and scrolling sideways past that. Each frozen drawing comes from the store (`ink:get`); one the room no longer
- * keeps shows "Drawing not kept". Tapping one opens it large; ← → page through (opening the first
+ * `canvas` card held by kraft tape, its word and drawer under it (F96), filling the height the
+ * final's right page leaves in one or two rows and scrolling sideways past that. Each frozen
+ * drawing comes from the store (`ink:get`); one the room no longer keeps shows "Drawing not kept". Tapping one opens it large; ← → page through (opening the first
  * or last when none is open) and Esc closes, except during a rematch countdown, where Esc is the
  * host's Cancel.
  */
@@ -170,8 +172,7 @@ function GalleryStrip({
     return () => observer.disconnect();
   }, []);
   const rows = drawings.length > 4 && roomForTwo ? 2 : 1;
-  const arrow =
-    'sketch-border grid size-[max(6vmin,44px)] place-items-center bg-paper pb-[0.6vmin] text-[max(5.5vmin,30px)] leading-none shadow-[0.35vmin_0.35vmin_0_var(--color-ink)] focus-visible:outline-4 focus-visible:outline-pen disabled:opacity-30';
+  const arrow = `${CARD_PRESS} grid size-[max(6vmin,44px)] place-items-center pb-[0.6vmin] text-[max(5.5vmin,30px)] leading-none text-ink disabled:opacity-30`;
   return (
     <section
       aria-labelledby="gallery-title"
@@ -182,14 +183,11 @@ function GalleryStrip({
       <div className="flex shrink-0 items-center gap-[2vmin]">
         <h2
           id="gallery-title"
-          className="font-num text-[max(2.2vmin,12px)] font-black tracking-[0.14em] text-soft uppercase"
+          className="text-[max(3vmin,16px)] leading-tight font-normal text-soft"
         >
           {t('galleryTitle')}
         </h2>
-        <span
-          className="h-0 flex-1 border-t-[length:max(1.5px,0.2vmin)] border-dashed border-dot"
-          aria-hidden="true"
-        />
+        <span className="h-0 flex-1 border-t border-dot" aria-hidden="true" />
         <span className="hidden text-[max(2.2vmin,13px)] text-soft [@media(pointer:fine)]:inline">
           {t('galleryHint')}
         </span>
@@ -235,12 +233,12 @@ function GalleryStrip({
                 <button
                   type="button"
                   onClick={() => onOpen(d.turnId)}
-                  className="relative flex w-full flex-col gap-[0.3vmin] border-[length:max(2px,0.28vmin)] border-ink bg-canvas p-[0.8vmin] pb-[0.4vmin] text-left text-ink shadow-[0.4vmin_0.4vmin_0_var(--color-ink)] hover:bg-none hover:outline-2 hover:outline-ink/40 focus-visible:outline-4 focus-visible:outline-pen"
+                  className="relative flex w-full flex-col gap-[0.3vmin] rounded-lg bg-canvas p-[0.8vmin] pb-[0.4vmin] text-left text-ink shadow-card ring-1 ring-dot focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
                   aria-label={
                     drawer ? t('galleryDrawing', { word: d.word, name: drawer.name }) : d.word
                   }
                 >
-                  <Tape place="top" />
+                  <KraftTape place="top" />
                   <span className="block aspect-square w-full">
                     <Picture entry={gallery.get(d.turnId)} t={t} small />
                   </span>
@@ -326,8 +324,9 @@ function Picture({
 }
 
 /**
- * A drawing opened large, on a dot-grid paper sheet over the whole book (and over a rematch
- * countdown, until it ends): the drawing taped on, the word, "by Mika", "2 of 5" and the arrows.
+ * A drawing opened large, on a torn grained sheet on the kraft desk over the whole book (and over
+ * a rematch countdown, until it ends): the drawing's `canvas` card held by kraft tape, the word,
+ * "by Mika", "2 of 5" and the arrows as card buttons.
  */
 function GalleryViewer({
   drawings,
@@ -368,8 +367,7 @@ function GalleryViewer({
     }
   };
 
-  const button =
-    'sketch-border grid size-[max(8vmin,48px)] place-items-center bg-paper pb-[0.6vmin] text-[max(6.5vmin,34px)] leading-none text-ink shadow-[0.4vmin_0.5vmin_0_var(--color-ink)] focus-visible:outline-4 focus-visible:outline-pen disabled:opacity-30';
+  const button = `${CARD_PRESS} grid size-[max(8vmin,48px)] place-items-center pb-[0.6vmin] text-[max(6.5vmin,34px)] leading-none text-ink disabled:opacity-30`;
   return (
     <div
       role="dialog"
@@ -377,18 +375,15 @@ function GalleryViewer({
       aria-label={label}
       onKeyDown={trapTab}
       data-viewer
-      // Over the whole desk, a paper sheet framed like the book, with the code strip's room under
-      // it free for the host bar.
-      className="fixed inset-0 z-[15] bg-desk px-[3vmin] pt-[3vmin] pb-[max(8vmin,2.5rem)] text-ink"
+      // Over the whole desk, a torn sheet like the book's, with the code strip's room under it
+      // free for the host bar.
+      className={`fixed inset-0 z-[15] ${DESK} px-[3vmin] pt-[3vmin] pb-[max(8vmin,2.5rem)] text-ink`}
     >
-      <div
-        className="paper-dots flex size-full flex-col items-center gap-[3vmin] rounded-[0.6vmin] border-[length:max(2px,0.28vmin)] border-ink bg-paper p-[4vmin] pt-[max(5vmin,24px)] shadow-[0.8vmin_1vmin_0_var(--color-ink)] [@media(min-aspect-ratio:6/5)]:flex-row"
-        style={{ backgroundSize: '3.3vmin 3.3vmin' }}
-      >
+      <Sheet className="flex size-full flex-col items-center gap-[3vmin] p-[4vmin] pt-[max(5vmin,24px)] [@media(min-aspect-ratio:6/5)]:flex-row">
         <div className="flex min-h-0 w-full flex-1 items-center justify-center [container-type:size] [@media(min-aspect-ratio:6/5)]:h-full">
-          <div className="relative aspect-square w-[min(100cqw,100cqh)] border-[length:max(2px,0.28vmin)] border-ink bg-canvas shadow-[0.8vmin_1vmin_0_var(--color-ink)]">
-            <Tape place="tl" />
-            <Tape place="tr" />
+          <div className="relative aspect-square w-[min(100cqw,100cqh)] rounded-[10px] bg-canvas shadow-card ring-1 ring-dot [&_canvas]:rounded-[10px]">
+            <KraftTape place="tl" />
+            <KraftTape place="tr" />
             <Picture entry={entry} label={label} t={t} />
           </div>
         </div>
@@ -441,7 +436,7 @@ function GalleryViewer({
             </button>
           </div>
         </div>
-      </div>
+      </Sheet>
     </div>
   );
 }

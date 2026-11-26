@@ -2,12 +2,13 @@ import type { ScreenView } from '../../../../shared/types.js';
 import { AWARD_COPY } from '../../lib/awards.js';
 import type { Translate } from '../../lib/copy.js';
 import type { ScreenLayout } from '../../lib/screen.js';
-import { Tape } from '../sketch/Tape.js';
+import { KraftTape } from '../craft/KraftTape.js';
 
 /**
- * FINAL's Tonight's awards (computed by the server on entering FINAL): one sticky note per award
- * (F66), in the spec's order, at the head of the final's right page, before the gallery. A winner who left since is still named from
- * the night's totals.
+ * FINAL's Tonight's awards (computed by the server on entering FINAL): one grained `sticky` note
+ * per award (F96), in the spec's order, at the head of the final's right sheet, before the gallery,
+ * with kraft tape on top and the winner's colour peeking out on its left. A winner who left since
+ * is still named from the night's totals.
  */
 export function ScreenAwards({
   view,
@@ -28,14 +29,11 @@ export function ScreenAwards({
       data-awards
       className="flex w-full shrink-0 flex-col gap-[1.2vmin]"
     >
-      <h2
-        id="awards-title"
-        className="font-num text-[max(2.2vmin,12px)] font-black tracking-[0.14em] text-soft uppercase"
-      >
+      <h2 id="awards-title" className="text-[max(3vmin,16px)] leading-tight font-normal text-soft">
         {t('awardsTitle')}
       </h2>
       {/* Sticky notes, as many per row as fit at a legible width: three on a TV's right page,
-          two on a 4:3 one; the player's crayon down the note's left edge. */}
+          two on a 4:3 one; the player's colour peeking out under the note's left edge. */}
       <ul
         className={`grid w-full min-w-0 gap-x-[1.6vmin] gap-y-[max(2.4vmin,16px)] pt-[11px] ${
           layout === 'portrait'
@@ -55,11 +53,14 @@ export function ScreenAwards({
             <li
               key={award.kind}
               data-award={award.kind}
-              className="relative flex min-w-0 flex-col border-l-[length:max(4px,0.8vmin)] bg-sticky px-[1.4vmin] pt-[max(18px,2.4vmin)] pb-[0.6vmin] leading-[1.1] text-ink shadow-[0.4vmin_0.4vmin_0_var(--color-ink)] motion-safe:animate-pop"
-              // One after another, as at an awards night; the note's edge in the winner's crayon.
-              style={{ animationDelay: `${300 + i * 150}ms`, borderLeftColor: who?.color }}
+              className="relative flex min-w-0 flex-col rounded-[4px_4px_14px_4px] [background:var(--paper-grain),var(--color-sticky)] px-[1.4vmin] pt-[max(18px,2.4vmin)] pb-[0.6vmin] leading-[1.1] text-ink motion-safe:animate-pop"
+              // One after another, as at an awards night; the winner's colour peeks out on the left.
+              style={{
+                animationDelay: `${300 + i * 150}ms`,
+                boxShadow: `calc(-1 * max(5px, 0.8vmin)) 0 0 0 ${who?.color ?? 'var(--color-dot)'}, var(--shadow-card)`,
+              }}
             >
-              <Tape place="top" />
+              <KraftTape place="top" />
               {/* "🎨 Picasso Mika" (the mockup's note), the name wrapping under the award rather
                   than cut short; the reason under them. */}
               <span className="flex w-full min-w-0 flex-wrap items-baseline gap-x-[0.35em] text-[max(3.5vmin,16px)]">

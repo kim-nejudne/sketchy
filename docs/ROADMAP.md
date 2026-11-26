@@ -262,16 +262,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F95 Craft Screen portrait and reveal
 
-- [ ] F96 Craft Screen scoreboard and final
-  - Spec: UI by role and phase (Screen); Scoring; docs/design/CRAFT.md (Surfaces: Scoreboard and final, Motion)
-  - Depends: F94
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The scoreboard (`#craft-scoreboard`) is one grained sheet with "Round 1 of 2 done". Rows show the rank in `pen`, the disc, the name, a `mint` bar with a 2 px `success` outline that grows in a `dot` track, the score, and ↑n in `success` / ↓n in `red`. The reorder animation is kept.
-    - The final (`#craft-final`) shows the podium as card-stock blocks in the player colours with `paper` numerals, rising 3rd, 2nd, 1st without overshoot; 4th and later on one line.
-    - The gallery is `canvas` cards with kraft tape and captions; the lightbox is a sheet with the arrow keys kept. Tonight's awards are `sticky` notes with the player colour peeking out on the left; the Tonight panel (game 2 and later) is restyled.
-    - Rematch and Back to lobby are card buttons. The rematch countdown overlay is F91's.
-  - Tests: existing `ScreenStandings`, `ScreenAwards`, `ScreenGallery` and `standingsLook` tests green (the look test rewritten)
+- [x] F96 Craft Screen scoreboard and final
 
 - [ ] F97 Craft admin and dev pages
   - Spec: Admin (Admin access, Category editor, Word generation, Generation spend); docs/design/CRAFT.md (Surfaces: Admin and dev pages)
@@ -303,6 +294,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 ## Backlog
 
+- Portrait final in game 2 (F96 playtest, layout unchanged since F66): at 768×1024 the podium, the 4th-and-later lines, the Tonight strip and the awards leave the gallery a single ~8 vmin card. Let the portrait final drop the rest line to one row or move the awards beside the gallery when Tonight shows.
 - Guesser line rhythm (F90, DECISIONS 116 (6)): the tries sit 7–15 px above the lined sheet's rules because the blocks above them aren't multiples of 34 px. Snap the clock row, blanks, chip, field and toast to the 34 px grid (or offset the rules to the tries' list) if it can be done without losing room at 360×560.
 - Drawer bar at 360 px with the 👑 Host pill and a category chip: the word truncates to 3 letters ("man…") while the chip keeps "Everyd…" and the count reads "0 of 2 got …" (F89 playtest; layout unchanged since F79). Let the chip go down to its emoji first (e.g. `basis-[2.4em]` or hide its title under 380 px).
 - F86 ux review: if the Craft sheets' `paper-shadow` filter (three drop shadows) makes typing or scrolling lag on a budget Android, give `Sheet` a `shadow={false}` and use it on full-screen phone sheets.

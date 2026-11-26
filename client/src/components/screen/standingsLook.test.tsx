@@ -1,7 +1,9 @@
-// The Screen's scoreboard and final in the sketchbook (F66): one dot-grid page with crayon bars,
-// ↑n/↓n and rows sliding from their place before the round's last turn; the final's drawn podium
-// (2-1-3, rising 3rd, 2nd, 1st), 4th and later on a line, award sticky notes, the gallery's taped
-// sheets and the token Screen's Rematch / Back to lobby sketch buttons.
+// The Screen's scoreboard and final on the craft table (F96, was the sketchbook's F66): one grained
+// sheet with the rank in `pen`, mint bars with a `success` outline in a `dot` track, ↑n/↓n and rows
+// sliding from their place before the round's last turn; the final's card-stock podium in the
+// player colours with `paper` numerals (2-1-3, rising 3rd, 2nd, 1st), 4th and later on a line,
+// sticky award notes with the winner's colour peeking out, the gallery's taped `canvas` cards, the
+// lightbox sheet, the Tonight card and the token Screen's Rematch / Back to lobby card buttons.
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -113,7 +115,7 @@ const row = (html: string, pid: string) => {
   return html.slice(at, html.indexOf('</li>', at));
 };
 
-describe('the scoreboard page (F66)', () => {
+describe('the scoreboard sheet (F96)', () => {
   it('is one grained sheet on the desk, "Round 1 of 2 done", with no tabs and the code strip', () => {
     const html = render(view('SCOREBOARD'));
     expect(html).toContain('data-book');
@@ -125,7 +127,7 @@ describe('the scoreboard page (F66)', () => {
     expect(html).not.toContain('legacy-night');
   });
 
-  it('each row: rank, avatar, name in colour, a crayon bar in a hand-bordered track, the score', () => {
+  it('each row: rank in pen, avatar, name in colour, a mint bar in a dot track, the score', () => {
     const jun = row(render(view('SCOREBOARD')), 'Jun');
     const at = (s: string) => jun.indexOf(s);
     expect(at('>1<')).toBeGreaterThan(-1);
@@ -133,14 +135,24 @@ describe('the scoreboard page (F66)', () => {
     expect(jun).toMatch(/color:#1A7A4A[^>]*>Jun</);
     expect(at('data-bar')).toBeGreaterThan(at('>Jun<'));
     expect(at('>980<')).toBeGreaterThan(at('data-bar'));
-    // The track is white paper with an ink border, so a short bar reads against its length.
-    expect(jun).toMatch(
-      /data-bar[^>]*bg-canvas[^>]*border-ink|data-bar[^>]*border-ink[^>]*bg-canvas/,
-    );
-    // The leader's bar is full; the others are a share of the leader's score, in their crayon.
-    expect(jun).toContain('width:100%;background:#1A7A4A');
-    expect(row(render(view('SCOREBOARD')), 'Carlo')).toContain('width:32%;background:#7A5A0A');
+    expect(jun).toMatch(/class="[^"]*font-num[^"]*text-pen[^"]*"><span aria-hidden="true">1</);
+    // The track is a pale `dot` pill with no ink border.
+    expect(jun).toMatch(/data-bar[^>]*class="[^"]*rounded-full[^"]*bg-dot\/60/);
+    expect(jun).not.toMatch(/data-bar[^>]*border-ink/);
+    // The leader's bar is full; the others are a share of the leader's score, all mint.
+    expect(jun).toContain('style="width:100%"');
+    expect(row(render(view('SCOREBOARD')), 'Carlo')).toContain('style="width:32%"');
+    expect(jun).not.toContain('background:#1A7A4A');
+    expect(jun).toMatch(/>980</);
     expect(jun).toMatch(/font-num[^"]*font-black[^>]*>980</);
+  });
+
+  it('the bar is grained mint with a 2 px success outline, so it reads at 3:1+ on the paper', () => {
+    const bar = row(render(view('SCOREBOARD')), 'Jun').split('data-bar')[1]!;
+    const fill = bar.slice(bar.indexOf('<i'), bar.indexOf('</i>'));
+    expect(fill).toContain('[background:var(--paper-grain),var(--color-mint)]');
+    expect(fill).toContain('shadow-[inset_0_0_0_2px_var(--color-success)]');
+    expect(fill).toContain('rounded-full');
   });
 
   it('↑n in the success colour, ↓n in red pen, nothing for a row that stayed', () => {
@@ -214,7 +226,7 @@ describe('the scoreboard page (F66)', () => {
   });
 });
 
-describe('the final page (F66)', () => {
+describe('the final spread (F96)', () => {
   const DRAWINGS: ScreenView['gallery'] = Array.from({ length: 5 }, (_, i) => ({
     turnId: i + 1,
     drawerPid: PLAYERS[i]!.pid,
@@ -249,7 +261,7 @@ describe('the final page (F66)', () => {
     expect(html).not.toContain('data-tab');
   });
 
-  it('the podium stands 2-1-3, listed 1-2-3, in crayon blocks with ink borders and hard shadows', () => {
+  it('the podium stands 2-1-3, listed 1-2-3, in card-stock blocks in the player colours', () => {
     const html = render(final());
     const places = [...html.matchAll(/data-podium-place="(\d)" class="([^"]*)"/g)];
     expect(places.map((m) => m[1])).toEqual(['1', '2', '3']);
@@ -257,18 +269,37 @@ describe('the final page (F66)', () => {
     expect(places[1]![2]).toContain('order-1');
     expect(places[2]![2]).toContain('order-3');
     expect(html.match(/data-block/g)).toHaveLength(3);
-    // Screen readers hear the place first ("1. Jun 980"); the block still stands last.
+    // The block stands last; screen readers hear "1. Jun 980" from the name line.
     const first = html.slice(html.indexOf('data-podium-place="1"'));
-    expect(first.indexOf('data-block')).toBeLessThan(first.indexOf('>Jun<'));
     expect(first).toMatch(/data-block[^>]*order-last/);
-    expect(html).toMatch(
-      /data-block[^>]*border-ink[^>]*shadow-\[0\.55vmin_0\.55vmin_0_var\(--color-ink\)\]/,
+    expect(first).toMatch(/<span class="sr-only">1\.<\/span> <span>Jun<\/span>/);
+    // Grained card stock in the player's colour, rounded on top, with a darker edge below and the
+    // soft card shadow; no ink border, no hard shadow.
+    const block = first.slice(first.indexOf('<span aria-hidden="true" data-block'));
+    expect(block).toContain('[background:var(--paper-grain),var(--pc)]');
+    expect(block).toContain('rounded-[14px_14px_4px_4px]');
+    expect(block).toContain(
+      'box-shadow:0 max(4px, 0.6vmin) 0 0 color-mix(in oklab, #1A7A4A 70%, var(--color-ink)), var(--shadow-card)',
     );
-    expect(html).toContain('background:#1A7A4A;height:22vmin');
+    expect(block).not.toContain('border-ink');
+    expect(html).toContain('--pc:#1A7A4A;height:22vmin');
     // Shorter in portrait, where the podium's page shares the height with the gallery's.
-    expect(render(final(), 'portrait')).toContain('background:#1A7A4A;height:13vmin');
-    expect(html).toContain('background:#2B55B8;height:15vmin');
-    expect(html).toContain('background:#B5321A;height:10vmin');
+    expect(render(final(), 'portrait')).toContain('--pc:#1A7A4A;height:13vmin');
+    expect(html).toContain('--pc:#2B55B8;height:15vmin');
+    expect(html).toContain('--pc:#B5321A;height:10vmin');
+  });
+
+  it('the blocks carry paper numerals in Nunito; the medal stands before the name', () => {
+    const html = render(final());
+    const numerals = [...html.matchAll(/data-block="true" class="([^"]*)"[^>]*>(\d)</g)];
+    expect(numerals.map((m) => m[2])).toEqual(['1', '2', '3']);
+    for (const [, cls] of numerals) {
+      expect(cls).toContain('text-paper');
+      expect(cls).toMatch(/font-num.*font-black/);
+    }
+    expect(html).toMatch(
+      /<span aria-hidden="true">🥇<\/span><span class="sr-only">1\.<\/span> <span>Jun</,
+    );
   });
 
   it('a tie for first stands as tall as first', () => {
@@ -311,26 +342,51 @@ describe('the final page (F66)', () => {
     expect(render(final({ players: PLAYERS.slice(0, 3) }))).not.toContain('data-rest');
   });
 
-  it('awards are taped sticky notes edged in the winner’s crayon', () => {
+  it('awards are grained sticky notes with kraft tape and the winner’s colour peeking out left', () => {
     const html = render(final());
     const notes = [...html.matchAll(/<li data-award="[^"]*" class="([^"]*)" style="([^"]*)"/g)];
     expect(notes).toHaveLength(2);
     for (const [, cls] of notes) {
-      expect(cls).toContain('bg-sticky');
-      expect(cls).toContain('shadow-[0.4vmin_0.4vmin_0_var(--color-ink)]');
+      expect(cls).toContain('[background:var(--paper-grain),var(--color-sticky)]');
+      expect(cls).toContain('rounded-[4px_4px_14px_4px]');
+      expect(cls).not.toMatch(/border-l|_0_var\(--color-ink\)/);
     }
-    expect(notes[0]![2]).toContain('border-left-color:#B5321A');
+    expect(notes[0]![2]).toContain(
+      'box-shadow:calc(-1 * max(5px, 0.8vmin)) 0 0 0 #B5321A, var(--shadow-card)',
+    );
+    expect(notes[1]![2]).toContain('0 0 0 #1A7A4A');
     const award = html.slice(html.indexOf('data-award="picasso"'));
-    expect(award.slice(0, award.indexOf('</li>'))).toContain('data-tape="top"');
+    expect(award.slice(0, award.indexOf('</li>'))).toMatch(/data-tape="top" class="kraft-tape/);
+    // The peek paints into the sheet's padding, so the list keeps its width (three notes a row).
+    const list = html.slice(html.indexOf('data-awards')).match(/<ul class="([^"]*)"/)![1]!;
+    expect(list).toContain('gap-x-[1.6vmin]');
+    expect(list).not.toMatch(/\bpl-/);
   });
 
-  it('the gallery is taped white sheets, two rows from five drawings, sized from the page', () => {
+  it('the awards and gallery headings are sentence-case labels in soft, not eyebrows', () => {
+    const html = render(final());
+    for (const id of ['awards-title', 'gallery-title']) {
+      const h = html.match(new RegExp(`id="${id}" class="([^"]*)"`))![1]!;
+      expect(h, id).toContain('text-soft');
+      expect(h, id).not.toMatch(/uppercase|tracking-/);
+    }
+    expect(html).toContain('Tonight’s awards');
+    // The gallery's rule is a 1 px solid hairline.
+    expect(html).toContain('h-0 flex-1 border-t border-dot');
+    expect(html).not.toContain('border-dashed');
+  });
+
+  it('the gallery is taped canvas cards, two rows from five drawings, sized from the page', () => {
     const html = render(final());
     // `data-sheet="true"` is a gallery sheet; the desk's torn sheets are `data-sheet="grain"`.
     expect(html.match(/data-sheet="true"/g)).toHaveLength(5);
     const sheet = html.slice(html.indexOf('data-sheet="true"'));
-    expect(sheet).toMatch(/<button[^>]*bg-canvas/);
-    expect(sheet.slice(0, sheet.indexOf('</li>'))).toContain('data-tape="top"');
+    const card = sheet.slice(0, sheet.indexOf('</li>'));
+    expect(card).toMatch(
+      /<button[^>]*class="[^"]*rounded-lg bg-canvas[^"]*shadow-card ring-1 ring-dot/,
+    );
+    expect(card).not.toMatch(/border-ink|_0_var\(--color-ink\)/);
+    expect(card).toMatch(/data-tape="top" class="kraft-tape/);
     expect(html).toContain('grid-template-rows:repeat(2, minmax(0, 1fr))');
     expect(html).toContain(`grid-auto-columns:${sheetWidth(2)}`);
     const four = render(final({ gallery: DRAWINGS.slice(0, 4) }));
@@ -340,13 +396,39 @@ describe('the final page (F66)', () => {
     );
   });
 
-  it('Rematch and Back to lobby are sketch buttons on the token Screen only, gone during the countdown', () => {
+  it('the gallery arrows are card buttons with the 44 px floor', () => {
+    const html = render(final());
+    const prev = html.match(/<button type="button" class="([^"]*)"[^>]*>‹</)![1]!;
+    const next = html.match(/<button type="button" class="([^"]*)"[^>]*>›</)![1]!;
+    for (const cls of [prev, next]) {
+      expect(cls).toContain('card-stock');
+      expect(cls).toContain('size-[max(6vmin,44px)]');
+      expect(cls).toContain('focus-visible:outline-pen');
+      expect(cls).not.toMatch(/sketch-border|_0_var\(--color-ink\)/);
+    }
+  });
+
+  it('the lightbox is a torn grained sheet on the kraft desk, the drawing a taped canvas card', () => {
+    const src = read('./ScreenGallery.tsx');
+    const viewer = src.slice(src.indexOf('function GalleryViewer'));
+    expect(viewer).toContain('fixed inset-0 z-[15] ${DESK}');
+    expect(viewer).toMatch(/<Sheet className="flex size-full/);
+    expect(viewer).toContain('rounded-[10px] bg-canvas shadow-card ring-1 ring-dot');
+    expect(viewer.match(/<KraftTape place="t[lr]" \/>/g)).toHaveLength(2);
+    expect(viewer).toContain('const button = `${CARD_PRESS}');
+    // ← → still page through and Esc closes (the gallery's key handler, `galleryKey`).
+    expect(src).toContain('galleryKey(e.key, openIndex, drawings.length, counting)');
+  });
+
+  it('Rematch and Back to lobby are card buttons on the token Screen only, gone during the countdown', () => {
     const host = { host: { customWords: 0 } } as unknown as Partial<ScreenView>;
     const html = render(final(host), 'landscape', true);
-    expect(html).toMatch(/data-final-action="rematch"[^>]*sketch-border[^>]*bg-hl[^>]*>Rematch</);
     expect(html).toMatch(
-      /data-final-action="backToLobby"[^>]*sketch-border[^>]*bg-paper[^>]*>Back to lobby</,
+      /data-final-action="rematch"[^>]*card-stock [^>]*card-stock-primary[^>]*>Rematch</,
     );
+    expect(html).toMatch(/data-final-action="backToLobby"[^>]*card-stock [^>]*>Back to lobby</);
+    expect(html).not.toMatch(/data-final-action="backToLobby"[^>]*card-stock-primary/);
+    expect(html).not.toContain('sketch-border');
     expect(render(final(), 'landscape', true)).not.toContain('data-final-action');
     expect(render(final({ ...host, rematchInMs: 2000 }), 'landscape', true)).not.toContain(
       'data-final-action',
@@ -373,16 +455,32 @@ describe('the final page (F66)', () => {
     expect(html.indexOf('data-gallery')).toBeGreaterThan(html.indexOf('data-mat="row"'));
   });
 
-  it('Tonight is a ruled paper card, not the old dark panel', () => {
+  it('Tonight is a grained card with a margin line under its heading, no ink border or hard shadow', () => {
     const tonight = [{ pid: 'Cy', name: 'Cy', color: '#2B55B8', total: 1100, rank: 1 }];
     const html = render(final({ gameNumber: 2, tonight }));
-    expect(html).toMatch(/data-tonight[^>]*border-ink[^>]*bg-paper/);
+    const cls = html.match(/data-tonight="true" class="([^"]*)"/)![1]!;
+    expect(cls).toContain('rounded-card');
+    expect(cls).toContain('[background:var(--paper-grain),var(--color-card)]');
+    expect(cls).toContain('shadow-card ring-1 ring-dot');
+    expect(cls).not.toMatch(/border-ink|bg-paper|_0_var\(--color-ink\)/);
+    expect(html).toMatch(/id="tonight-title" class="[^"]*border-margin/);
     expect(html).toContain('Tonight · 2 games');
   });
 });
 
 describe('the restyled standings files', () => {
-  it('use only the sketchbook tokens: no hex, no white/NN, no display face, no dark page', () => {
+  it('use only the Craft tokens and primitives: no sketchbook primitive, no hard ink shadow', () => {
+    for (const file of ['./ScreenStandings.tsx', './ScreenAwards.tsx', './ScreenGallery.tsx']) {
+      const src = read(file);
+      expect(src, file).not.toMatch(
+        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketchButtonClass|\bStamp\b|sketch\/Tape/,
+      );
+      expect(src, file).not.toMatch(/_0_var\(--color-ink\)/);
+      expect(src, file).not.toMatch(/#F8F8F3|#26282E|#2846C8|#FFE14D|#D2372C|#DCDFE6|#6F737C/i);
+    }
+  });
+
+  it('use no hex, no white/NN, no display face, no dark page', () => {
     for (const file of ['./ScreenStandings.tsx', './ScreenAwards.tsx', './ScreenGallery.tsx']) {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);

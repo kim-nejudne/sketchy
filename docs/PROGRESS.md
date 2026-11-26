@@ -115,8 +115,61 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F93 (Craft host UI on the TV and the crown phone): `npm run dev` + `npm run lan`, open the Screen URL on the laptop plugged into the TV and tap Start, join three phones; on the laptop move the mouse, press `?`, open Settings and Add your own words, tap a player tab; on the first phone (crown) tap Change and Add your own words · from the sofa (≈ 5 m) the cream card-stock control bar and its pear/cream buttons read clearly and it still hides after 3 s; the `?` card's keys and lines read at 5 m; on the iPhone the Settings and words sheets scroll smoothly under their torn top with no flicker, the keyboard doesn't cover Add words, and a pressed option turns pear
 - [ ] F94 (Craft Screen turn on the TV and a tablet): `npm run dev` + `npm run lan`, open the Screen URL on the laptop plugged into the TV and tap Start, join three phones and play a turn; also open the same `/screen/CODE` on a tablet in landscape · from the sofa (about 3 m) the drawing reads as a cream card on the cream sheet (its soft shadow and `dot` edge visible), the two kraft tapes on its top corners look in proportion (they are a fixed 74×22 px, so on a 4K TV they may look tiny), the clock turns brick red at 0:10, "Jun got it!" sits on the pear band, the wrong-guess bubbles are cream cards with a coloured border and never touch the drawing, and the category chip reads on the phones too (its border is now a faint hairline)
 - [ ] F95 (Craft Screen portrait and reveal on the TV and a tablet): `npm run dev` + `npm run lan`, open the Screen URL on the laptop plugged into the TV and tap Start, open the same `/screen/CODE` on a tablet held upright (portrait), join three phones and play two turns (one where somebody guesses, one where nobody does) · on the TV the reveal word sits on the pear band and reads as the biggest thing on screen even when it is long (a 10-letter word is about 6 vh, shrunk to fit the sheet), the got-it rows sit on faint solid hairlines; on the upright tablet the top bar holds the clock, blanks, category chip, drawer line and latest guess with the mat across under it, the drawing is square, and the reveal's lane under the drawing ("Got it … Next: Jun draws", about 14 px on a small tablet) is readable from 2 m
+- [ ] F96 (Craft Screen scoreboard and final on the TV and a tablet): `npm run dev` + `npm run lan`, open the Screen URL on the laptop plugged into the TV and tap Start, join four phones, play a 1-cycle game to the end with real drawings, then Rematch and play game 2 to the end; open the same `/screen/CODE` on a tablet held upright too · from the sofa (about 3 m) the scoreboard ranks read in blue, the mint bars with their green outline are visible against the cream sheet and grow, and rows slide to their new places; on the final the podium blocks rise 3rd, 2nd, 1st with no bounce, their white numerals read on every player colour, each award note shows its winner's colour peeking out on the left, the gallery cards look like taped cream cards, a tapped drawing opens on a torn sheet and the remote's ← → page it; in game 2 the Tonight card reads; on the upright tablet note how small the gallery gets (Backlog)
 
 <!-- entries below, newest first -->
+
+## F96 — Craft Screen scoreboard and final (2026-11-26)
+**What changed:** **New dependencies:** none. A restyle only: the layouts, fit rules, timings and behaviour are as F66 left them.
+- **Scoreboard (`ScreenStandings.tsx`):** still one grained sheet, "Round 1 of 2 done". The rank is Nunito in `pen`. The bar is a grained `mint` fill with a 2 px `success` inset outline in a `bg-dot/60` pill track. It was the player's colour in an ink-bordered white track; the colour now stays on the name. ↑n is `success`, ↓n `red`. The `move` reorder and `grow` are unchanged.
+- **Podium:** grained card-stock blocks in the player's colour (`--pc`), rounded on top, with a darker `color-mix` edge below, `shadow-card` and the rank as a large `paper` Nunito numeral. They rise 3rd, 2nd, 1st (`rise`, `ease-snap`, no overshoot). The medal moved in front of the name ("🥇 Ana", the spec's wireframe) and carries the screen-reader "1.". The 4th-and-later line is unchanged.
+- **Awards (`ScreenAwards.tsx`):** grained `sticky` notes with a `4px 4px 14px 4px` radius, `shadow-card`, kraft tape on top and the winner's colour peeking out on the left (a `max(5px, 0.8vmin)` box-shadow). They replace the coloured left border and the hard shadow. The heading is a sentence-case `soft` label.
+- **Gallery (`ScreenGallery.tsx`):** `canvas` cards (8 px radius, `shadow-card`, a 1 px `dot` ring) with kraft tape. The heading is a `soft` label on a solid hairline, and the ‹ › arrows are card stock (`CARD_PRESS`, 44 px floor). The **lightbox** is a torn `Sheet` on the grained kraft `DESK`; the drawing is the turn's taped `canvas` card (10 px radius, canvas included) and the arrows and ✕ are card stock. ← → and Esc are unchanged.
+- **Tonight panel:** a grained `card` (`rounded-card`, `shadow-card`, `dot` ring) keeping its `margin` heading line and `rule` row lines.
+- **Rematch / Back to lobby:** `cardButtonClass` (pear / cream, brick red when armed), vmin-sized. The countdown overlay is F91's.
+
+**Sizes:** `npm run size` gives join JS **117.6 of 120 KB**, and CSS and fonts **55.3 of 59.0 KB**.
+
+**Decisions:** DECISIONS row 122. The medals stay, before the name, because F20's test pins them (two 🥇 on a shared first). The bars are all mint. The peek paints into the sheet's padding so three notes still fit a row at 3:4. The `grow` keyframe stays on `width`.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2115 tests** in 143 files (was 2109), and build.
+- **Tests:** `standingsLook.test.tsx` was rewritten for the Craft look and went from 19 to 25 cases:
+  - the rank in `pen`, the mint bar with the `success` outline in the `dot` track and no player-colour fill;
+  - the grained card-stock blocks with the darker edge and no ink border;
+  - the paper numerals and the medal before the name;
+  - the sticky notes with tape and the colour peek, with the list keeping its width;
+  - the `soft` headings and the solid hairline;
+  - the gallery's taped canvas cards and the card-stock arrows;
+  - the lightbox `Sheet` on `DESK`;
+  - the Rematch / Back to lobby card buttons;
+  - the Tonight card;
+  - the CRAFT.md DoD grep over the three files (no sketchbook primitive, hex or hard ink shadow).
+  
+  The F20 `ScreenStandings`, `ScreenAwards` and `ScreenGallery` tests are green unchanged.
+- **Playtest `.playtest/F96/` (gitignored):** `scenario.ts` (adapted from F66's) ran a token Screen, Ana, Ben and 8 bots at 1920×1080, 1024×768 and 768×1024, and every step passed:
+  - no word in any Screen or guesser DOM before the reveal (38 checks);
+  - the scoreboard with arrows and no overflow at all three sizes;
+  - the final with 3 blocks, the award notes, the rest line, 12 taped gallery cards and both actions, no overflow;
+  - the lightbox, where → went from "1 of 10" to "2 of 10", ← went back and Esc closed it;
+  - Back to lobby;
+  - Rematch armed, then the countdown;
+  - the game-2 final with Tonight fitting at all three sizes.
+  
+  There were no console errors. Screenshots: `scoreboard-*`, `final-*`, `final2-*`, `lightbox-screen`, `rematch-armed-screen`, `rematch-countdown-screen`, next to `mockup-scoreboard-{land,port}` and `mockup-final-{land,port}`.
+- **Not playtested:** a podium without ties (the bots all tie, so the 3-2-1 heights and the stagger were seen only in the game-2 final), and reduced motion. Unit tests cover the heights, delays and `motion-safe:`.
+- **What still differs from `craft.html`:**
+  - The medals stay before the names.
+  - The award notes are larger taped notes with the reason line, not the mockup's small untaped pills, and they come before the gallery (the F66 order).
+  - The gallery is a one- or two-row strip, not the mockup's 3-column grid.
+  - The portrait game-2 final at 768×1024 leaves the gallery a single small card. The layout is unchanged since F66 and is in the Backlog.
+  - The tape is the fixed 74×22 px.
+- **Reviews:**
+  - mobile-ux-reviewer: PASS, no Must-fix or Should-fix. Nits done: the leftover hover outline on gallery cards is gone, the olive-contrast comment is precise, and the `width` grow is recorded (DECISIONS 122 (8)). Left as is: the `!` size overrides on the final buttons (the same pattern as `barButton`).
+  - spec-checker: PASS WITH FIXES. Its Must-fixes were the evidence (this entry, size, the ux review, the Kim check), all above. Its Should-fixes are done: the gallery comment is reflowed, the stale `failure-*` shots are deleted and the Backlog item is named here.
+  - The secrets reviewer was not run: no `server/`, `shared/` or ink code changed.
+
+**How to try it:** run `npm run dev`. Open `http://localhost:5173/` on the laptop and Start a Screen, then spawn bots at `/dev/bots/CODE`. Set 1 cycle, play to the end and watch the final; tap a gallery drawing and use ← → and Esc. Use Rematch for game 2 and the Tonight card. On the TV and a tablet, use the F96 Kim check.
 ## F95 — Craft Screen portrait and reveal (2026-11-26)
 **What changed:** **New dependencies:** none. A restyle only: the portrait layout (F65), the frame (F92) and the turn (F94) already carried the Craft materials, so the code change is small.
 - **Reveal rows (`ScreenTurn.tsx`):** the landscape "Got it" rows sit on 1 px solid `dot` hairlines (`border-b border-dot`, the feed's line), not 1.5 px dashed. Nothing else in the reveal moved: "It was…", the word in Nunito 900, uppercase, on the pear band (`highlight`, F86) with `motion-safe:animate-reveal` (the `pop` settle), corrected order, "Almost:" struck in `red`, the drawer line only above 0, "Next: Jun draws", "Nobody got it! 😱" with no points rows.

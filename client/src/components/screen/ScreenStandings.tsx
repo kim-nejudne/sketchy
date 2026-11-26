@@ -12,19 +12,18 @@ import {
 } from '../../lib/screen.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { Avatar } from '../Avatar.js';
-import { sketchButtonClass } from '../sketch/SketchButton.js';
+import { cardButtonClass } from '../craft/CardButton.js';
 import { ScreenAwards } from './ScreenAwards.js';
 import { ScreenDesk } from './ScreenDesk.js';
 import { ScreenGallery } from './ScreenGallery.js';
 
-const MEDALS = ['🥇', '🥈', '🥉'];
-
 /**
- * SCOREBOARD and FINAL in the sketchbook (F66). SCOREBOARD is one dot-grid page: "Round 1 of 2
- * done" and the ranked rows, each sliding from its place before the round's last turn, with a
- * crayon bar and ↑n/↓n. FINAL is a spread: the podium, 4th and later on a line and (from game 2)
- * the Tonight panel on the left page; Tonight's awards on sticky notes, the gallery's taped sheets
- * and, on the token Screen, Rematch and Back to lobby on the right.
+ * SCOREBOARD and FINAL on the craft table (F96). SCOREBOARD is one grained sheet: "Round 1 of 2
+ * done" and the ranked rows, each sliding from its place before the round's last turn, with the
+ * rank in `pen`, a mint bar in a `dot` track and ↑n/↓n. FINAL is a spread: the card-stock podium,
+ * 4th and later on a line and (from game 2) the Tonight card on the left sheet; Tonight's awards on
+ * sticky notes, the gallery's taped canvas cards and, on the token Screen, Rematch and Back to
+ * lobby card buttons on the right.
  */
 export function ScreenStandings({
   view,
@@ -109,7 +108,7 @@ function Scoreboard({ view, layout, t }: { view: ScreenView; layout: ScreenLayou
                 className="grid min-w-0 grid-cols-[1.6em_1.5em_5em_minmax(4em,1fr)_3.6em_1.9em] items-center gap-x-[0.45em] py-[0.25em] motion-safe:animate-move"
                 style={style}
               >
-                <span className="text-center font-num font-black tabular-nums">
+                <span className="text-center font-num font-black text-pen tabular-nums">
                   <span aria-hidden="true">{rank}</span>
                   <span className="sr-only">{rank}.</span>
                 </span>
@@ -117,17 +116,16 @@ function Scoreboard({ view, layout, t }: { view: ScreenView; layout: ScreenLayou
                 <span className="truncate" style={{ color: player.color }}>
                   {player.name}
                 </span>
+                {/* A grained mint bar with a 2 px `success` outline (3:1+ on the paper) in a `dot`
+                    track; growth is mint, so the player's colour stays on the name. */}
                 <span
                   aria-hidden
                   data-bar
-                  className="block h-[0.8em] overflow-hidden bg-canvas rounded-[0.12em_0.45em_0.12em_0.45em] border-[length:max(2px,0.32vmin)] border-ink"
+                  className="block h-[0.8em] overflow-hidden rounded-full bg-dot/60"
                 >
                   <i
-                    className="block h-full motion-safe:animate-grow"
-                    style={{
-                      width: `${Math.round(((player.score ?? 0) / top) * 100)}%`,
-                      background: player.color,
-                    }}
+                    className="block h-full rounded-full [background:var(--paper-grain),var(--color-mint)] shadow-[inset_0_0_0_2px_var(--color-success)] motion-safe:animate-grow"
+                    style={{ width: `${Math.round(((player.score ?? 0) / top) * 100)}%` }}
                   />
                 </span>
                 <span className="text-right font-num font-black tabular-nums">
@@ -203,6 +201,7 @@ const BLOCK_HEIGHT = {
   landscape: ['22vmin', '15vmin', '10vmin'],
   portrait: ['13vmin', '9vmin', '6vmin'],
 };
+const MEDALS = ['🥇', '🥈', '🥉'];
 const RISE_DELAY_MS = [700, 450, 200];
 /** Where each of the top three stands, left to right: 2nd, 1st, 3rd. */
 const PODIUM_ORDER = ['order-2', 'order-1', 'order-3'];
@@ -268,10 +267,10 @@ function Final({
 }
 
 /**
- * The top three on a drawn podium: crayon blocks with `ink` borders and hard shadows, 2nd, 1st and
- * 3rd from the left (listed 1st, 2nd, 3rd for screen readers), each as tall as its shared rank,
- * rising 3rd, then 2nd, then 1st. The medal stands on the block, so no white digit has to read on
- * a light crayon.
+ * The top three on a card-stock podium: grained blocks in the player's colour with a darker edge
+ * below and the rank in large `paper` Nunito (every player colour is ≥ 4.5:1 with `paper`, olive
+ * only just), 2nd, 1st and 3rd from the left (listed 1st, 2nd, 3rd for screen readers), each as
+ * tall as its shared rank, rising 3rd, then 2nd, then 1st, with no overshoot.
  */
 function Podium({ top, layout }: { top: RankedPlayer[]; layout: ScreenLayout }) {
   const heights = BLOCK_HEIGHT[layout];
@@ -284,14 +283,19 @@ function Podium({ top, layout }: { top: RankedPlayer[]; layout: ScreenLayout }) 
           className={`flex w-[22vmin] min-w-0 shrink flex-col items-center gap-[0.6vmin] motion-safe:animate-rise ${PODIUM_ORDER[i]}`}
           style={{ animationDelay: `${RISE_DELAY_MS[i]}ms` }}
         >
-          {/* The block comes first, so a screen reader hears "1. Ana 1,840"; it stands last. */}
+          {/* The block stands last; its numeral is for the eye. A screen reader hears the medal's
+              "1." before the name ("1. Ana 1,840"). */}
           <span
+            aria-hidden="true"
             data-block
-            className="order-last grid w-full place-items-center border-[length:max(2px,0.35vmin)] border-ink text-[max(6vmin,28px)] shadow-[0.55vmin_0.55vmin_0_var(--color-ink)]"
-            style={{ background: player.color, height: heights[rank - 1] ?? heights[2] }}
+            className="order-last grid w-full place-items-center rounded-[14px_14px_4px_4px] [background:var(--paper-grain),var(--pc)] font-num text-[max(7vmin,32px)] leading-none font-black text-paper"
+            style={{
+              ['--pc' as string]: player.color,
+              height: heights[rank - 1] ?? heights[2],
+              boxShadow: `0 max(4px, 0.6vmin) 0 0 color-mix(in oklab, ${player.color} 70%, var(--color-ink)), var(--shadow-card)`,
+            }}
           >
-            <span aria-hidden="true">{MEDALS[rank - 1]}</span>
-            <span className="sr-only">{rank}.</span>
+            {rank}
           </span>
           <Avatar
             player={player}
@@ -301,7 +305,9 @@ function Podium({ top, layout }: { top: RankedPlayer[]; layout: ScreenLayout }) 
             className="w-full truncate text-center text-[max(3.6vmin,16px)] leading-tight"
             style={{ color: player.color }}
           >
-            {player.name}
+            {/* "🥇 Ana" (the spec's final); a shared rank shares the medal. */}
+            <span aria-hidden="true">{MEDALS[rank - 1]}</span>
+            <span className="sr-only">{rank}.</span> <span>{player.name}</span>
           </span>
           <span className="font-num text-[max(3vmin,14px)] font-black tabular-nums">
             {(player.score ?? 0).toLocaleString('en')}
@@ -341,9 +347,9 @@ function RestLine({ rest, layout }: { rest: RankedPlayer[]; layout: ScreenLayout
 }
 
 /**
- * The token Screen's Rematch (the highlighter) and Back to lobby (paper), sketch buttons, both two
- * taps as on the crown phone and in the host bar (each keeps its own arming): armed, a button
- * turns red pen and asks again.
+ * The token Screen's Rematch (pear) and Back to lobby (cream), card buttons, both two taps as on
+ * the crown phone and in the host bar (each keeps its own arming): armed, a button turns brick red
+ * and asks again.
  */
 function FinalHostActions({
   view,
@@ -365,7 +371,7 @@ function FinalHostActions({
         data-final-action={control}
         onClick={(e) => tap(control, e.timeStamp)}
         aria-disabled={sending === control}
-        className={`${sketchButtonClass(confirm ? 'armed' : variant)} min-h-[max(7vmin,48px)] px-[3vmin] text-[max(3.4vmin,18px)] aria-disabled:opacity-70`}
+        className={`${cardButtonClass(confirm ? 'armed' : variant)} min-h-[max(7vmin,48px)]! px-[3vmin]! text-[max(3.4vmin,18px)]! aria-disabled:opacity-70`}
       >
         {t(confirm ?? LABELS[control])}
       </button>
@@ -402,7 +408,8 @@ export function fitTonight(lines: number): string {
 
 /**
  * The night's totals (FINAL from game 2, as in Buzzr): shared ranks, players who left included.
- * A ruled index card: a column beside the podium on a wide Screen, its text sized to the column's
+ * A grained card with the `margin` line under its heading and `rule` lines between rows (16:10
+ * and wider): a column beside the podium on a wide Screen, its text sized to the column's
  * height; under it on a narrower one, a wrapped strip, or one line (`strip`) when the gallery
  * leaves no height (its two names going under the heading where they don't fit beside it).
  */
@@ -431,7 +438,7 @@ function TonightPanel({
       <section
         aria-labelledby="tonight-title"
         data-tonight
-        className={`flex flex-row items-baseline gap-x-[3vmin] gap-y-[0.5vmin] border-[length:max(2px,0.28vmin)] border-ink bg-paper px-[2vmin] shadow-[0.5vmin_0.5vmin_0_var(--color-ink)] [@media(min-aspect-ratio:16/10)]:max-h-full [@media(min-aspect-ratio:16/10)]:flex-col [@media(min-aspect-ratio:16/10)]:items-stretch [@media(min-aspect-ratio:16/10)]:gap-[0.3em] [@media(min-aspect-ratio:16/10)]:overflow-hidden [@media(min-aspect-ratio:16/10)]:py-[0.6em] [@media(min-aspect-ratio:16/10)]:text-[length:var(--tonight-size)] ${
+        className={`flex flex-row items-baseline gap-x-[3vmin] gap-y-[0.5vmin] rounded-card [background:var(--paper-grain),var(--color-card)] px-[2vmin] shadow-card ring-1 ring-dot [@media(min-aspect-ratio:16/10)]:max-h-full [@media(min-aspect-ratio:16/10)]:flex-col [@media(min-aspect-ratio:16/10)]:items-stretch [@media(min-aspect-ratio:16/10)]:gap-[0.3em] [@media(min-aspect-ratio:16/10)]:overflow-hidden [@media(min-aspect-ratio:16/10)]:py-[0.6em] [@media(min-aspect-ratio:16/10)]:text-[length:var(--tonight-size)] ${
           strip
             ? 'flex-wrap overflow-hidden py-[1.2vmin] text-[max(2.8vmin,14px)]'
             : 'flex-wrap py-[1.5vmin] text-[max(3.2vmin,16px)]'
