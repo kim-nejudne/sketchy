@@ -25,7 +25,7 @@ import type {
   AdminGenerationSpend,
   WordLevel,
 } from '../../../../shared/types.js';
-import { SketchButton } from '../../components/sketch/SketchButton.js';
+import { CardButton } from '../../components/craft/CardButton.js';
 import {
   discardDraft,
   generationStatus,
@@ -144,7 +144,7 @@ const when = (ms: number) =>
 /** One tile: a label, an amount, and a line under it. */
 function SpendTile({ label, amount, note }: { label: string; amount: string; note: string }) {
   return (
-    <div className="grid content-start gap-1 rounded-[3px] border-2 border-dashed border-soft px-3 py-2">
+    <div className="grid content-start gap-1 rounded-input bg-card px-3 py-2 shadow-[inset_0_0_0_1px_var(--color-dot)]">
       <dt className="text-base leading-snug text-soft">{label}</dt>
       <dd className="font-num text-[26px] leading-tight font-black">{amount}</dd>
       <dd className="text-base leading-snug break-words text-soft">{note}</dd>
@@ -180,7 +180,7 @@ export function SpendTiles({ spend }: { spend: AdminGenerationSpend }) {
 export function SpendHistory({ spend }: { spend: AdminGenerationSpend }) {
   if (spend.total === 0) return null;
   return (
-    <details className="border-t-2 border-dashed border-soft pt-3">
+    <details className="border-t border-dot pt-3">
       <summary className="min-h-11 cursor-pointer py-2 text-[22px] leading-tight outline-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen">
         {GENERATE_COPY.history(spend.total)}
       </summary>
@@ -193,7 +193,7 @@ export function SpendHistory({ spend }: { spend: AdminGenerationSpend }) {
         {spend.history.map((entry) => (
           <li
             key={entry.id}
-            className="grid gap-x-3 border-b-2 border-dashed border-soft pb-2 sm:grid-cols-[minmax(0,1fr)_auto]"
+            className="grid gap-x-3 border-b border-dot pb-2 sm:grid-cols-[minmax(0,1fr)_auto]"
           >
             <span className="text-lg leading-snug break-words">
               {entry.title}
@@ -308,7 +308,7 @@ function ReadyRow({
       >
         <p className="text-xl leading-snug">{GENERATE_COPY.confirmDiscardRow(job.title)}</p>
         <div className="flex flex-wrap gap-3">
-          <SketchButton
+          <CardButton
             variant="armed"
             autoFocus
             {...dead(busy)}
@@ -316,8 +316,8 @@ function ReadyRow({
             onClick={() => !busy && onDiscard(job.id)}
           >
             {GENERATE_COPY.confirm}
-          </SketchButton>
-          <SketchButton
+          </CardButton>
+          <CardButton
             variant="ghost"
             {...dead(busy)}
             className={DEAD}
@@ -328,7 +328,7 @@ function ReadyRow({
             }}
           >
             {GENERATE_COPY.cancel}
-          </SketchButton>
+          </CardButton>
         </div>
       </li>
     );
@@ -339,13 +339,13 @@ function ReadyRow({
         {job.draft?.emoji && <span aria-hidden>{job.draft.emoji} </span>}
         {GENERATE_COPY.ready(job.title, kept, job.count)}
       </span>
-      <SketchButton
+      <CardButton
         variant="ghost"
         aria-label={GENERATE_COPY.reviewLabel(job.title)}
         onClick={() => onReview(job.id)}
       >
         {GENERATE_COPY.review}
-      </SketchButton>
+      </CardButton>
       <button
         ref={discardRef}
         type="button"
@@ -517,7 +517,7 @@ export function GeneratePanel({
             {refused}
           </p>
         )}
-        <SketchButton
+        <CardButton
           type="submit"
           {...dead(!ready)}
           aria-describedby={
@@ -530,14 +530,14 @@ export function GeneratePanel({
             : off || !Number.isInteger(n)
               ? GENERATE_COPY.generateOff
               : GENERATE_COPY.generate(n)}
-        </SketchButton>
+        </CardButton>
       </form>
       {/* One live region for the whole panel, so a job's progress and end are announced. */}
       <p role="status" className="sr-only">
         {[jobs[0] ? jobAnnouncement(jobs[0]) : '', refused ?? ''].filter(Boolean).join(' ')}
       </p>
       {jobs.length > 0 && (
-        <div className="grid gap-2 border-t-2 border-dashed border-soft pt-3">
+        <div className="grid gap-2 border-t border-dot pt-3">
           <h4 className="text-[22px] leading-tight font-normal">{GENERATE_COPY.drafts}</h4>
           <ul className="grid gap-3">
             {jobs.map((job) => (
@@ -615,7 +615,7 @@ export function DraftWordRow({
   const struck = row.ticked ? '' : 'line-through decoration-red decoration-2';
   const described = (part: string) => (invalid === part ? errorId : undefined);
   return (
-    <li className="grid grid-cols-[2.75rem_minmax(0,1fr)] items-start gap-x-2 gap-y-2 border-b-2 border-dashed border-soft pb-4 lg:grid-cols-[2.75rem_minmax(0,1.2fr)_8.5rem_minmax(0,1.6fr)]">
+    <li className="grid grid-cols-[2.75rem_minmax(0,1fr)] items-start gap-x-2 gap-y-2 border-b border-dot pb-4 lg:grid-cols-[2.75rem_minmax(0,1.2fr)_8.5rem_minmax(0,1.6fr)]">
       <label className="flex size-11 items-center justify-center">
         <input
           type="checkbox"
@@ -832,7 +832,7 @@ export function DraftReview({
                     {GENERATE_COPY.confirmDiscard}
                   </p>
                   <div className="flex flex-wrap gap-3">
-                    <SketchButton
+                    <CardButton
                       variant="armed"
                       autoFocus
                       {...dead(remove.busy)}
@@ -840,8 +840,8 @@ export function DraftReview({
                       onClick={() => !remove.busy && discard()}
                     >
                       {GENERATE_COPY.confirm}
-                    </SketchButton>
-                    <SketchButton
+                    </CardButton>
+                    <CardButton
                       variant="ghost"
                       {...dead(remove.busy)}
                       className={DEAD}
@@ -852,7 +852,7 @@ export function DraftReview({
                       }}
                     >
                       {GENERATE_COPY.cancel}
-                    </SketchButton>
+                    </CardButton>
                   </div>
                 </div>
               ) : (
@@ -862,14 +862,14 @@ export function DraftReview({
                       {GENERATE_COPY.tickOne}
                     </p>
                   )}
-                  <SketchButton
+                  <CardButton
                     type="submit"
                     {...dead(!ready)}
                     aria-describedby={ticked === 0 ? tickOneId : undefined}
                     className={DEAD}
                   >
                     {save.busy ? GENERATE_COPY.saving : GENERATE_COPY.save(ticked)}
-                  </SketchButton>
+                  </CardButton>
                   <button
                     ref={discardRef}
                     type="button"

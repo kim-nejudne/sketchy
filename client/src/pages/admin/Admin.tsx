@@ -1,12 +1,12 @@
 // `/admin` (F80, Admin access): setup, sign-in, "Forgot password" and the signed-in shell, in the
-// sketchbook look. A lazy route: nothing here is imported by `/` or `/play`, so its strings live
+// Craft tokens (F97). A lazy route: nothing here is imported by `/` or `/play`, so its strings live
 // here rather than in copy.ts (which is in the player bundle). Desktop-first, one column at 375 px.
 // F81 fills the shell with the category editor (Categories.tsx).
 
 import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ADMIN_PASSWORD_MIN } from '../../../../shared/constants.js';
 import type { AdminStatusResponse } from '../../../../shared/types.js';
-import { SketchButton } from '../../components/sketch/SketchButton.js';
+import { CardButton } from '../../components/craft/CardButton.js';
 import { adminLogin, adminLogout, adminReset, adminSetup, adminStatus } from './adminApi.js';
 import { CategoriesEditor } from './Categories.js';
 import { Card, ErrorLine, Field, LINK_BUTTON, message } from './adminUi.js';
@@ -147,9 +147,9 @@ export function NewPasswordForm({
           onChange={(event) => setPassword(event.target.value)}
         />
         <ErrorLine id={errorId} text={error} />
-        <SketchButton type="submit" full disabled={!ready}>
+        <CardButton type="submit" full disabled={!ready}>
           {busy ? ADMIN_COPY.saving : ADMIN_COPY.save}
-        </SketchButton>
+        </CardButton>
         {onBack && (
           <button type="button" onClick={onBack} className={LINK_BUTTON}>
             {ADMIN_COPY.back}
@@ -204,9 +204,9 @@ export function LoginForm({ onDone, onForgot }: { onDone: () => void; onForgot: 
           onChange={(event) => setPassword(event.target.value)}
         />
         <ErrorLine id="admin-login-error" text={error} />
-        <SketchButton type="submit" full disabled={!ready}>
+        <CardButton type="submit" full disabled={!ready}>
           {busy ? ADMIN_COPY.signingIn : ADMIN_COPY.signIn}
-        </SketchButton>
+        </CardButton>
         <button type="button" onClick={onForgot} className={LINK_BUTTON}>
           {ADMIN_COPY.forgot}
         </button>
@@ -235,9 +235,9 @@ export function AdminShell({ onSignedOut }: { onSignedOut: () => void }) {
     <div className="grid gap-6">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pen pb-3">
         <h1 className="text-[clamp(32px,6vw,48px)] leading-none font-normal">{ADMIN_COPY.title}</h1>
-        <SketchButton variant="ghost" onClick={signOut} disabled={busy}>
+        <CardButton variant="ghost" onClick={signOut} disabled={busy}>
           {ADMIN_COPY.signOut}
-        </SketchButton>
+        </CardButton>
       </header>
       <ErrorLine id="admin-shell-error" text={error} />
       <CategoriesEditor onSessionEnded={onSignedOut} />
@@ -268,9 +268,9 @@ export function AdminBody({
           <p role="alert" className="text-xl leading-snug">
             {ADMIN_COPY.unreachable}
           </p>
-          <SketchButton variant="ghost" onClick={refresh}>
+          <CardButton variant="ghost" onClick={refresh}>
             {ADMIN_COPY.retry}
-          </SketchButton>
+          </CardButton>
         </Card>
       );
     case 'notConfigured':
@@ -310,7 +310,7 @@ export function AdminBody({
 /** The page frame: dot paper, a wide column for the shell, a narrow one for the forms. */
 export function AdminFrame({ view, children }: { view: AdminView; children: ReactNode }) {
   return (
-    <main className="paper-dots min-h-dvh bg-paper pt-[max(24px,env(safe-area-inset-top))] pr-[max(18px,env(safe-area-inset-right))] pb-[max(24px,env(safe-area-inset-bottom))] pl-[max(18px,env(safe-area-inset-left))] font-hand text-ink">
+    <main className="min-h-dvh bg-paper pt-[max(24px,env(safe-area-inset-top))] pr-[max(18px,env(safe-area-inset-right))] pb-[max(24px,env(safe-area-inset-bottom))] pl-[max(18px,env(safe-area-inset-left))] font-hand text-ink">
       <div
         className={`mx-auto grid w-full ${view === 'shell' ? 'max-w-5xl gap-6' : 'max-w-md gap-8'}`}
       >

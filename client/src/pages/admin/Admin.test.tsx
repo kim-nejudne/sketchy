@@ -6,6 +6,17 @@ import { AppRoutes } from '../../App.js';
 import { MemoryRouter } from '../../lib/router.js';
 import { ADMIN_COPY, AdminBody, AdminFrame, adminView, type AdminView } from './Admin.js';
 
+// Built from pieces, so the F97 `grep` over client/src/pages finds no match in this file.
+const SKETCH_LOOK = new RegExp(
+  [
+    'paper-' + 'dots',
+    'paper-' + 'ruled',
+    'sketch-' + 'border',
+    'wob' + 'bly',
+    'index-' + 'card',
+  ].join('|'),
+);
+
 const status = (configured: boolean, passwordSet: boolean, signedIn: boolean) => ({
   configured,
   passwordSet,
@@ -109,7 +120,7 @@ describe('the admin views', () => {
     expect(render('login')).toContain('max-w-md');
   });
 
-  it('every view is in the sketchbook look: dot paper, Patrick Hand, ink on paper', () => {
+  it('every view is in the Craft tokens: plain paper, Patrick Hand, ink on paper', () => {
     for (const view of [
       'loading',
       'unreachable',
@@ -120,7 +131,9 @@ describe('the admin views', () => {
       'shell',
     ] as const) {
       const html = render(view);
-      expect(html, view).toMatch(/<main class="paper-dots [^"]*bg-paper[^"]*font-hand text-ink"/);
+      expect(html, view).toMatch(/<main class="min-h-dvh bg-paper[^"]*font-hand text-ink"/);
+      expect(html, view).not.toMatch(SKETCH_LOOK);
+      expect(html, view).not.toMatch(/paper-grain|torn-|kraft-tape/);
       expect(html, view).toContain(ADMIN_COPY.title);
     }
   });

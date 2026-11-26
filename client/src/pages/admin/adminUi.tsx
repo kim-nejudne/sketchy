@@ -1,6 +1,7 @@
-// The admin's shared pieces (F80, F81): the taped card, labelled fields and the error line, in the
-// sketchbook look, and the request hook, level picker and alternates parser the category editor
-// and word generation (F83) share. Lazy-loaded with `/admin` only.
+// The admin's shared pieces (F80, F81): the card, labelled fields and the error line, in the
+// Craft tokens only (F97: no grain, tape or torn edges), and the request hook, level picker and
+// alternates parser the category editor and word generation (F83) share. Lazy-loaded with
+// `/admin` only.
 
 import {
   createContext,
@@ -15,11 +16,10 @@ import {
   type RefObject,
 } from 'react';
 import type { WordLevel } from '../../../../shared/types.js';
-import { Tape } from '../../components/sketch/Tape.js';
 import { AdminApiError } from './adminApi.js';
 
 export const INPUT =
-  'sketch-border min-h-12 w-full min-w-0 bg-paper px-4 text-[22px] text-ink outline-none placeholder:text-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
+  'min-h-12 w-full min-w-0 rounded-input bg-card px-4 text-[22px] text-ink shadow-[inset_0_0_0_1.5px_var(--color-soft)] caret-pen outline-none placeholder:text-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
 export const LINK_BUTTON =
   'min-h-11 self-start text-lg text-pen underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
 
@@ -41,14 +41,13 @@ export function ErrorLine({ id, text }: { id: string; text: string | null }) {
   );
 }
 
-/** A taped paper card, like the landing page's. */
+/** A cut card on the page: `card` with `shadow-card` and a `dot` hairline. */
 export function Card({ children, labelledBy }: { children: ReactNode; labelledBy?: string }) {
   return (
     <section
       aria-labelledby={labelledBy}
-      className="relative grid gap-3 rounded-[3px] border-[2.5px] border-ink bg-paper px-5 pt-6 pb-5 shadow-[4px_5px_0_var(--color-ink)]"
+      className="grid gap-3 rounded-card bg-card p-5 shadow-[0_0_0_1px_var(--color-dot),var(--shadow-card)]"
     >
-      <Tape place="top" />
       {children}
     </section>
   );

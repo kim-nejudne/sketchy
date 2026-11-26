@@ -119,6 +119,34 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 
 <!-- entries below, newest first -->
 
+## F97 — Craft admin and dev pages (2026-11-26)
+**What changed:** **New dependencies:** none. A restyle only: no route, flow, copy or behaviour changed.
+- **`/admin` (`Admin.tsx`, `adminUi.tsx`, `Categories.tsx`, `Generate.tsx`):** the page is plain `paper` (no `paper-dots`). Every `SketchButton` is a `CardButton` (same props, so a pure swap: pear primary, cream ghost). Inputs, selects and the bulk textarea are card stock: `rounded-input bg-card` with a 1.5 px `soft` inset outline and the `pen` caret (as `JoinForm`). The taped ink-bordered `Card` is a plain `rounded-card bg-card` with a `dot` hairline and `shadow-card`, no tape. Category rows are the same card. The file picker's button is card stock without grain. The level/hidden badges are plain outlined pills (were the wobbly radius). The spend tiles are `card` with a `dot` hairline (were dashed `soft` boxes). Every dashed rule is a solid 1 px `dot` hairline.
+- **`/dev/bots`:** card buttons (`cardButtonClass`) and a card-stock number input; the bot rows sit on `dot` hairlines.
+- **`DebugOverlay`:** a `card` with `shadow-card` and a `dot` hairline (was an ink-bordered paper box).
+- **`/dev/sketch` → `/dev/craft` (`DevCraft.tsx`):** only the Craft primitives: the grained and lined `Sheet`s, card buttons (all variants), stickers, avatars, the countdown rings and blanks (still in `components/sketch/`, used by the Craft surfaces), the taped canvas card, the kraft-tape code strip and the sugar mat. The SpiralRings, Tape, Paper and SketchButton demos are gone. `bundle.test.ts` now checks `DevCraft` stays out of production.
+
+**Sizes:** `npm run size` gives CSS and fonts **55.3 of 59.0 KB**; join JS is unchanged (nothing in `/` or `/play` changed).
+
+**Decisions:** DECISIONS row 123. "No grain" means the page, cards and inputs; the card buttons keep `card-stock`'s grain because the roadmap names `cardButtonClass`.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2125 tests** in 145 files (was 2115 in 143), and build.
+- **Done when:**
+  - M15 DoD checks: `adminLook.test.tsx` (new, 7 cases) greps the six restyled files for sketchbook primitives, hard ink shadows, `border-ink`, hex, grain, torn edges, tape and dashed rules, and asserts the card, the card-stock input, the pear/ghost card buttons, the ✗ refusal line and the overlay card. Admin's "every view" test was rewritten from the sketchbook look to plain paper with no grain or tape.
+  - Every admin test (`Admin`, `Categories`, `Generate`, `adminApi`) is green unchanged apart from that one rewrite; `bundle.test.ts` still finds nothing of `/admin` in `/` or `/play`.
+  - `/dev/bots` and `DebugOverlay`: covered by `adminLook.test.tsx`; `DevBots.test.tsx` green unchanged.
+  - `/dev/craft`: `DevCraft.test.tsx` (new, 3 cases) prerenders `AppRoutes` with the lazy chunk loaded: `/dev/craft` shows the Craft table and `/dev/sketch` matches nothing; the page has the sheets, card buttons and kraft tape and no sketchbook primitive.
+  - `grep -rE 'paper-dots|paper-ruled|sketch-border|wobbly|index-card|sketchButtonClass|_0_var\(--color-ink\)' client/src/pages` finds nothing: the tests that check for those strings (`Landing`, `Admin`, `adminLook`, `DevCraft`) build them from pieces, as `oldLook.test.ts` does.
+- **Playtest `.playtest/F97/` (gitignored):** `scenario.ts`: `/dev/craft` loads with no console error, `/dev/sketch` is empty, `/dev/bots/CODE` loads for a real room. `admin.ts` (dev server with a setup code and its own `DATA_DIR`): setup and sign-in at 1920×1080 and 360×560, the shell and a category page with no horizontal overflow, `main` with no background image, the input `card` with the 14 px radius and `soft` outline. Screenshots: `shell-desk`, `shell-phone`, `category-desk`, `category-phone`, `setup-desk`, `login-phone`, `devbots-bots`, `devcraft-craft`, `devsketch-oldsketch`.
+- **What still differs from `craft.html`:** the mockup has no admin or dev page; these follow CRAFT.md's "tokens only" line. The header keeps its 4 px `pen` rule.
+- **Reviews:**
+  - spec-checker: PASS WITH FIXES; its Must-fixes were this entry and the ux review. Done: the failed-run screenshots removed, the comment reflowed. Not done: one shared `SKETCH_LOOK` helper (four short consts) and notes on DECISIONS rows 79/102 (row 123 records the rename).
+  - mobile-ux-reviewer: PASS, no Must-fix. Done: hover on the file picker's button, `p-5`. To Backlog: the disabled pear button's legibility (shared `CardButton`). Left: the `dot` hairline card edge (reads fine in the screenshots) and the 4 px header rule.
+  - The secrets reviewer was not run: no `server/`, `shared/` or ink code changed.
+
+**How to try it:** `SKETCHY_ADMIN_SETUP_CODE=my-long-local-setup-code npm run dev`, then `http://localhost:5173/admin` on the laptop (and narrowed to 360 px); `http://localhost:5173/dev/craft`; Start a Screen and open `/dev/bots/CODE`; `?debug=1` on the Screen shows the overlay.
+
 ## F96 — Craft Screen scoreboard and final (2026-11-26)
 **What changed:** **New dependencies:** none. A restyle only: the layouts, fit rules, timings and behaviour are as F66 left them.
 - **Scoreboard (`ScreenStandings.tsx`):** still one grained sheet, "Round 1 of 2 done". The rank is Nunito in `pen`. The bar is a grained `mint` fill with a 2 px `success` inset outline in a `bg-dot/60` pill track. It was the player's colour in an ink-bordered white track; the colour now stays on the name. ↑n is `success`, ↓n `red`. The `move` reorder and `grow` are unchanged.

@@ -64,8 +64,8 @@ describe('the player page (/ and /play)', () => {
     expect(inLazy(/^client\/src\/pages\/admin\/adminApi\.ts$/)).toBe(true);
   });
 
-  it('has no dev bots or dev sketch page in a production build', () => {
-    expect(report.allModules.filter((m) => /DevBots|DevSketch|client\/src\/dev\//.test(m))).toEqual(
+  it('has no dev bots or dev craft page in a production build', () => {
+    expect(report.allModules.filter((m) => /DevBots|DevCraft|client\/src\/dev\//.test(m))).toEqual(
       [],
     );
   });

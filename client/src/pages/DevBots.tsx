@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from '../lib/router.js';
 import { MAX_PLAYERS } from '../../../shared/constants.js';
+import { cardButtonClass } from '../components/craft/CardButton.js';
 import {
   DEFAULT_BOT_COUNT,
   botName,
@@ -36,13 +37,13 @@ export default function DevBots(props: Injected) {
   return <BotPanel key={code} code={code} {...props} />;
 }
 
-// The sketchbook's tokens (F56), plainly: a dev tool, so no tape, rings or hand-drawn borders.
+// The Craft tokens (F97), plainly: a dev tool, so no grain, tape or torn edges; card buttons.
 const page = 'mx-auto flex min-h-dvh flex-col gap-6 bg-paper px-4 font-hand text-ink';
 const link = 'text-pen underline';
-const control =
-  'min-h-11 rounded-lg border-2 border-ink px-3 text-lg text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen disabled:opacity-60';
-const button = `${control} bg-paper not-disabled:hover:bg-sticky`;
-const primary = `${control} bg-hl`;
+const input =
+  'min-h-11 rounded-input bg-card px-3 text-lg text-ink shadow-[inset_0_0_0_1.5px_var(--color-soft)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
+const button = cardButtonClass('ghost');
+const primary = cardButtonClass('primary');
 
 function BotPanel({ code, ...injected }: Injected & { code: string }) {
   const bots = useRef<Bot[]>([]);
@@ -124,7 +125,7 @@ function BotPanel({ code, ...injected }: Injected & { code: string }) {
             max={MAX_PLAYERS}
             value={count}
             onChange={(e) => setCount(e.target.value)}
-            className={`${control} w-28 bg-canvas font-num font-black`}
+            className={`${input} w-28 font-num font-black`}
           />
         </label>
         <button type="submit" className={primary}>
@@ -191,7 +192,7 @@ function BotPanel({ code, ...injected }: Injected & { code: string }) {
           return (
             <li
               key={s.index}
-              className="flex flex-wrap items-center gap-3 border-b-2 border-dashed border-dot px-1 py-2"
+              className="flex flex-wrap items-center gap-3 border-b border-dot px-1 py-2"
             >
               <span className="w-16">{s.name}</span>
               <span className="w-24">{s.status}</span>

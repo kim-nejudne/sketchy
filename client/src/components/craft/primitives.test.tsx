@@ -1,5 +1,5 @@
 // The Craft table primitives (F86, docs/design/CRAFT.md): markup only, since they are decoration;
-// the look is checked by the /dev/sketch playtest against the mockup (docs/design/craft.html).
+// the look is checked by the /dev/craft playtest against the mockup (docs/design/craft.html).
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';

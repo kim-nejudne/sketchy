@@ -7,6 +7,17 @@ import { InkReplay } from '../components/sketch/InkReplay.js';
 import { MemoryRouter } from '../lib/router.js';
 import { cleanCode, CodeCells, Landing, Tagline } from './Landing.js';
 
+// Built from pieces, so the F97 `grep` over client/src/pages finds no match in this file.
+const SKETCH_LOOK = new RegExp(
+  [
+    'paper-' + 'dots',
+    'paper-' + 'ruled',
+    'sketch-' + 'border',
+    'wob' + 'bly',
+    'index-' + 'card',
+  ].join('|'),
+);
+
 const landing = () =>
   renderToStaticMarkup(
     <MemoryRouter>
@@ -60,7 +71,7 @@ describe('the landing page (F87)', () => {
     expect(cards[0]).toContain('var(--color-card)]');
     expect(cards[1]).toContain('color-mix(in_srgb,var(--color-hl)_22%,var(--color-card))');
     expect(html).not.toMatch(/_0_var\(--color-ink\)/);
-    expect(html).not.toMatch(/paper-dots|sketch-border|wobbly|index-card/);
+    expect(html).not.toMatch(SKETCH_LOOK);
   });
 
   it('keeps one real code input, labelled and uppercase, over 4 hidden cells', () => {

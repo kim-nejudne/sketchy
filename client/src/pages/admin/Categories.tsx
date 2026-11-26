@@ -30,7 +30,7 @@ import type {
   AdminWord,
   WordLevel,
 } from '../../../../shared/types.js';
-import { SketchButton } from '../../components/sketch/SketchButton.js';
+import { CardButton } from '../../components/craft/CardButton.js';
 import {
   AdminApiError,
   addWord,
@@ -159,11 +159,11 @@ export function bulkSummary({ added, duplicates, errors }: AdminBulkResponse): s
   return parts.join(' ');
 }
 
-/** A small red-pen badge, as the game's level tags. */
+/** A small outlined pill in brick red or pen blue. */
 function Badge({ children, tone = 'red' }: { children: ReactNode; tone?: 'red' | 'pen' }) {
   return (
     <span
-      className={`inline-block rounded-[10px_4px_10px_4px] border-2 px-[7px] text-[15px] leading-5 whitespace-nowrap ${
+      className={`inline-block rounded-full border-[1.5px] px-[7px] text-[15px] leading-5 whitespace-nowrap ${
         tone === 'red' ? 'border-red text-red' : 'border-pen text-pen'
       }`}
     >
@@ -219,7 +219,7 @@ export function CategoryRow({
       <button
         type="button"
         onClick={() => onOpen(category.id)}
-        className="flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-[3px] border-[2.5px] border-ink bg-paper px-4 py-2 text-left shadow-[3px_4px_0_var(--color-ink)] hover:brightness-95 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
+        className="flex min-h-14 w-full flex-wrap items-center gap-x-3 gap-y-1 rounded-card bg-card px-4 py-2 text-left shadow-[0_0_0_1px_var(--color-dot),var(--shadow-card)] hover:brightness-[.97] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
       >
         <span aria-hidden className="text-[28px] leading-none">
           {category.emoji}
@@ -307,9 +307,9 @@ function NewCategoryForm({ onCreated }: { onCreated: (category: AdminCategory) =
           />
         </div>
         <ErrorLine id={errorId} text={error?.text ?? null} />
-        <SketchButton type="submit" {...dead(!ready)} className={`justify-self-start ${DEAD}`}>
+        <CardButton type="submit" {...dead(!ready)} className={`justify-self-start ${DEAD}`}>
           {busy ? CATEGORY_COPY.saving : CATEGORY_COPY.create}
-        </SketchButton>
+        </CardButton>
       </form>
     </Card>
   );
@@ -348,7 +348,7 @@ export function ClashQuestion({
       role="group"
       aria-labelledby="admin-import-clash"
       aria-describedby="admin-import-clash-hint"
-      className="grid gap-3 border-t-2 border-dashed border-dot pt-3"
+      className="grid gap-3 border-t border-dot pt-3"
       onKeyDown={(event) => {
         // A choice already sent can't be called back, so Cancel waits for it.
         if (event.key === 'Escape' && !busy) onCancel();
@@ -361,30 +361,30 @@ export function ClashQuestion({
         {CATEGORY_COPY.clashHint}
       </p>
       <div className="flex flex-wrap gap-3">
-        <SketchButton
+        <CardButton
           ref={firstRef}
           {...dead(busy)}
           className={DEAD}
           onClick={() => !busy && onChoose('rename')}
         >
           {CATEGORY_COPY.importCopy}
-        </SketchButton>
-        <SketchButton
+        </CardButton>
+        <CardButton
           variant="ghost"
           {...dead(busy)}
           className={DEAD}
           onClick={() => !busy && onChoose('replace')}
         >
           {CATEGORY_COPY.replace}
-        </SketchButton>
-        <SketchButton
+        </CardButton>
+        <CardButton
           variant="ghost"
           {...dead(busy)}
           className={DEAD}
           onClick={() => !busy && onCancel()}
         >
           {CATEGORY_COPY.cancel}
-        </SketchButton>
+        </CardButton>
       </div>
     </div>
   );
@@ -413,7 +413,7 @@ export function ImportError({ id, error }: { id: string; error: Refusal | null }
 }
 
 const FILE_INPUT =
-  'min-h-12 w-full min-w-0 text-lg text-soft file:mr-3 file:min-h-12 file:cursor-pointer file:rounded-[3px] file:border-[2.5px] file:border-ink file:bg-paper file:px-4 file:font-hand file:text-[22px] file:text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
+  'min-h-12 w-full min-w-0 text-lg text-soft file:mr-3 file:min-h-12 file:cursor-pointer file:rounded-stock file:border-0 file:bg-card file:px-4 file:shadow-[inset_0_0_0_1.5px_var(--color-edge),0_4px_0_0_var(--color-edge)] file:hover:brightness-[.97] file:font-hand file:text-[22px] file:text-ink focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen';
 
 /**
  * Export all, and import one category from a file. A file over 256 KB is refused before it is
@@ -472,14 +472,14 @@ export function TransferCard({ onImported }: { onImported: (category: AdminCateg
         {CATEGORY_COPY.transferHeading}
       </h3>
       <p className="text-base leading-snug text-soft">{CATEGORY_COPY.transferHint}</p>
-      <SketchButton
+      <CardButton
         variant="ghost"
         {...dead(exporting.busy)}
         className={`justify-self-start ${DEAD}`}
         onClick={exportAll}
       >
         {exporting.busy ? CATEGORY_COPY.exporting : CATEGORY_COPY.exportAll}
-      </SketchButton>
+      </CardButton>
       <ErrorLine id="admin-export-all-error" text={exporting.error?.text ?? null} />
       <Field
         ref={fileRef}
@@ -533,7 +533,7 @@ function ExportButton({ category }: { category: AdminCategory }) {
   const { busy, error, run } = useAction();
   return (
     <div className="grid justify-items-start gap-1">
-      <SketchButton
+      <CardButton
         variant="ghost"
         aria-label={CATEGORY_COPY.exportLabel(category.title)}
         {...dead(busy)}
@@ -541,7 +541,7 @@ function ExportButton({ category }: { category: AdminCategory }) {
         onClick={() => !busy && run(() => exportCategories(category.id), saveDownload)}
       >
         {busy ? CATEGORY_COPY.exporting : CATEGORY_COPY.export}
-      </SketchButton>
+      </CardButton>
       <ErrorLine id="admin-export-error" text={error?.text ?? null} />
     </div>
   );
@@ -574,9 +574,9 @@ function CategoryIndex({
       {error && (
         <div className="grid gap-2">
           <ErrorLine id="admin-categories-error" text={error.text} />
-          <SketchButton variant="ghost" onClick={load} className="justify-self-start">
+          <CardButton variant="ghost" onClick={load} className="justify-self-start">
             {CATEGORY_COPY.retry}
-          </SketchButton>
+          </CardButton>
         </div>
       )}
       {categories && <CategoryList categories={categories} onOpen={onOpen} />}
@@ -698,11 +698,11 @@ function SettingsForm({
           {saved && !changed ? CATEGORY_COPY.saved : ''}
         </p>
         <div className="flex flex-wrap gap-3">
-          <SketchButton type="submit" {...dead(!changed || save.busy)} className={DEAD}>
+          <CardButton type="submit" {...dead(!changed || save.busy)} className={DEAD}>
             {save.busy ? CATEGORY_COPY.saving : CATEGORY_COPY.save}
-          </SketchButton>
+          </CardButton>
           {/* Stays mounted while the question is open, so Cancel can hand focus back to it. */}
-          <SketchButton
+          <CardButton
             ref={deleteRef}
             variant="ghost"
             aria-expanded={confirming}
@@ -710,14 +710,14 @@ function SettingsForm({
             onClick={() => setConfirming(true)}
           >
             {CATEGORY_COPY.delete}
-          </SketchButton>
+          </CardButton>
         </div>
         {confirming && (
           <div
             id="admin-delete-confirm"
             role="group"
             aria-labelledby="admin-delete-question"
-            className="grid gap-3 border-t-2 border-dashed border-dot pt-3"
+            className="grid gap-3 border-t border-dot pt-3"
             onKeyDown={(event) => {
               if (event.key === 'Escape') closeConfirm();
             }}
@@ -727,7 +727,7 @@ function SettingsForm({
             </p>
             <ErrorLine id="admin-delete-error" text={remove.error?.text ?? null} />
             <div className="flex flex-wrap gap-3">
-              <SketchButton
+              <CardButton
                 variant="armed"
                 {...dead(remove.busy)}
                 className={DEAD}
@@ -735,10 +735,10 @@ function SettingsForm({
                 onClick={confirmDelete}
               >
                 {remove.busy ? CATEGORY_COPY.deleting : CATEGORY_COPY.confirm}
-              </SketchButton>
-              <SketchButton variant="ghost" autoFocus onClick={closeConfirm}>
+              </CardButton>
+              <CardButton variant="ghost" autoFocus onClick={closeConfirm}>
                 {CATEGORY_COPY.cancel}
-              </SketchButton>
+              </CardButton>
             </div>
           </div>
         )}
@@ -864,9 +864,9 @@ function AddWordForm({
           wordRef={wordRef}
         />
         <ErrorLine id={errorId} text={error?.text ?? null} />
-        <SketchButton type="submit" {...dead(!ready)} className={`justify-self-start ${DEAD}`}>
+        <CardButton type="submit" {...dead(!ready)} className={`justify-self-start ${DEAD}`}>
           {busy ? CATEGORY_COPY.saving : CATEGORY_COPY.add}
-        </SketchButton>
+        </CardButton>
       </form>
     </Card>
   );
@@ -959,9 +959,9 @@ function BulkForm({
         {result && result.errors.length > 0 && (
           <p className="text-base text-soft">{CATEGORY_COPY.bulkLeft}</p>
         )}
-        <SketchButton type="submit" {...dead(!ready)} className={`justify-self-start ${DEAD}`}>
+        <CardButton type="submit" {...dead(!ready)} className={`justify-self-start ${DEAD}`}>
           {busy ? CATEGORY_COPY.saving : CATEGORY_COPY.bulkAdd}
-        </SketchButton>
+        </CardButton>
       </form>
     </Card>
   );
@@ -984,7 +984,7 @@ export function WordRow({
   busy?: boolean;
 }) {
   return (
-    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b-2 border-dashed border-dot py-2">
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-dot py-2">
       <span className="min-w-0 flex-1 basis-48">
         <span className="text-[22px] leading-tight break-words">{word.word}</span>{' '}
         <Badge>{levelLabel(word.difficulty)}</Badge>
@@ -1049,7 +1049,7 @@ function WordEditRow({
   }
 
   return (
-    <li className="border-b-2 border-dashed border-dot py-3">
+    <li className="border-b border-dot py-3">
       <form
         ref={formRef}
         onSubmit={submit}
@@ -1073,12 +1073,12 @@ function WordEditRow({
         />
         <ErrorLine id={errorId} text={error?.text ?? null} />
         <div className="flex flex-wrap gap-3">
-          <SketchButton type="submit" {...dead(busy || text.trim() === '')} className={DEAD}>
+          <CardButton type="submit" {...dead(busy || text.trim() === '')} className={DEAD}>
             {busy ? CATEGORY_COPY.saving : CATEGORY_COPY.save}
-          </SketchButton>
-          <SketchButton variant="ghost" onClick={onCancel}>
+          </CardButton>
+          <CardButton variant="ghost" onClick={onCancel}>
             {CATEGORY_COPY.cancelEdit}
-          </SketchButton>
+          </CardButton>
         </div>
       </form>
     </li>
@@ -1248,9 +1248,9 @@ function CategoryPage({
       {!category && load.error && (
         <div className="grid gap-2">
           <ErrorLine id="admin-category-load-error" text={load.error.text} />
-          <SketchButton variant="ghost" onClick={fetchIt} className="justify-self-start">
+          <CardButton variant="ghost" onClick={fetchIt} className="justify-self-start">
             {CATEGORY_COPY.retry}
-          </SketchButton>
+          </CardButton>
         </div>
       )}
       {category && (

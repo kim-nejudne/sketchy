@@ -1,5 +1,5 @@
 // The other Sketchbook primitives (F56): markup only, since they are decoration; the look is
-// checked by the /dev/sketch playtest against the mockup.
+// checked against the mockup (the page was /dev/sketch until F97).
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Highlight } from './Highlight.js';

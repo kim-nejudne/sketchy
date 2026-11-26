@@ -10,8 +10,8 @@ const Admin = lazy(() => import('./pages/admin/Admin.js'));
 // Dev tool: fake players. `vite build` folds `import.meta.env.DEV` to false, so a production bundle
 // has neither this route nor the bots chunk.
 const DevBots = import.meta.env.DEV ? lazy(() => import('./pages/DevBots.js')) : null;
-// Dev tool: every Sketchbook primitive on one page (F56), to compare with the mockup.
-const DevSketch = import.meta.env.DEV ? lazy(() => import('./pages/DevSketch.js')) : null;
+// Dev tool: every Craft table primitive on one page (F56, F97), to compare with the mockup.
+const DevCraft = import.meta.env.DEV ? lazy(() => import('./pages/DevCraft.js')) : null;
 
 /** The route table, without a router, so tests can mount it in a MemoryRouter. */
 export function AppRoutes() {
@@ -45,12 +45,12 @@ export function AppRoutes() {
           }
         />
       )}
-      {DevSketch && (
+      {DevCraft && (
         <Route
-          path="/dev/sketch"
+          path="/dev/craft"
           element={
             <Suspense fallback={null}>
-              <DevSketch />
+              <DevCraft />
             </Suspense>
           }
         />

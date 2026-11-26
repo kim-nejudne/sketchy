@@ -264,16 +264,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F96 Craft Screen scoreboard and final
 
-- [ ] F97 Craft admin and dev pages
-  - Spec: Admin (Admin access, Category editor, Word generation, Generation spend); docs/design/CRAFT.md (Surfaces: Admin and dev pages)
-  - Depends: F86
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - `/admin` (`Admin.tsx`, `adminUi.tsx`, `Categories.tsx`, `Generate.tsx`) takes the tokens only: `paper` and `card`, card-stock inputs, `cardButtonClass`, `soft` secondary text, no grain, no torn edges and no new flourishes. Every admin test stays green, and `bundle.test.ts` still finds nothing of `/admin` in `/` or `/play`.
-    - `/dev/bots` and `DebugOverlay` take the tokens only.
-    - `/dev/sketch` becomes `/dev/craft` (`DevCraft.tsx`) and shows only the Craft primitives, with the route test updated.
-    - `grep -rE 'paper-dots|paper-ruled|sketch-border|wobbly|index-card|sketchButtonClass|_0_var\(--color-ink\)' client/src/pages` finds nothing.
-  - Tests: existing `Admin`, `Categories`, `Generate`, `adminApi`, `DevBots` and router tests green
+- [x] F97 Craft admin and dev pages
 
 - [ ] F98 Craft cleanup
   - Spec: UI by role and phase (Look and feel); Tech stack and architecture (Performance budget); docs/design/CRAFT.md (Rules)
@@ -294,6 +285,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 ## Backlog
 
+- Disabled pear card buttons (F97 ux review): `disabled:opacity-50` / `aria-disabled:opacity-50` leave the label at about 1.5:1, and on `/admin` that is the resting state of "Add category" and "Generate 40 words". Give a disabled primary `soft` text on 50% stock, or use about 70% opacity, in `cardButtonClass` and `DEAD` together.
 - Portrait final in game 2 (F96 playtest, layout unchanged since F66): at 768×1024 the podium, the 4th-and-later lines, the Tonight strip and the awards leave the gallery a single ~8 vmin card. Let the portrait final drop the rest line to one row or move the awards beside the gallery when Tonight shows.
 - Guesser line rhythm (F90, DECISIONS 116 (6)): the tries sit 7–15 px above the lined sheet's rules because the blocks above them aren't multiples of 34 px. Snap the clock row, blanks, chip, field and toast to the 34 px grid (or offset the rules to the tries' list) if it can be done without losing room at 360×560.
 - Drawer bar at 360 px with the 👑 Host pill and a category chip: the word truncates to 3 letters ("man…") while the chip keeps "Everyd…" and the count reads "0 of 2 got …" (F89 playtest; layout unchanged since F79). Let the chip go down to its emoji first (e.g. `basis-[2.4em]` or hide its title under 380 px).
