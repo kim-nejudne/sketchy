@@ -8,8 +8,8 @@ import { CardButton } from '../components/craft/CardButton.js';
 import { KraftTape } from '../components/craft/KraftTape.js';
 import { Sheet } from '../components/craft/Sheet.js';
 import { Sticker } from '../components/craft/Sticker.js';
-import { Blanks } from '../components/sketch/Blanks.js';
-import { CountdownRing } from '../components/sketch/CountdownRing.js';
+import { Blanks } from '../components/craft/Blanks.js';
+import { CountdownRing } from '../components/craft/CountdownRing.js';
 import { Tagline } from './Landing.js';
 
 export default function DevCraft() {

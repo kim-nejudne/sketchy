@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { DebugReadout } from '../../components/screen/DebugOverlay.js';
 import { AdminBody, AdminFrame } from './Admin.js';
 import { Card, ErrorLine, Field } from './adminUi.js';
+import { anyOf, SKETCH_BUTTON, SKETCH_BUTTON_CLASS, SPIRAL_RINGS } from '../../retiredSketch.js';
 
 // Built from pieces, so the F97 `grep` over client/src/pages finds no match in this file.
 const SKETCH_LOOK = new RegExp(
@@ -17,7 +18,6 @@ const SKETCH_LOOK = new RegExp(
     'index-' + 'card',
   ].join('|'),
 );
-const SKETCH_BUTTON = 'sketch' + 'ButtonClass';
 const INK_SHADOW = new RegExp('_0_var' + '\\(--color-ink\\)');
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
@@ -89,8 +89,10 @@ describe('the restyled admin and dev files', () => {
     for (const file of FILES) {
       const src = read(file);
       expect(src, file).not.toMatch(SKETCH_LOOK);
-      expect(src, file).not.toContain(SKETCH_BUTTON);
-      expect(src, file).not.toMatch(/SpiralRings|SketchButton|\bStamp\b|sketch\/Tape/);
+      expect(src, file).not.toContain(SKETCH_BUTTON_CLASS);
+      expect(src, file).not.toMatch(
+        anyOf(SPIRAL_RINGS, SKETCH_BUTTON, '\\bStamp\\b', 'sketch\\/Tape'),
+      );
       expect(src, file).not.toMatch(INK_SHADOW);
       expect(src, file).not.toContain('border-ink');
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);

@@ -3,9 +3,10 @@
 // the join and start behaviour is the same code as before.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { InkReplay } from '../components/sketch/InkReplay.js';
+import { InkReplay } from '../components/craft/InkReplay.js';
 import { MemoryRouter } from '../lib/router.js';
 import { cleanCode, CodeCells, Landing, Tagline } from './Landing.js';
+import { anyOf, INK_SHADOW } from '../retiredSketch.js';
 
 // Built from pieces, so the F97 `grep` over client/src/pages finds no match in this file.
 const SKETCH_LOOK = new RegExp(
@@ -70,7 +71,7 @@ describe('the landing page (F87)', () => {
     }
     expect(cards[0]).toContain('var(--color-card)]');
     expect(cards[1]).toContain('color-mix(in_srgb,var(--color-hl)_22%,var(--color-card))');
-    expect(html).not.toMatch(/_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(anyOf(INK_SHADOW));
     expect(html).not.toMatch(SKETCH_LOOK);
   });
 

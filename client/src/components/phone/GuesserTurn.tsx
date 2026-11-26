@@ -12,10 +12,10 @@ import { formatClock, hintLetters } from '../../lib/screen.js';
 import { useCountdown } from '../../lib/useCountdown.js';
 import { Avatar } from '../Avatar.js';
 import { Sticker } from '../craft/Sticker.js';
-import { Blanks } from '../sketch/Blanks.js';
-import { CategoryChip } from '../sketch/CategoryChip.js';
-import { CountdownRing } from '../sketch/CountdownRing.js';
-import { Highlight } from '../sketch/Highlight.js';
+import { Blanks } from '../craft/Blanks.js';
+import { CategoryChip } from '../craft/CategoryChip.js';
+import { CountdownRing } from '../craft/CountdownRing.js';
+import { Highlight } from '../craft/Highlight.js';
 import { copyAround, NameInColour } from './NameInColour.js';
 
 interface Props {

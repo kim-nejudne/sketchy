@@ -14,6 +14,17 @@ import { DrawToolbar } from './DrawToolbar.js';
 import { HostDrawer } from './HostDrawer.js';
 import { TORN_ROW_PX } from '../craft/Sheet.js';
 import { WordChoice } from './WordChoice.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const noop = () => {};
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -115,7 +126,7 @@ describe('choosing (craft-choosing)', () => {
     const cards = html.match(/<button[^>]*class="word-card [^"]*"/g) ?? [];
     expect(cards).toHaveLength(3);
     for (const card of cards) {
-      expect(card).not.toMatch(/border-ink|_0_var\(--color-ink\)/);
+      expect(card).not.toMatch(anyOf('border-ink', INK_SHADOW));
       // It presses like a card button: the edge flattens, and it moves only under motion-safe.
       expect(card).toContain('active:[--stock-e:1px]');
       expect(card).toContain('motion-safe:active:translate-y-[3px]');
@@ -214,7 +225,7 @@ describe('drawing (craft-drawing, -close, -gotit)', () => {
   it('makes the pad the canvas card: a 10 px radius, a 1 px dot line and the card shadow, no tape', () => {
     const src = read('./DrawPad.tsx');
     expect(src).toContain('rounded-[10px] bg-canvas shadow-card ring-1 ring-dot');
-    expect(src).not.toMatch(/_0_var\(--color-ink\)|border-ink/);
+    expect(src).not.toMatch(anyOf(INK_SHADOW, 'border-ink'));
     expect(drawing(47_000)).not.toContain('data-tape');
   });
 
@@ -259,7 +270,7 @@ describe('the toolbar', () => {
       ),
     ).toHaveLength(8);
     expect(html.match(/outline-3 outline-offset-\[3px\] outline-pen/g)).toHaveLength(1);
-    expect(html).not.toMatch(/wobbly|border-ink/);
+    expect(html).not.toMatch(anyOf(WOBBLY, 'border-ink'));
   });
 
   it('gives every swatch a visible keyboard focus, outside the active one’s pen ring', () => {
@@ -331,7 +342,18 @@ describe('tokens', () => {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{6}\b|white\/\d|text-white|bg-white/);
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketchButtonClass|_0_var\(--color-ink\)/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          'sketch\\/Tape',
+          'sketch\\/Stamp',
+          SKETCH_BUTTON_CLASS,
+          INK_SHADOW,
+        ),
       );
     }
   });

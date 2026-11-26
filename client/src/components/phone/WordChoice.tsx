@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Ack, ChoiceIndex, ChoiceView, PlayerView } from '../../../../shared/types.js';
 import type { CopyKey, Translate } from '../../lib/copy.js';
 import { useCountdown } from '../../lib/useCountdown.js';
-import { CountdownRing } from '../sketch/CountdownRing.js';
+import { CountdownRing } from '../craft/CountdownRing.js';
 import { KraftTape } from '../craft/KraftTape.js';
 
 interface Props {

@@ -11,6 +11,18 @@ import { ConnectionDot } from './ConnectionDot.js';
 import { ChangeAvatarDialog } from './ChangeAvatar.js';
 import { LeaveButton } from './LeaveButton.js';
 import { PhoneLobby } from './PhoneLobby.js';
+import {
+  anyOf,
+  SKETCH_BUTTON,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const noop = () => {};
 const socket = {} as GameSocket;
@@ -73,7 +85,7 @@ describe('the guest lobby (F88)', () => {
     expect(html).toMatch(/<h1 class="[^"]*text-\[30px\][^"]*">You’re in, Jun!<\/h1>/);
     const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'));
     expect(header).toMatch(/aria-label="Change avatar" class="relative shrink-0 rounded-full /);
-    expect(header).not.toContain('wobbly');
+    expect(header).not.toContain(WOBBLY);
   });
 
   it('puts the pencil on a small disc of grained card, not a hand-drawn ring', () => {
@@ -158,7 +170,7 @@ describe('the host lobby (F88)', () => {
     expect(html).toMatch(
       /<button[^>]*class="card-stock [^"]*card-stock-primary[^"]*w-full[^"]*">Start/,
     );
-    expect(html).not.toMatch(/sketch-border[^"]*">Start/);
+    expect(html).not.toMatch(new RegExp(SKETCH_BORDER + '[^"]*">Start'));
     expect(html.indexOf('Start game')).toBeGreaterThan(html.indexOf('</ul>'));
     expect(html).toMatch(
       /Classic · 60 s · 2 rounds · \d+ categor(?:y|ies)<\/span><span[^>]*><span aria-hidden="true">·<\/span><button[^>]*underline[^>]*>Change</,
@@ -190,7 +202,7 @@ describe('the Change avatar dialog (F88)', () => {
   it('is a grained sheet torn along its top', () => {
     expect(html).toMatch(/role="dialog"[^>]*><div data-sheet="grain"/);
     expect(html).toContain('torn-top');
-    expect(html).not.toContain('paper-dots');
+    expect(html).not.toContain(PAPER_DOTS);
   });
 
   it('closes with a card button and offers the avatars as discs', () => {
@@ -228,7 +240,9 @@ describe('the phone shell (F88)', () => {
   });
 
   it('drops the rings and the hard-shadowed toasts', () => {
-    expect(play).not.toMatch(/SpiralRings|RINGS_ROW_PX|sketch-border|paper-dots|paper-ruled/);
+    expect(play).not.toMatch(
+      anyOf(SPIRAL_RINGS, 'RINGS_ROW_PX', SKETCH_BORDER, PAPER_DOTS, PAPER_RULED),
+    );
     expect(play).toContain('shadow-card');
   });
 
@@ -249,7 +263,7 @@ describe('the phone shell (F88)', () => {
     const src = read('./DrawerTurn.tsx');
     const cover = src.slice(src.indexOf('export function TurnUpright'));
     expect(cover).toContain('paper-grain absolute inset-0');
-    expect(cover).not.toContain('paper-dots');
+    expect(cover).not.toContain(PAPER_DOTS);
   });
 
   it('shows Leave as an underlined word until it is tapped, then as armed card stock', () => {
@@ -279,7 +293,17 @@ describe('the phone shell (F88)', () => {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{6}\b|white\/\d|text-white|bg-white/);
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketchButtonClass|SketchButton|_0_var\(--color-ink\)/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          SKETCH_BUTTON_CLASS,
+          SKETCH_BUTTON,
+          INK_SHADOW,
+        ),
       );
     }
   });

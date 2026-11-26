@@ -13,6 +13,17 @@ import { CustomWordsPanel } from '../CustomWords.js';
 import { ControlBar, ShortcutsHelp } from './HostControls.js';
 import { PlayersDialog } from './PlayersDialog.js';
 import { SettingsPanel } from './ScreenSettings.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const noop = () => {};
 const socket = {} as GameSocket;
@@ -81,8 +92,18 @@ const player = (pid: string, name: string, crown = false): PlayerChipView => ({
   rank: null,
 });
 
-const NO_SKETCHBOOK =
-  /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketchButtonClass|_0_var\(--color-ink\)/;
+const NO_SKETCHBOOK = anyOf(
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  WOBBLY,
+  INDEX_CARD,
+  SPIRAL_RINGS,
+  'sketch\\/Tape',
+  'sketch\\/Stamp',
+  SKETCH_BUTTON_CLASS,
+  INK_SHADOW,
+);
 
 describe('the control bar (F93)', () => {
   it('is a level strip of card stock along the bottom edge with the buttons on it', () => {

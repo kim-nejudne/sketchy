@@ -9,7 +9,7 @@ import { formatClock } from '../../lib/screen.js';
 import { DEFAULT_TOOL } from '../../lib/tools.js';
 import { useCountdown } from '../../lib/useCountdown.js';
 import { useDrawLock } from '../../lib/useDrawLock.js';
-import { CategoryChip } from '../sketch/CategoryChip.js';
+import { CategoryChip } from '../craft/CategoryChip.js';
 import { DrawPad, type PadControls } from './DrawPad.js';
 import { DrawToolbar } from './DrawToolbar.js';
 import { NameInColour } from './NameInColour.js';

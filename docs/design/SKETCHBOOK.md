@@ -1,3 +1,5 @@
+> **Superseded by [`CRAFT.md`](CRAFT.md) for the look (M15, F86–F98).** This file still holds the layouts (the drawer bar, the toolbar rows, the spread, the tabs, the portrait top bar).
+
 # Sketchbook look (M12)
 
 The build reference for F56–F67. Sketchy is restyled as a shared sketchbook left open on the coffee table: dot-grid pages, masking tape, a blue ballpoint, a yellow highlighter and red-pen corrections. **Light only.** A dark sketchbook is in the Backlog.

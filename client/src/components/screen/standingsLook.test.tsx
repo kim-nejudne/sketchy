@@ -14,6 +14,18 @@ import type { ScreenGallery as GalleryStore } from '../../lib/gallery.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { sheetWidth } from './ScreenGallery.js';
 import { ScreenStandings, previousPlaces } from './ScreenStandings.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SKETCH_HEX,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
 
@@ -349,7 +361,7 @@ describe('the final spread (F96)', () => {
     for (const [, cls] of notes) {
       expect(cls).toContain('[background:var(--paper-grain),var(--color-sticky)]');
       expect(cls).toContain('rounded-[4px_4px_14px_4px]');
-      expect(cls).not.toMatch(/border-l|_0_var\(--color-ink\)/);
+      expect(cls).not.toMatch(anyOf('border-l', INK_SHADOW));
     }
     expect(notes[0]![2]).toContain(
       'box-shadow:calc(-1 * max(5px, 0.8vmin)) 0 0 0 #B5321A, var(--shadow-card)',
@@ -385,7 +397,7 @@ describe('the final spread (F96)', () => {
     expect(card).toMatch(
       /<button[^>]*class="[^"]*rounded-lg bg-canvas[^"]*shadow-card ring-1 ring-dot/,
     );
-    expect(card).not.toMatch(/border-ink|_0_var\(--color-ink\)/);
+    expect(card).not.toMatch(anyOf('border-ink', INK_SHADOW));
     expect(card).toMatch(/data-tape="top" class="kraft-tape/);
     expect(html).toContain('grid-template-rows:repeat(2, minmax(0, 1fr))');
     expect(html).toContain(`grid-auto-columns:${sheetWidth(2)}`);
@@ -404,7 +416,7 @@ describe('the final spread (F96)', () => {
       expect(cls).toContain('card-stock');
       expect(cls).toContain('size-[max(6vmin,44px)]');
       expect(cls).toContain('focus-visible:outline-pen');
-      expect(cls).not.toMatch(/sketch-border|_0_var\(--color-ink\)/);
+      expect(cls).not.toMatch(anyOf(SKETCH_BORDER, INK_SHADOW));
     }
   });
 
@@ -428,7 +440,7 @@ describe('the final spread (F96)', () => {
     );
     expect(html).toMatch(/data-final-action="backToLobby"[^>]*card-stock [^>]*>Back to lobby</);
     expect(html).not.toMatch(/data-final-action="backToLobby"[^>]*card-stock-primary/);
-    expect(html).not.toContain('sketch-border');
+    expect(html).not.toContain(SKETCH_BORDER);
     expect(render(final(), 'landscape', true)).not.toContain('data-final-action');
     expect(render(final({ ...host, rematchInMs: 2000 }), 'landscape', true)).not.toContain(
       'data-final-action',
@@ -462,7 +474,7 @@ describe('the final spread (F96)', () => {
     expect(cls).toContain('rounded-card');
     expect(cls).toContain('[background:var(--paper-grain),var(--color-card)]');
     expect(cls).toContain('shadow-card ring-1 ring-dot');
-    expect(cls).not.toMatch(/border-ink|bg-paper|_0_var\(--color-ink\)/);
+    expect(cls).not.toMatch(anyOf('border-ink', 'bg-paper', INK_SHADOW));
     expect(html).toMatch(/id="tonight-title" class="[^"]*border-margin/);
     expect(html).toContain('Tonight · 2 games');
   });
@@ -473,10 +485,20 @@ describe('the restyled standings files', () => {
     for (const file of ['./ScreenStandings.tsx', './ScreenAwards.tsx', './ScreenGallery.tsx']) {
       const src = read(file);
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketchButtonClass|\bStamp\b|sketch\/Tape/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          SKETCH_BUTTON_CLASS,
+          '\\bStamp\\b',
+          'sketch\\/Tape',
+        ),
       );
-      expect(src, file).not.toMatch(/_0_var\(--color-ink\)/);
-      expect(src, file).not.toMatch(/#F8F8F3|#26282E|#2846C8|#FFE14D|#D2372C|#DCDFE6|#6F737C/i);
+      expect(src, file).not.toMatch(anyOf(INK_SHADOW));
+      expect(src, file).not.toMatch(SKETCH_HEX);
     }
   });
 

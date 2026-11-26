@@ -13,6 +13,17 @@ import { RematchOverlay } from '../RematchOverlay.js';
 import { cardButtonClass } from '../craft/CardButton.js';
 import { DrawerSheet } from './HostDrawer.js';
 import { PhoneStandings } from './PhoneStandings.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const socket = {} as GameSocket;
 const noop = () => {};
@@ -265,7 +276,7 @@ describe('the Host sheet', () => {
     expect(html).toContain('torn-top');
     // The dialog scrolls inside the sheet, so the paper stays behind it.
     expect(html).toMatch(/role="dialog"[^>]*class="flex min-h-0 [^"]*overflow-y-auto/);
-    expect(html).not.toMatch(/paper-dots|border-ink|_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(anyOf(PAPER_DOTS, 'border-ink', INK_SHADOW));
     // Player colours come inline; no class paints it dark.
     expect(html).not.toMatch(/class="[^"]*(bg-black|#[0-9A-Fa-f]{6}|white\/\d)/);
   });
@@ -392,9 +403,19 @@ describe('the files F91 restyled', () => {
         /#[0-9A-Fa-f]{3,8}\b|white\/\d|text-white|bg-white|bg-black|legacy-/,
       );
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|\bTape\b|\bStamp\b|sketchButtonClass/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          '\\bTape\\b',
+          '\\bStamp\\b',
+          SKETCH_BUTTON_CLASS,
+        ),
       );
-      expect(src, file).not.toMatch(/_0_var\(--color-ink\)/);
+      expect(src, file).not.toMatch(anyOf(INK_SHADOW));
     }
   });
 });

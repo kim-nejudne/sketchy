@@ -9,6 +9,7 @@ import { GuesserTurn } from './GuesserTurn.js';
 import { JoinForm, TakeOverPrompt } from './JoinForm.js';
 import { PhoneStandings } from './PhoneStandings.js';
 import { WordChoice } from './WordChoice.js';
+import { anyOf, INK_SHADOW, SKETCH_BORDER, WOBBLY } from '../../retiredSketch.js';
 
 // The countdowns read `performance.now()` against `receivedAt`; freeze it at 0 so `receivedAt={0}`
 // means "this state just arrived", however long the worker took to start.
@@ -612,7 +613,7 @@ describe('the join form’s avatar grid (F53)', () => {
     // `outline-none` and `outline-hidden` set the outline style to none, hiding the ring (F87 ux review).
     expect(input).not.toMatch(/outline-(none|hidden)/);
     expect(html).toMatch(/<button type="submit" data-variant="primary" class="card-stock /);
-    expect(html).not.toMatch(/sketch-border|wobbly|_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(anyOf(SKETCH_BORDER, WOBBLY, INK_SHADOW));
   });
 
   it('draws each avatar as a disc of at least 44 px, the picked one pear in an ink ring', () => {

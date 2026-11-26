@@ -7,8 +7,8 @@ import { loadCategoryPick } from '../lib/settings.js';
 import { CardButton } from '../components/craft/CardButton.js';
 import { KraftTape } from '../components/craft/KraftTape.js';
 import { DESK, Sheet, TORN_ROW_PX } from '../components/craft/Sheet.js';
-import { Highlight } from '../components/sketch/Highlight.js';
-import { InkReplay } from '../components/sketch/InkReplay.js';
+import { Highlight } from '../components/craft/Highlight.js';
+import { InkReplay } from '../components/craft/InkReplay.js';
 
 /** Room codes use these letters (no I, L or O); the server checks the code itself. */
 const CODE_LETTERS = /[^ABCDEFGHJKMNPQRSTUVWXYZ]/g;

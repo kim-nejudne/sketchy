@@ -11,6 +11,17 @@ import type { OwnGuess } from '../../lib/phone.js';
 import { Sticker } from '../craft/Sticker.js';
 import { GuesserTurn } from './GuesserTurn.js';
 import { NameInColour } from './NameInColour.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
 const WORD = 'qzsecret';
@@ -151,7 +162,7 @@ describe('the guesser page (F60, F90)', () => {
     expect(send).toMatch(
       /focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen/,
     );
-    expect(send).not.toContain('wobbly');
+    expect(send).not.toContain(WOBBLY);
     expect(render(view('DRAWING'))).toMatch(/aria-label="Send"[^>]*><svg [^>]*aria-hidden="true"/);
   });
 
@@ -222,7 +233,7 @@ describe('got it (F60, F90)', () => {
       expect(b).toMatch(
         /focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen/,
       );
-      expect(b).not.toMatch(/wobbly|border-ink|_0_var\(--color-ink\)/);
+      expect(b).not.toMatch(anyOf(WOBBLY, 'border-ink', INK_SHADOW));
       // None sent yet: none pear, none resting.
       expect(b).not.toMatch(/card-stock-primary|opacity-50/);
     }
@@ -269,9 +280,19 @@ describe('the restyled files (F90)', () => {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b|white\/\d|text-white|bg-white/);
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|\bTape\b|\bStamp\b|sketchButtonClass/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          '\\bTape\\b',
+          '\\bStamp\\b',
+          SKETCH_BUTTON_CLASS,
+        ),
       );
-      expect(src, file).not.toMatch(/_0_var\(--color-ink\)/);
+      expect(src, file).not.toMatch(anyOf(INK_SHADOW));
     }
   });
 

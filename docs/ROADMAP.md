@@ -266,18 +266,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F97 Craft admin and dev pages
 
-- [ ] F98 Craft cleanup
-  - Spec: UI by role and phase (Look and feel); Tech stack and architecture (Performance budget); docs/design/CRAFT.md (Rules)
-  - Depends: F91, F93, F95, F96, F97
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The dead sketchbook primitives are gone: `Paper`, `SpiralRings`, `Tape`, `Stamp`, `SketchButton` and `sheet.ts` from `components/sketch/`, and the `paper-dots`, `paper-ruled`, `index-card`, `sketch-border` and `wobbly` utilities and the `ring` token from `index.css`. `Blanks`, `CountdownRing`, `CategoryChip`, `Highlight` and `InkReplay` move to `components/craft/` with their tests, and `components/sketch/` no longer exists.
-    - `grep -rE '#F8F8F3|#26282E|#2846C8|#FFE14D|#D2372C|#DCDFE6|#6F737C|paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketchButtonClass|_0_var\(--color-ink\)|color-ring' client/src` finds nothing.
-    - `BUDGET.playerCssAndFonts` is set to the measured CSS+fonts plus about 5 KB, never above 59 KB, and `npm run size` passes. The numbers go in PROGRESS and DECISIONS.
-    - `.claude/rules/client.md`, the `mobile-ux-reviewer` agent, CLAUDE.md and the README describe the Craft table look and point to `docs/design/CRAFT.md`. `SKETCHBOOK.md` and `sketchbook.html` get a first line saying they are superseded by CRAFT.md for the look and still hold the layouts.
-    - A full-game `/playtest` covers the Screen in landscape and portrait with 3 phones, through every phase including a rematch, with screenshots under `.playtest/F98/` next to the mockup's.
-    - Kim checks are queued in PROGRESS: the TV from 5 m in a lit and a dim room (kraft and cream, the cream canvas, torn edges not distracting), drawing on a budget Android with the grain and masks on screen (the pad stays smooth), iPhone Safari (torn edges, tape and stickers render), the yellow, orange and green ink on the cream canvas from the sofa, and a phone outdoors in daylight.
-  - Tests: full suite green
+- [x] F98 Craft cleanup
 
 ## Bugs
 

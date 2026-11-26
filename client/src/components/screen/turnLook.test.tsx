@@ -13,8 +13,19 @@ import { createScreenInk } from '../../lib/ink.js';
 import { NO_FX, type ScreenFxState } from '../../lib/screenFx.js';
 import { PORTRAIT_CHIP_HEIGHT, ScreenTurn } from './ScreenTurn.js';
 import { PausedOverlay } from '../PausedOverlay.js';
-import { blanksFontSize } from '../sketch/Blanks.js';
+import { blanksFontSize } from '../craft/Blanks.js';
 import { placeTabBubble } from './TurnFx.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
 
@@ -247,7 +258,7 @@ describe('the right page while drawing', () => {
     expect(note).toContain('[background:var(--paper-grain),var(--color-sticky)]');
     expect(note).toContain('shadow-card');
     expect(note).toContain('text-ink');
-    expect(note).not.toMatch(/sketch-border|_0_var/);
+    expect(note).not.toMatch(anyOf(SKETCH_BORDER, '_0_var'));
   });
 
   it('never has the word, even when the guesser has it right', () => {
@@ -351,13 +362,24 @@ describe('the restyled turn files', () => {
       './TurnFx.tsx',
       './PlayerChip.tsx',
       './ScreenDesk.tsx',
-      '../sketch/CategoryChip.tsx',
+      '../craft/CategoryChip.tsx',
     ]) {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);
       expect(src, file).not.toMatch(/white\/\d|text-white|bg-black|font-display|font-bold|legacy-/);
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketchButtonClass|_0_var\(--color-ink\)/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          'sketch\\/Tape',
+          'sketch\\/Stamp',
+          SKETCH_BUTTON_CLASS,
+          INK_SHADOW,
+        ),
       );
     }
     // No phase sits on the dark page any more: the standings left it in F66.

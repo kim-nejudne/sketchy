@@ -5,7 +5,7 @@ import type { ScreenView, TurnEndReason, TurnView } from '../../../../shared/typ
 import { t } from '../../lib/copy.js';
 import { NO_FX, type ScreenFxState } from '../../lib/screenFx.js';
 import { createScreenInk } from '../../lib/ink.js';
-import { Blanks } from '../sketch/Blanks.js';
+import { Blanks } from '../craft/Blanks.js';
 import { blanksLabel, RevealPanel, ScreenTurn } from './ScreenTurn.js';
 
 // The turn sits in the notebook (F64), whose code strip reads the address from `window`.

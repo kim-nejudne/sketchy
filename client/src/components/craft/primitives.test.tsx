@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { Avatar } from '../Avatar.js';
 import { CardButton, cardButtonClass } from './CardButton.js';
+import { Highlight } from './Highlight.js';
 import { KraftTape } from './KraftTape.js';
 import { Sheet, TORN_ROW_PX } from './Sheet.js';
 import { Sticker } from './Sticker.js';
@@ -64,7 +65,7 @@ describe('CardButton', () => {
     expect(html).toContain('card-stock-primary');
     expect(html).toContain('min-h-12 min-w-12 text-[22px]');
     expect(html).toContain('focus-visible:outline-pen');
-    expect(html).not.toContain('sketch-border');
+    expect(html).not.toContain('sketch-' + 'border');
     expect(html).not.toMatch(/_0_var\(--color-ink\)/);
   });
 
@@ -175,7 +176,7 @@ describe('the Craft theme', () => {
     expect(css).toContain('--radius-input: 14px;');
   });
 
-  it('adds the new colours and keeps `ring` until F98', () => {
+  it('adds the new colours', () => {
     for (const [name, hex] of Object.entries({
       card: '#fcfaf4',
       sugar: '#c6dfef',
@@ -190,9 +191,22 @@ describe('the Craft theme', () => {
       pen: '#13619d',
       hl: '#f0d777',
       red: '#b63c2e',
-      ring: '#6f737c',
     })) {
       expect(css).toContain(`--color-${name}: ${hex};`);
+    }
+  });
+
+  // Built from pieces so a `grep` for the retired names doesn't find this file.
+  it('retires the sketchbook: no spiral-wire colour, dot or ruled pattern, index card, hand-drawn border or uneven circle (F98)', () => {
+    expect(css).not.toContain('--color-' + 'ring');
+    for (const name of [
+      'paper-' + 'dots',
+      'paper-' + 'ruled',
+      'index-' + 'card',
+      'sketch-' + 'border',
+      'wob' + 'bly',
+    ]) {
+      expect(css).not.toContain(`@utility ${name} `);
     }
   });
 
@@ -201,6 +215,12 @@ describe('the Craft theme', () => {
     for (const name of ['pop', 'bubble', 'float', 'move', 'grow', 'rise']) {
       expect(css).toContain(`@keyframes ${name} {`);
     }
+  });
+
+  it('Highlight keeps its words as plain text in the pear band', () => {
+    expect(renderToStaticMarkup(<Highlight>Laugh.</Highlight>)).toBe(
+      '<span class="highlight">Laugh.</span>',
+    );
   });
 
   it('lays the pear band behind the x-height, tilted −1°', () => {

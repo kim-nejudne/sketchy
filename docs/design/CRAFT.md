@@ -36,7 +36,7 @@ Define these in `client/src/index.css` under `@theme` (F86) and use them as Tail
 | `amber` | `#DFB67B` | 80% 0.09 76 | the "Jun is close!" band on the drawer phone |
 | `tape` | `rgb(196 156 113 / 0.92)` | 72% 0.075 68 | kraft gummed tape |
 | `tape-edge` | `rgb(169 123 83 / 0.7)` | 62% 0.08 62 | (kept for the tape's torn ends if a surface needs a line) |
-| `ring` | `#6F737C` | | **retired by F98**: the spiral wire |
+| `ring` | `#6F737C` | | **retired** (F98, gone from `index.css`): the spiral wire |
 
 Also under `@theme`:
 

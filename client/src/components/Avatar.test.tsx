@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { PlayerChipView } from '../../../shared/types.js';
 import { Avatar } from './Avatar.js';
 import { IndexTab } from './screen/PlayerChip.js';
+import { WOBBLY } from '../retiredSketch.js';
 
 const chip: PlayerChipView = {
   pid: 'mika',
@@ -26,7 +27,7 @@ describe('the avatar', () => {
     expect(html).toContain('>🐙</span>');
     expect(html).toContain('rounded-full');
     expect(html).toContain('[background:var(--paper-grain),var(--color-card)]');
-    expect(html).not.toContain('wobbly');
+    expect(html).not.toContain(WOBBLY);
     expect(html).toContain(
       'box-shadow:inset 0 0 0 calc(2px + 2em * 0.015) #C2410C, var(--shadow-card)',
     );

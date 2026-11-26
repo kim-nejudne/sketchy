@@ -13,6 +13,17 @@ import { RejoinedToast } from './RejoinedToast.js';
 import { ScreenDesk } from './ScreenDesk.js';
 import { ScreenLobby } from './ScreenLobby.js';
 import { StartOverlay } from './StartOverlay.js';
+import {
+  anyOf,
+  INDEX_CARD,
+  INK_SHADOW,
+  PAPER_DOTS,
+  PAPER_RULED,
+  SKETCH_BORDER,
+  SKETCH_BUTTON_CLASS,
+  SPIRAL_RINGS,
+  WOBBLY,
+} from '../../retiredSketch.js';
 
 const pointer = vi.hoisted(() => ({ coarse: false }));
 vi.mock('../../lib/usePointerCoarse.js', () => ({ usePointerCoarse: () => pointer.coarse }));
@@ -89,7 +100,7 @@ describe('the sheets on the desk', () => {
     expect(html.match(/data-sheet="grain"/g)).toHaveLength(2);
     expect(html.match(/paper-shadow/g)).toHaveLength(2);
     expect(html.match(/torn-top/g)).toHaveLength(4);
-    expect(html).not.toMatch(/border-ink|_0_var\(--color-ink\)|paper-dots|data-rings/);
+    expect(html).not.toMatch(anyOf('border-ink', INK_SHADOW, PAPER_DOTS, 'data-rings'));
   });
 
   it('is a spread in landscape: left sheet, the sugar mat down the gap, right sheet', () => {
@@ -175,7 +186,7 @@ describe('the card tags', () => {
     expect(html).toContain('rounded-[1.9vmin] [background:var(--paper-grain),var(--color-card)]');
     expect(html).toContain(`box-shadow:-1.1vmin 0 0 0 ${PLAYER_COLORS[1]}, var(--shadow-card)`);
     expect(html).toMatch(/data-tab="p1" class="[^"]*pl-\[1\.1vmin\]"/);
-    expect(html).not.toMatch(/border-ink|bg-paper|border-l-|_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(anyOf('border-ink', 'bg-paper', 'border-l-', INK_SHADOW));
   });
 
   it('write names at 3.6 vmin or more in landscape (≥ 3.5 vh on a TV)', () => {
@@ -292,7 +303,7 @@ describe('the lobby spread', () => {
     expect(html).toMatch(/class="card-stock [^"]*card-stock-primary text-ink[^"]*">Start game/);
     for (const label of ['Settings', 'Add your own words'])
       expect(html).toMatch(new RegExp(`class="card-stock [^"]*min-h-11![^"]*"[^>]*>[^<]*${label}`));
-    expect(html).not.toMatch(/sketch-border|_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(anyOf(SKETCH_BORDER, INK_SHADOW));
   });
 
   it('shows the waiting line without the token, and no buttons at all', () => {
@@ -338,7 +349,7 @@ describe('the Tap to start veil and "Jun is back"', () => {
     expect(html).toMatch(
       /\[background:var\(--paper-grain\),var\(--color-sticky\)\][^"]*text-ink shadow-card/,
     );
-    expect(html).not.toMatch(/sketch-border|_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(anyOf(SKETCH_BORDER, INK_SHADOW));
   });
 });
 
@@ -356,7 +367,19 @@ describe('the restyled files', () => {
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);
       expect(src, file).not.toMatch(/white\/\d|text-white|bg-white|font-display/);
       expect(src, file).not.toMatch(
-        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketch\/Highlight|sketchButtonClass|_0_var\(--color-ink\)/,
+        anyOf(
+          PAPER_DOTS,
+          PAPER_RULED,
+          SKETCH_BORDER,
+          WOBBLY,
+          INDEX_CARD,
+          SPIRAL_RINGS,
+          'sketch\\/Tape',
+          'sketch\\/Stamp',
+          'sketch\\/Highlight',
+          SKETCH_BUTTON_CLASS,
+          INK_SHADOW,
+        ),
       );
     }
   });

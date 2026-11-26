@@ -4,7 +4,7 @@ Live at [sketchy.kimnejudne.dev](https://sketchy.kimnejudne.dev/). The case stud
 
 A party drawing game for game nights. One **Screen** (a laptop on a TV, a tablet or a spare phone) shows the live drawing. The **drawer** draws a secret word on their phone, and everyone else types guesses on theirs. Faster correct guesses score more, corrected for each phone's network latency.
 
-One Node process runs Express and Socket.IO (the main namespace and `/ink`, for the drawing) and serves the built React client. Rooms live in memory. The word **categories** live in one JSON file on a data volume, and whoever runs the server edits them in a password-protected admin at `/admin`. The admin can also draft new categories with the Claude API, under a monthly spend cap. There are no player accounts, no database server and no analytics. The spec is `docs/spec.md`, and every decision it left open is in `docs/DECISIONS.md`.
+One Node process runs Express and Socket.IO (the main namespace and `/ink`, for the drawing) and serves the built React client. Rooms live in memory. The word **categories** live in one JSON file on a data volume, and whoever runs the server edits them in a password-protected admin at `/admin`. The admin can also draft new categories with the Claude API, under a monthly spend cap. There are no player accounts, no database server and no analytics. The look is a quiet craft table, cream sheets torn from a pad on kraft paper with card-stock controls; `docs/design/CRAFT.md` and its mockup `craft.html` are the reference. The spec is `docs/spec.md`, and every decision it left open is in `docs/DECISIONS.md`.
 
 ## Develop
 

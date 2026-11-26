@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { AppRoutes } from '../App.js';
 import { MemoryRouter } from '../lib/router.js';
 import DevCraft from './DevCraft.js';
+import { anyOf, SKETCH_BUTTON, SPIRAL_RINGS } from '../retiredSketch.js';
 
 // Built from pieces, so the F97 `grep` over client/src/pages finds no match in this file.
 const SKETCH_LOOK = new RegExp(
@@ -51,6 +52,8 @@ describe('/dev/craft', () => {
     expect(html).not.toMatch(SKETCH_LOOK);
     expect(html).not.toMatch(INK_SHADOW);
     const src = readFileSync(new URL('./DevCraft.tsx', import.meta.url), 'utf8');
-    expect(src).not.toMatch(/SpiralRings|SketchButton|sketch\/Tape|sketch\/Paper|\bStamp\b/);
+    expect(src).not.toMatch(
+      anyOf(SPIRAL_RINGS, SKETCH_BUTTON, 'sketch\\/Tape', 'sketch\\/Paper', '\\bStamp\\b'),
+    );
   });
 });

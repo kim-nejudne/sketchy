@@ -57,7 +57,6 @@
   --color-amber: #dfb67b; /* "Jun is close!" on the drawer phone */
   --color-tape: rgb(196 156 113 / 0.92); /* kraft gummed tape */
   --color-tape-edge: rgb(169 123 83 / 0.7); /* the tape's torn ends, if a surface needs a line */
-  --color-ring: #6f737c; /* the sketchbook's spiral wire; retired by F98 */
 
   /* Cut card: tiles, tags, chips, discs. Light from the top left: no shadow falls up or left.
      The torn sheets' `--drop-shadow-paper` is in `:root` below. */
@@ -189,43 +188,6 @@
   }
 }
 
-/* Sketchbook patterns and shapes (F56). Flat patterns, not gradient fills. */
-@utility paper-dots {
-  background-image: radial-gradient(circle, var(--color-dot) 1.1px, transparent 1.5px);
-  background-size: 22px 22px;
-  background-position: 11px 11px;
-}
-@utility paper-ruled {
-  background-image:
-    linear-gradient(
-      90deg,
-      transparent 46px,
-      var(--color-margin) 46px,
-      var(--color-margin) 48px,
-      transparent 48px
-    ),
-    repeating-linear-gradient(transparent 0 33px, var(--color-rule) 33px 34px);
-}
-/* A ruled index card (the drawer's word cards, F59): a red header line, then faint rules. */
-@utility index-card {
-  background-image:
-    linear-gradient(
-      transparent 30px,
-      var(--color-margin) 30px,
-      var(--color-margin) 32px,
-      transparent 32px
-    ),
-    repeating-linear-gradient(transparent 0 25px, var(--color-rule) 25px 26px);
-}
-/* The hand-drawn border of sketch buttons and cards. */
-@utility sketch-border {
-  border: 2.5px solid var(--color-ink);
-  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
-}
-/* The avatar's and swatches' wobbly circle. */
-@utility wobbly {
-  border-radius: 52% 48% 55% 45% / 47% 55% 45% 53%;
-}
 /* The pear band (F86): `hl` at 75 % behind the x-height, tilted −1°; the text stays level. */
 @utility highlight {
   position: relative;
@@ -263,8 +225,8 @@
 @utility paper-grain {
   background: var(--paper-grain), var(--paper-fibre), var(--color-paper);
 }
-/* Lined paper: grain, `rule` lines every 34 px and the 2 px `margin` line at 46 px, as
-   `paper-ruled`; text sits on the lines. */
+/* Lined paper: grain, `rule` lines every 34 px and the 2 px `margin` line at 46 px; text sits
+   on the lines. */
 @utility paper-lined {
   background:
     var(--paper-grain),

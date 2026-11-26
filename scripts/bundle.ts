@@ -13,9 +13,9 @@ export const BUDGET = {
   /** Gzipped JavaScript of `/` and `/play` together. */
   playerJsGzip: 120_000,
   /**
-   * Gzipped CSS plus the fonts (already compressed woff2) of `/` and `/play`: the measured 53.8 KB
-   * with Patrick Hand and Nunito 900 only (F67: 13.1 KB CSS, 23.9 + 16.7 KB fonts), plus about
-   * 5 KB (DECISIONS 79, 90).
+   * Gzipped CSS plus the fonts (already compressed woff2) of `/` and `/play`: the measured 54.8 KB
+   * once the sketchbook primitives were gone (F98: 14.2 KB CSS, 23.9 + 16.7 KB fonts), plus about
+   * 5 KB but never above 59 KB, so 4.2 KB of headroom (DECISIONS 79, 90, 124).
    */
   playerCssAndFonts: 59_000,
 };
