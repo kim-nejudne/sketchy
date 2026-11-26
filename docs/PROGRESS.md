@@ -111,8 +111,56 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F89 (Craft drawer phone on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome) plus one more player; play a turn as the drawer · the word cards read as card stock with kraft tape and a coral tag and press down when tapped; drawing on the rounded pad feels as smooth as before (no lag from the grain or the rounded canvas); the swatch rings and the Size/Eraser/Undo/Clear buttons fit with nothing cut off at the edges; a near-miss shows "… is close!" on amber and a correct guess shows "✓ … got it!" for about 2 s
 - [ ] F90 (Craft guesser phone on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome) plus one more player; guess during someone else's turn · the guess field is a cream card with a blue focus ring and a blue round send button that presses down; with the keyboard up the field and the "So close!" note stay above it, and the keyboard stays up after each send; wrong tries are struck through in brick red with ✗ and a near miss is circled "close!"; after the right word: a green ✓, "Got it!" and a tilted coral +points sticker (never the word), then six round card reaction buttons that press down, the tapped one turning pear; "+N this turn" sits in the margin; the choosing page shows the drawer's disc and the blue ring
 - [ ] F91 (Craft results and overlays on real phones): `npm run dev` + `npm run lan`, start a game on the laptop and join from the iPhone (Safari) and the budget Android (Chrome) plus one more player, the iPhone first so it holds the crown. Play a turn: at the reveal the word sits on the pear band and the points on a tilted coral sticker; the drawer's got-it rows fit with no scroll. Open 👑 Host: the sheet rises with a torn top edge and pressable card buttons; tap End game once and see it turn brick red, then wait for it to settle back. Tap Pause: the paused veil covers the sheet but the kraft still shows through the torn top edge (check on the notched iPhone in portrait); Resume shows a blue Nunito 3-2-1. At the scoreboard your row is on the pear band with your name in dark ink. At the final the award is a sticky note with kraft tape; tap Rematch twice and check the "Game 2 starts in" veil on both phones · the tear lines up with the sheet's, nothing scrolls, the sticker's figures are level.
+- [ ] F92 (Craft Screen frame and lobby on the TV and a tablet): `npm run dev` + `npm run lan`, open the Screen URL on the laptop plugged into the TV and tap Start, then open the same `/screen/CODE` on the tablet (sideways, then upright); join three or more phones · from the sofa (≈ 5 m) the room code cells, the code on the kraft tape strip under the sheets and every name on the card tags read easily; the sugar-paper mat shows between the two torn sheets (one above the other on the upright tablet); a phone scans the QR on its taped card from 2 m; the tablet scrolls smoothly and shows "Keep this device plugged in" on a sticky note; on the budget Android tablet, if you have one, the paper shadows don't make the lobby stutter
 
 <!-- entries below, newest first -->
+## F92 — Craft Screen frame and lobby (2026-11-26)
+**What changed:** **New dependencies:** none. The layouts are as F62 left them; only the material changed.
+- **Frame (`ScreenDesk.tsx`):** the live Screen's `main` is the grained kraft `DESK`. Each page is a torn `Sheet` (grain, `paper-shadow`), with its content in an inner div that scrolls if a small Screen runs out of height. The notebook border, hard shadow and rings are gone. The gap shows the grained `sugar` mat (`data-mat`, inset 2.5 vmin, `shadow-card`): down the middle in landscape, across in portrait. `single` is one sheet. The square turn column drops its border term.
+- **Code strip:** `KraftTape` (wide) under the sheets, code in Nunito 900. It is still hidden when `code` is null (FINAL's gallery).
+- **Card tags (`PlayerChip.tsx`):** grained `card` with a 1.9 vmin radius and `shadow-card`, and the player colour as a layer peeking out 1.1 vmin on the left (landscape) or top (portrait). Turn order, sizes, two-line names up to 8, two portrait rows from 7, and 12 players are all unchanged. An offline tag fades its avatar and writes the name in `soft`.
+- **Lobby (`ScreenLobby.tsx`):** the logo without the scribble; "Join at …"; the 4 Nunito code cells on `pen` underlines; the QR on a `card` with `KraftTape` on its corner. "How to play" is a visible `soft` label over the three steps as the copy writes them. The right sheet has Who's here, the hosting line, the settings line, "+ waiting for more…", and either the cream card buttons (Settings, Add your own words) and the pear Start, or the waiting line without the token. "Keep this device plugged in" is a grained sticky note.
+- **Overlays:** Tap to start is a `paper` veil with the label on a big pear card block. "Jun is back (new phone)" and "Need 2 players" are grained sticky notes with `shadow-card`. "Reconnecting…" is a grained `card` pill. The connecting and ended pages are `paper-grain`.
+
+**Sizes:** `npm run size` gives join JS **117.9 of 120 KB**, and CSS and fonts **55.7 of 59.0 KB**.
+
+**Decisions:** DECISIONS row 118.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2101 tests** in 143 files, and build.
+- **Tests:** `screenFrame.test.tsx` was rewritten for the Craft look, going from 26 to 28 cases. It covers:
+  - the torn sheets with the paper shadow, and no border or hard shadow;
+  - the landscape mat and the portrait mat;
+  - the scrolling inner;
+  - the kraft code strip in Nunito 900;
+  - `single` as one sheet;
+  - the square column formula;
+  - the card tags with the colour layer in both layouts, and the offline tag;
+  - the QR on its taped card, the label over How to play, and the card-stock Start and small buttons;
+  - the sticky plugged-in note, the pear Tap to start and the sticky rejoined toast;
+  - a DoD token grep over the six touched files.
+  The turn, reveal and standings look tests now use `data-mat` as the page separator where they used `data-rings`; the gallery count reads `data-sheet="true"`. `ScreenLobby` and `RejoinedToast` tests are green unchanged.
+- **Playtest `.playtest/F92/` (gitignored):**
+  - **`scenario.ts`** (harness): the TV Screen creates a room, three phones join and show on the Screen, the code strip is under the sheets, there is no overflow at 1920×1080, and the plugged-in note shows on the tablet only. Steps 1–5 passed. Later reruns hit the dev server's limit of 10 joins a minute (429), and its sketchbook-class probe found classes only from F93–F96 files (`HostControls`, and the turn, standings and gallery files).
+  - **`sizes.mjs`** (Playwright direct): a token Screen and a guest Screen with 10 bots. The join limit kept it from 12; the 12-tag layout is covered by the unit tests.
+    - **Sizes checked:** 1920×1080, 1024×768 and 768×1024.
+    - **Overflow:** no document overflow and no sheet scrolling at any size.
+    - **Code strip:** on screen, and no tag overlaps it.
+    - **Names:** landscape tag names are **3.6 vh**. Portrait names in two rows are 2.6 vmin (DECISIONS 85).
+    - **Console:** no errors.
+  - **Screenshots:** `lobby12-{16x9,4x3,3x4}-{token,guest}.png`, `lobby-*.png`, next to `mockup-lobby.png` and `mockup-lobby-portrait.png`.
+- **What still differs from `craft.html`:**
+  - The token Screen shows Settings and Add your own words beside Start, and "+ waiting for more…". The mockup shows Start only.
+  - The host control bar (F93) still covers the code strip while it shows; it auto-hides.
+  - Landscape tags stand in a 28 vmin column, wider than the mockup's 150 px, so names keep about 11 letters.
+  - The QR card's tape is the px-sized `KraftTape`, so it looks smaller on a 1080p TV than in the 1280-wide mockup.
+- **Reviews:**
+  - spec-checker: FAIL on evidence only (no PROGRESS entry, no ux review, size not recorded, playtest not green). All are done above; the overflow evidence comes from `sizes.mjs`. Its Should-fixes were the DECISIONS row (118) and the Kim check (queued).
+  - mobile-ux-reviewer: PASS WITH FIXES, with no Must-fix. Done: the offline tag no longer fades its name below 4.5:1, and the How to play label is 3 vmin. Its nit on the cost of the `drop-shadow` filter on a budget tablet is in the F92 Kim check.
+  - The secrets reviewer was not run: no `server/`, `shared/` or ink code changed.
+
+**How to try it:** run `npm run dev`. Open `http://localhost:5173/` on the laptop and Start a Screen, then spawn bots at `/dev/bots/CODE`. Resize the window to 16:9, 4:3 and portrait. Open the same `/screen/CODE` in a second window to see the guest Screen. On the TV and a tablet, use the F92 Kim check.
+
 ## F91 — Craft phone results and overlays (2026-11-26)
 **What changed:** **New dependencies:** none. The layouts and wiring are as F61 left them; only the material changed.
 - **Reveal (`PhoneStandings.tsx`):** "It was…" and the word in Nunito 900 on the pear band (unchanged), then the points on a big coral `Sticker` ("+270" / "this turn", or "+320" / "for your drawing" only above 0). A miss keeps the plain `soft` "+0 this turn". The drawer's got-it rows sit on 1 px solid `dot` hairlines. "You draw next! Get ready" is a grained `sticky` card with `shadow-card`.

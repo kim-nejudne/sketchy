@@ -254,17 +254,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F91 Craft phone results and overlays
 
-- [ ] F92 Craft Screen frame and lobby
-  - Spec: UI by role and phase (Screen, Host controls, Look and feel); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Frame, Lobby)
-  - Depends: F86
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - `ScreenDesk` puts two torn sheets with `drop-shadow-paper` on the kraft desk (no notebook border, no hard shadow). Landscape is a spread with the `sugar` mat in the gutter; portrait stacks sheet, mat, sheet. `single` is one sheet.
-    - The room code sits on kraft tape under the sheets. It is always visible, except during the Final's gallery. "Keep this device plugged in" is restyled.
-    - `PlayerChip` tabs are card tags with the player colour as a layer under the left edge (landscape) or the top edge (portrait), in turn order, a name ≥ 3.5 vh, up to 12 players.
-    - The lobby (`#craft-lobby`, Screen) shows the logo, "Join at …", the 4 Nunito code cells with the QR on a `card` with kraft tape, and How to play under a sentence-case label. The right sheet has Who's here, the hosting line, the settings line and Start, or the waiting line without the token.
-    - `StartOverlay` and `RejoinedToast` are restyled. All sizes are in vmin with the spec minimums.
-  - Tests: existing `ScreenLobby`, `screenFrame` and `RejoinedToast` tests green (frame assertions rewritten)
+- [x] F92 Craft Screen frame and lobby
 
 - [ ] F93 Craft Screen host UI
   - Spec: UI by role and phase (Host controls); Settings; Words (Custom words); docs/design/CRAFT.md (Surfaces: Host UI)

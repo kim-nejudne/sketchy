@@ -110,7 +110,7 @@ const render = (v: ScreenView, layout: ScreenLayout) =>
 describe('the portrait turn (F65)', () => {
   it('puts the timer, blanks, drawer line and latest guess in the top bar, in that order', () => {
     const html = render(view('DRAWING'), 'portrait');
-    const bar = html.slice(html.indexOf('data-top-bar'), html.indexOf('data-rings="row"'));
+    const bar = html.slice(html.indexOf('data-top-bar'), html.indexOf('data-mat="row"'));
     const order = ['role="timer"', 'aria-label="7 letters"', 'Mika is drawing', 'sandals'].map(
       (s) => bar.indexOf(s),
     );
@@ -144,13 +144,13 @@ describe('the portrait turn (F65)', () => {
     expect(html.indexOf('data-choosing')).toBeGreaterThan(canvas);
   });
 
-  it('runs the rings across, then the drawing and its lane, then the tabs with ✏️ and ✓', () => {
+  it('runs the mat across, then the drawing and its lane, then the tabs with ✏️ and ✓', () => {
     const html = render(view('REVEAL'), 'portrait');
-    const rings = html.indexOf('data-rings="row"');
+    const mat = html.indexOf('data-mat="row"');
     const canvas = html.indexOf('<canvas');
     const lane = html.indexOf('data-bubble-lane');
     const tabs = html.indexOf('data-tabs="portrait"');
-    expect(rings).toBeLessThan(canvas);
+    expect(mat).toBeLessThan(canvas);
     expect(canvas).toBeLessThan(lane);
     expect(lane).toBeLessThan(tabs);
     expect(html).toMatch(/<li data-tab="jun"[^]*?data-status="true"[^>]*>✓ \+270</);

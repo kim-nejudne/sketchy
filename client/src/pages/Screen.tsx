@@ -24,12 +24,13 @@ import { useScreenLayout } from '../lib/useScreenLayout.js';
 import { createInkSocket, createSocket } from '../lib/socket.js';
 import { useScreenSounds } from '../lib/useScreenSounds.js';
 import { useWakeLock } from '../lib/wakeLock.js';
+import { DESK } from '../components/craft/Sheet.js';
 
 type Status = 'connecting' | 'live' | 'ended';
 
-/** A notice on the Screen: a sticky note with a hand-drawn border and a hard shadow, level. */
+/** A notice on the Screen: a grained sticky note with the card shadow, level. */
 const STICKY_TOAST =
-  'pointer-events-none absolute left-1/2 z-20 max-w-[90vw] -translate-x-1/2 truncate sketch-border bg-sticky px-[3vmin] py-[1vmin] text-[max(4vmin,20px)] text-ink shadow-[0.42vmin_0.56vmin_0_var(--color-ink)]';
+  'pointer-events-none absolute left-1/2 z-20 max-w-[90vw] -translate-x-1/2 truncate rounded-[0.6vmin_0.6vmin_2vmin_0.6vmin] [background:var(--paper-grain),var(--color-sticky)] px-[3vmin] py-[1vmin] text-[max(4vmin,20px)] text-ink shadow-card';
 
 const JOIN_ACK_TIMEOUT_MS = 5000;
 /** How long a gallery drawing's `ink:get` may take before it is asked again. */
@@ -202,7 +203,7 @@ export function Screen() {
 
   if (status === 'ended') {
     return (
-      <main className="paper-dots grid h-dvh place-items-center bg-paper p-6 text-center font-hand text-ink">
+      <main className="grid h-dvh place-items-center paper-grain p-6 text-center font-hand text-ink">
         <div className="flex flex-col items-center gap-6">
           <h1 className="text-[max(6vmin,28px)] leading-tight font-normal">{t('gameEnded')}</h1>
           <Link to="/" className="text-[max(3.6vmin,20px)] text-pen underline">
@@ -215,7 +216,7 @@ export function Screen() {
 
   if (!view) {
     return (
-      <main className="paper-dots grid h-dvh place-items-center bg-paper font-hand text-[max(4vmin,20px)] text-ink">
+      <main className="grid h-dvh place-items-center paper-grain font-hand text-[max(4vmin,20px)] text-ink">
         {t('connecting')}
         {startOverlay}
       </main>
@@ -224,11 +225,13 @@ export function Screen() {
 
   const inTurn = view.phase === 'CHOOSING' || view.phase === 'DRAWING' || view.phase === 'REVEAL';
   return (
-    <main className="relative h-dvh w-screen overflow-hidden bg-desk pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] font-hand text-ink select-none">
+    <main
+      className={`relative h-dvh w-screen overflow-hidden ${DESK} pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] font-hand text-ink select-none`}
+    >
       {status === 'connecting' && (
         <p
           role="status"
-          className="absolute top-[2vmin] right-[2vmin] z-20 rounded-full border-[length:max(2px,0.28vmin)] border-ink bg-paper px-[2vmin] py-[0.5vmin] text-[max(2.8vmin,16px)] text-ink shadow-[0.28vmin_0.28vmin_0_var(--color-ink)]"
+          className="absolute top-[2vmin] right-[2vmin] z-20 rounded-full [background:var(--paper-grain),var(--color-card)] px-[2vmin] py-[0.5vmin] text-[max(2.8vmin,16px)] text-ink shadow-card"
         >
           {t('reconnecting')}
         </p>

@@ -1,7 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { PlayerChipView } from '../../../../shared/types.js';
 import type { ScreenLayout } from '../../lib/screen.js';
-import { Tape } from '../sketch/Tape.js';
+import { KraftTape } from '../craft/KraftTape.js';
+import { Sheet } from '../craft/Sheet.js';
 import { PlayerTabs, portraitTabsHeight } from './PlayerChip.js';
 
 /** The desk showing round the book. */
@@ -18,29 +19,20 @@ const TAB_LIFT = '0.8vmin';
 /** How far the portrait tabs tuck under the book's bottom edge. */
 const TAB_TUCK = '2vmin';
 
-/** The spine between the landscape pages. */
+/** The gap between the landscape pages, where the sugar-paper mat shows. */
 const GUTTER = '4.7vmin';
 /**
  * The least a turn's right page keeps (the clock, blanks, drawer line and feed) when the square
  * page would take more: a 4:3 Screen gives the drawing a little less than its full height.
  */
 export const RIGHT_PAGE_MIN = '31vmin';
-/** The book's border. */
-const BORDER = 'max(2px, 0.28vmin)';
-
-/** The dot grid on a Screen page, in vmin like everything on the Screen (24 px on a 720 px frame). */
-const PAGE_DOTS: CSSProperties = {
-  backgroundSize: '3.3vmin 3.3vmin',
-  backgroundPosition: '1.65vmin 1.65vmin',
-};
-
 /**
- * The Screen's frame (Sketchbook look, F62): a spiral notebook open on the `desk`. Landscape is a
- * spread, the `left` page, a gutter with vertical rings and the `right` page; portrait stacks them
- * with a row of rings between. `single` is one page and no rings. The players stand as index tabs
- * outside the book's right edge (landscape) or along its bottom (portrait), and the room code sits
- * on a strip of tape under it (`code: null` hides the strip, as during FINAL's gallery). Every size
- * is in vmin, so a TV, a laptop and a tablet see the same book.
+ * The Screen's frame (Craft table look, F92): torn sheets on the kraft `desk`. Landscape is a
+ * spread, the `left` sheet, the `sugar` mat showing in the gap and the `right` sheet; portrait
+ * stacks sheet, mat, sheet. `single` is one sheet. The players stand as card tags outside the
+ * right sheet's edge (landscape) or along the bottom (portrait), and the room code sits on a
+ * strip of kraft tape under the sheets (`code: null` hides the strip, as during FINAL's gallery).
+ * Every size is in vmin, so a TV, a laptop and a tablet see the same table.
  */
 export function ScreenDesk({
   layout,
@@ -82,14 +74,11 @@ export function ScreenDesk({
         padding: `${EDGE} ${EDGE} ${tabs ? `calc(${below} + ${TAB_LIFT} + ${portraitTabsHeight(tabs.length)} - ${TAB_TUCK})` : below}`,
       }
     : { padding: `${EDGE} ${tabs ? TAB_COLUMN : EDGE} ${below} ${EDGE}` };
-  // A page scrolls rather than clips if a small portrait phone, used as the Screen, runs out of
-  // height; at 16:9, 4:3 and 3:4 nothing scrolls.
-  const page = 'paper-dots relative min-h-0 min-w-0 overflow-y-auto overscroll-contain p-[3vmin]';
   const squareSpread = square && spread && !portrait;
-  // The book's size, from the container round it (`cqw`/`cqh`), less its border.
+  // The spread's size, from the container round it (`cqw`/`cqh`).
   const columns: CSSProperties | undefined = squareSpread
     ? {
-        gridTemplateColumns: `min(calc(100cqh - 2 * ${BORDER}), calc(100cqw - 2 * ${BORDER} - ${GUTTER} - ${RIGHT_PAGE_MIN})) ${GUTTER} minmax(0, 1fr)`,
+        gridTemplateColumns: `min(100cqh, calc(100cqw - ${GUTTER} - ${RIGHT_PAGE_MIN})) ${GUTTER} minmax(0, 1fr)`,
       }
     : undefined;
   return (
@@ -98,7 +87,7 @@ export function ScreenDesk({
       <div className="size-full [container-type:size]">
         <div
           data-book
-          className={`relative z-[1] size-full overflow-hidden rounded-[0.6vmin] border-[length:max(2px,0.28vmin)] border-ink bg-paper text-ink shadow-[0.8vmin_1vmin_0_var(--color-ink)] ${
+          className={`relative z-[1] size-full text-ink ${
             spread
               ? `grid${portrait ? ' grid-rows-[auto_4.2vmin_minmax(0,1fr)]' : squareSpread ? '' : ' grid-cols-[minmax(0,1.1fr)_4.7vmin_minmax(0,1fr)]'}`
               : ''
@@ -107,23 +96,20 @@ export function ScreenDesk({
         >
           {spread ? (
             <>
-              <section data-page="left" className={page} style={PAGE_DOTS}>
-                {left}
-              </section>
-              <Gutter layout={layout} />
-              {/* Clear of the tabs that stand over the book's right edge. */}
-              <section
-                data-page="right"
-                className={`${page} ${tabs && !portrait ? (squareSpread ? 'pr-[5vmin] pl-[2.5vmin]' : 'pr-[calc(3vmin+3vmin)]') : ''}`}
-                style={PAGE_DOTS}
+              <Page side="left">{left}</Page>
+              <Mat layout={layout} />
+              {/* Clear of the tabs that stand over the right sheet's edge. */}
+              <Page
+                side="right"
+                className={
+                  tabs && !portrait ? (squareSpread ? 'pr-[5vmin] pl-[2.5vmin]' : 'pr-[6vmin]') : ''
+                }
               >
                 {right}
-              </section>
+              </Page>
             </>
           ) : (
-            <section className="paper-dots size-full min-h-0 min-w-0" style={PAGE_DOTS}>
-              {single}
-            </section>
+            <Page>{single}</Page>
           )}
         </div>
       </div>
@@ -153,35 +139,47 @@ export function ScreenDesk({
 }
 
 /**
- * The spine between the pages: a `dot` rule either side and the spiral wire, vertical in landscape
- * and across in portrait. Decoration only.
+ * One torn sheet. Its content scrolls rather than clips if a small portrait phone, used as the
+ * Screen, runs out of height; at 16:9, 4:3 and 3:4 nothing scrolls.
  */
-function Gutter({ layout }: { layout: ScreenLayout }) {
-  const portrait = layout === 'portrait';
+function Page({
+  side,
+  className = '',
+  children,
+}: {
+  side?: 'left' | 'right';
+  className?: string;
+  children: ReactNode;
+}) {
   return (
-    <div
-      aria-hidden
-      data-rings={portrait ? 'row' : 'column'}
-      className={`pointer-events-none relative z-[2] flex justify-around border-dot ${
-        portrait
-          ? 'items-center border-y-[1.5px] px-[2.5vmin]'
-          : 'flex-col items-center border-x-[1.5px] py-[2vmin]'
-      }`}
-    >
-      {Array.from({ length: portrait ? 14 : 11 }, (_, i) => (
-        <i
-          key={i}
-          className={`shrink-0 rounded-[1.1vmin] border-[length:max(2px,0.42vmin)] border-ring ${
-            portrait ? 'h-[6.1vmin] w-[1.7vmin]' : 'h-[1.7vmin] w-[6.4vmin]'
-          }`}
-        />
-      ))}
-    </div>
+    <Sheet data-page={side} className="size-full min-h-0 min-w-0">
+      <div
+        className={`relative size-full overflow-y-auto overscroll-contain p-[3vmin] ${className}`.trim()}
+      >
+        {children}
+      </div>
+    </Sheet>
   );
 }
 
 /**
- * The room code on a strip of masking tape, centred under the book: the address and the code in
+ * The sugar-paper mat showing between the sheets: grained `sugar` with `shadow-card`, inset from
+ * the sheets' ends, down the gap in landscape and across it in portrait. Decoration only.
+ */
+function Mat({ layout }: { layout: ScreenLayout }) {
+  return (
+    <div
+      aria-hidden
+      data-mat={layout === 'portrait' ? 'row' : 'column'}
+      className={`pointer-events-none rounded-[0.8vmin] [background:var(--paper-grain),var(--paper-fibre),var(--color-sugar)] shadow-card ${
+        layout === 'portrait' ? 'mx-[2.5vmin]' : 'my-[2.5vmin]'
+      }`}
+    />
+  );
+}
+
+/**
+ * The room code on a strip of kraft tape, centred under the sheets: the address and the code in
  * Nunito. Portrait leads with the code and lets the address run out ("KPRW · sketchy.kimn…"), so
  * the code is never the part cut off.
  */
@@ -194,8 +192,8 @@ function CodeStrip({ code, layout }: { code: string; layout: ScreenLayout }) {
       data-code-strip
       className="absolute bottom-[max(1.6vmin,6px)] left-1/2 z-[2] flex h-[max(5vmin,28px)] max-w-[94%] -translate-x-1/2 items-center px-[3.6vmin]"
     >
-      <Tape place="wide" />
-      <span className="relative z-[4] truncate font-num text-[max(2.8vmin,14px)] font-extrabold text-ink">
+      <KraftTape place="wide" />
+      <span className="relative z-[4] truncate font-num text-[max(2.8vmin,14px)] font-black text-ink">
         {layout === 'portrait' ? (
           <>
             {strong} · {host}

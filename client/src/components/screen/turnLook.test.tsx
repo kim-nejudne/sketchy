@@ -93,7 +93,7 @@ const render = (v: ScreenView, fx: ScreenFxState = NO_FX) =>
 /** The markup between `data-page="<page>"` and the next page (or the end of the book). */
 const page = (html: string, which: 'left' | 'right') => {
   const start = html.indexOf(`data-page="${which}"`);
-  const end = which === 'left' ? html.indexOf('data-rings') : html.indexOf('data-tabs');
+  const end = which === 'left' ? html.indexOf('data-mat') : html.indexOf('data-tabs');
   return html.slice(start, end);
 };
 const text = (markup: string) => markup.replace(/<[^>]+>/g, '');
@@ -103,7 +103,7 @@ describe('the landscape spread', () => {
     const html = render(view());
     expect(html).toContain('data-desk="landscape"');
     expect(html).toContain(
-      'grid-template-columns:min(calc(100cqh - 2 * max(2px, 0.28vmin)), calc(100cqw - 2 * max(2px, 0.28vmin) - 4.7vmin - 31vmin)) 4.7vmin minmax(0, 1fr)',
+      'grid-template-columns:min(100cqh, calc(100cqw - 4.7vmin - 31vmin)) 4.7vmin minmax(0, 1fr)',
     );
     const left = page(html, 'left');
     expect(left).toContain('<canvas');
@@ -346,18 +346,18 @@ describe('the restyled turn files', () => {
     expect(screen).not.toContain('legacy-night');
   });
 
-  it('puts the portrait turn in the spread’s portrait form: top bar, rings across, drawing (F65)', () => {
+  it('puts the portrait turn in the spread’s portrait form: top bar, the mat across, drawing (F65, F92)', () => {
     const html = renderToStaticMarkup(
       <ScreenTurn view={view()} receivedAt={0} ink={createScreenInk()} layout="portrait" t={t} />,
     );
     expect(html).toContain('data-desk="portrait"');
     const top = html.indexOf('data-page="left"');
-    const rings = html.indexOf('data-rings="row"');
+    const mat = html.indexOf('data-mat="row"');
     const page = html.indexOf('data-page="right"');
     expect(top).toBeGreaterThan(-1);
     expect(html.indexOf('data-top-bar')).toBeGreaterThan(top);
-    expect(html.indexOf('data-top-bar')).toBeLessThan(rings);
-    expect(rings).toBeLessThan(page);
+    expect(html.indexOf('data-top-bar')).toBeLessThan(mat);
+    expect(mat).toBeLessThan(page);
     expect(html.indexOf('<canvas')).toBeGreaterThan(page);
     expect(html).not.toContain('legacy');
   });

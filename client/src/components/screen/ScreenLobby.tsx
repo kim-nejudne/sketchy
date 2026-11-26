@@ -6,21 +6,22 @@ import { HOW_TO_PLAY, type ScreenLayout } from '../../lib/screen.js';
 import type { GameSocket } from '../../lib/socket.js';
 import { usePointerCoarse } from '../../lib/usePointerCoarse.js';
 import { CustomWordsButton, CustomWordsPanel } from '../CustomWords.js';
-import { sketchButtonClass } from '../sketch/SketchButton.js';
-import { Tape } from '../sketch/Tape.js';
+import { cardButtonClass } from '../craft/CardButton.js';
+import { KraftTape } from '../craft/KraftTape.js';
 import { PlayersDialog } from './PlayersDialog.js';
 import { ScreenDesk } from './ScreenDesk.js';
 import { ScreenSettings, SettingsButton, settingsLine } from './ScreenSettings.js';
 
-/** The Screen's small hand-bordered buttons beside "Who's here" (Settings, Add your own words). */
-export const SMALL_GHOST = `${sketchButtonClass('ghost')} min-h-11! px-[2vmin]! text-[max(2.8vmin,16px)]! shadow-[0.28vmin_0.42vmin_0_var(--color-ink)]! not-disabled:active:shadow-none!`;
+/** The Screen's small cream card buttons beside "Who's here" (Settings, Add your own words). */
+export const SMALL_GHOST = `${cardButtonClass('ghost')} min-h-11! px-[2vmin]! text-[max(2.8vmin,16px)]!`;
 
 /**
- * The lobby on the Screen, a spread of the notebook (F62): the left page has the logo, where to
- * join, the code with the taped QR to `/play/CODE` (F37) and How to play (F26); tablet and phone
- * Screens also say "Keep this device plugged in" (F37). The right page has "Who's here" (the
- * players are the index tabs beside it) and, on the Screen holding the token, Settings (F22), "Add
- * your own words" (F48) and Start; tapping a tab offers Give host crown and Kick (F25).
+ * The lobby on the Screen, a spread of torn sheets on the kraft desk (F62, Craft look F92): the
+ * left sheet has the logo, where to join, the code with the QR to `/play/CODE` (F37) on a taped
+ * card, and How to play (F26); tablet and phone Screens also say "Keep this device plugged in"
+ * (F37). The right sheet has "Who's here" (the players are the card tags beside it) and, on the
+ * Screen holding the token, Settings (F22), "Add your own words" (F48) and Start; tapping a tag
+ * offers Give host crown and Kick (F25).
  */
 export function ScreenLobby({
   view,
@@ -102,17 +103,10 @@ export function ScreenLobby({
       ? t('waitingForHostToStart', { name: host.name })
       : t('waitingForPlayers');
 
-  // The left page: the logo, where to join, the code with the taped QR, and How to play.
+  // The left sheet: the logo, where to join, the code with the QR on its taped card, How to play.
   const left = (
     <div className="flex h-full min-h-0 flex-col items-start gap-[2vmin]">
-      <h1 className="relative text-[max(8.9vmin,32px)] leading-none font-normal">
-        Sketchy
-        {/* The pen scribble under the logo: decoration, so only it tilts. */}
-        <span
-          aria-hidden
-          className="absolute right-[1.4vmin] -bottom-[0.8vmin] left-0 h-[1.4vmin] -rotate-[1.5deg] rounded-b-[60%_100%_40%_100%] border-b-[length:max(2px,0.56vmin)] border-pen"
-        />
-      </h1>
+      <h1 className="text-[max(8.9vmin,32px)] leading-none font-normal">Sketchy</h1>
       <p className="text-[max(3.6vmin,16px)] leading-tight">
         {t('joinAt')} {joinHost}
       </p>
@@ -122,8 +116,8 @@ export function ScreenLobby({
           {t('code')}: {view.code}
         </p>
         <CodeCells code={view.code} />
-        <div className="relative shrink-0">
-          <Tape place="tl" />
+        <div className="relative shrink-0 rounded-[1.1vmin] bg-card p-[1.1vmin] shadow-card">
+          <KraftTape place="tl" />
           <JoinQr
             url={joinUrl(window.location.origin, view.code)}
             label={t('scanToJoin', { code: view.code })}
@@ -135,7 +129,7 @@ export function ScreenLobby({
     </div>
   );
 
-  // The right page: who's here (the tabs stand beside it), the host line, the settings and Start.
+  // The right sheet: who's here (the tags stand beside it), the host line, the settings and Start.
   const right = (
     <div className="flex h-full min-h-0 flex-col gap-[1.6vmin] text-[max(3vmin,15px)] leading-snug">
       <h2 className="text-[max(4.4vmin,20px)] leading-none font-normal">{t('whosHere')}</h2>
@@ -165,9 +159,9 @@ export function ScreenLobby({
               type="button"
               onClick={start}
               disabled={starting || connected < 2}
-              className={`${sketchButtonClass('primary', layout === 'landscape')} ${
+              className={`${cardButtonClass('primary', layout === 'landscape')} ${
                 layout === 'portrait' ? 'min-w-[16rem] flex-1' : ''
-              } min-h-[max(9vmin,48px)]! text-[max(4.4vmin,22px)]! shadow-[0.42vmin_0.56vmin_0_var(--color-ink)]! not-disabled:active:shadow-none!`}
+              } min-h-[max(9vmin,48px)]! text-[max(4.4vmin,22px)]!`}
             >
               {t('startGame')}
             </button>
@@ -241,39 +235,27 @@ function CodeCells({ code }: { code: string }) {
 }
 
 /**
- * Three steps, read from across the room: the whole rule, with typing (not saying) taught. Each is
- * numbered in a `pen` circle; screen readers hear the copy as written ("1 · One person draws…").
+ * Three steps, read from across the room: the whole rule, with typing (not saying) taught. A list
+ * under a sentence-case label in `soft`, each step as the copy writes it ("1 · One person…").
  */
 export function HowToPlay({ t, className = '' }: { t: Translate; className?: string }) {
   return (
     <section aria-labelledby="how-to-play" className={`shrink-0 ${className}`.trim()}>
-      <h2 id="how-to-play" className="sr-only">
+      <h2 id="how-to-play" className="text-[max(3vmin,16px)] leading-tight font-normal text-soft">
         {t('howToPlay')}
       </h2>
-      <ol className="grid gap-[1.1vmin] text-[max(3.3vmin,16px)] leading-tight">
-        {HOW_TO_PLAY.map((step, i) => {
-          const text = t(step.key);
-          return (
-            <li key={step.key} className="flex items-center gap-[1.4vmin]">
-              <span className="sr-only">{text}</span>
-              <span
-                aria-hidden
-                className="grid size-[max(5vmin,26px)] shrink-0 place-items-center rounded-full border-[length:max(2px,0.35vmin)] border-pen font-num text-[max(2.5vmin,13px)] font-black text-pen"
-              >
-                {i + 1}
-              </span>
-              <span aria-hidden>{text.replace(/^\d+\s*·\s*/, '')}</span>
-            </li>
-          );
-        })}
+      <ol className="mt-[0.8vmin] grid gap-[0.8vmin] text-[max(3.3vmin,16px)] leading-tight">
+        {HOW_TO_PLAY.map((step) => (
+          <li key={step.key}>{t(step.key)}</li>
+        ))}
       </ol>
     </section>
   );
 }
 
 /**
- * The join QR, `ink` on the canvas white with its quiet zone, in an `ink` frame (taped on by its
- * parent), as large as the lobby can spare: phones scan it from the sofa. Its address is this Screen's own origin, so a Screen opened on the LAN address
+ * The join QR, `ink` on `card` with its quiet zone (its parent is the taped card), as large as the
+ * lobby can spare: phones scan it from the sofa. Its address is this Screen's own origin, so a Screen opened on the LAN address
  * (`npm run lan`) gives phones a QR they can reach.
  */
 export function JoinQr({ url, label }: { url: string; label: string }) {
@@ -285,7 +267,7 @@ export function JoinQr({ url, label }: { url: string; label: string }) {
       data-url={url}
       viewBox={`0 0 ${size} ${size}`}
       shapeRendering="crispEdges"
-      className="block aspect-square w-[max(19vmin,88px)] border-[length:max(2px,0.28vmin)] border-ink bg-canvas text-ink"
+      className="block aspect-square w-[max(19vmin,88px)] bg-card text-ink"
     >
       <path d={d} fill="currentColor" />
     </svg>
@@ -295,7 +277,7 @@ export function JoinQr({ url, label }: { url: string; label: string }) {
 /** Tablet and phone Screens only: a Screen that sleeps or dies mid-game stops the room's drawing. */
 export function PluggedInNote({ t }: { t: Translate }) {
   return (
-    <p className="bg-sticky px-[1.4vmin] py-[0.6vmin] text-[max(2.8vmin,14px)] leading-tight text-ink shadow-[0.28vmin_0.28vmin_0_var(--color-ink)]">
+    <p className="rounded-[0.6vmin] [background:var(--paper-grain),var(--color-sticky)] px-[1.4vmin] py-[0.6vmin] text-[max(2.8vmin,14px)] leading-tight text-ink shadow-card">
       {t('keepPluggedIn')}
     </p>
   );

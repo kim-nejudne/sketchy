@@ -1,12 +1,11 @@
 import type { Translate } from '../../lib/copy.js';
-import { Highlight } from '../sketch/Highlight.js';
 
 /**
  * The Screen's first overlay (Creating and joining a room, step 2). Ported from Buzzr
  * (buzzer/client/src/components/StartOverlay.tsx). Browsers only start audio, fullscreen and
  * (on some) a wake lock from a user gesture, so one tap, click, Enter or Space does them all.
- * The Screen joins and renders underneath meanwhile. A `paper` veil with the label on the
- * highlighter (F62).
+ * The Screen joins and renders underneath meanwhile. A `paper` veil with the label on a big pear
+ * card (Craft look, F92), so the whole veil reads as the one button it is.
  */
 export function StartOverlay({
   coarse,
@@ -38,7 +37,9 @@ export function StartOverlay({
         onClick={onStart}
         className="flex size-full flex-col items-center justify-center gap-[4vmin] bg-paper/95 px-[5vmin] text-center font-hand text-ink"
       >
-        <Highlight className="text-[max(10vmin,40px)] leading-none">{label}</Highlight>
+        <span className="card-stock card-stock-primary px-[6vmin] py-[3vmin] text-[max(10vmin,40px)] leading-none">
+          {label}
+        </span>
         <span className="text-[max(3.6vmin,18px)] text-soft">{t('startHint')}</span>
       </button>
     </div>

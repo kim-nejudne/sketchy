@@ -18,10 +18,10 @@ export function portraitTabsHeight(count: number): string {
 }
 
 /**
- * The players as index tabs on the notebook's edge (Sketchbook look, F62), in turn order (the
- * view's own order). Landscape: a column standing outside the book's right edge, each tab with a
- * crayon edge on the left; the rows share the height, so twelve fit. Portrait: equal-width tabs
- * along the bottom with the crayon edge on top, two rows from 7 players; names there are in vmin
+ * The players as card tags on the sheets' edge (Craft table look, F92), in turn order (the view's
+ * own order). Landscape: a column standing outside the right sheet's edge, each tag with the
+ * player's colour peeking out on the left; the rows share the height, so twelve fit. Portrait:
+ * equal-width tags along the bottom with the colour peeking out on top, two rows from 7 players; names there are in vmin
  * (3.2, or 2.6 in two rows), since the spec's 3.5 vh is for a TV and six 3.5 vh names don't fit
  * across a portrait tablet (DECISIONS 85). On the token Screen in the lobby a tab is a button
  * (`onSelect`) that opens Give host crown and Kick for that player; it is exactly its row, which
@@ -82,10 +82,14 @@ export function PlayerTabs({
   );
 }
 
+/** How far the player's colour peeks out from under a tag (8 px on a 720 px frame). */
+const PEEK = '1.1vmin';
+
 /**
- * One index tab: `paper`, an `ink` border and a hard shadow, the player's colour as a thick edge
- * on the book's side (left in landscape, top in portrait), the avatar and the name. The name stays
- * level and `ink` (the crayon edge and the avatar ring carry the colour, as in the mockup).
+ * One card tag: grained `card` with a 14 px radius (in vmin) and `shadow-card`, the player's
+ * colour as a layer under it, peeking out on the sheets' side (left in landscape, top in
+ * portrait), the avatar and the name. The name stays level and `ink` (the colour layer and the
+ * avatar ring carry the colour, as in the mockup).
  */
 export function IndexTab({
   player,
@@ -109,24 +113,28 @@ export function IndexTab({
 }) {
   const status = turn ? turnStatus(player) : null;
   const portrait = layout === 'portrait';
-  const edge: CSSProperties = portrait
-    ? { borderTopColor: player.color }
-    : { borderLeftColor: player.color };
+  const edge: CSSProperties = {
+    boxShadow: `${portrait ? `0 -${PEEK}` : `-${PEEK} 0`} 0 0 ${player.color}, var(--shadow-card)`,
+  };
   const shape = portrait
-    ? `border-[length:max(2px,0.28vmin)] border-t-[1.4vmin] rounded-b-[2vmin] px-[0.8vmin] ${
+    ? `px-[0.8vmin] ${
         compact
           ? 'gap-[0.8vmin] py-[0.4vmin] text-[max(2.6vmin,14px)]'
           : 'flex-col justify-center gap-[0.4vmin] py-[0.8vmin] text-center text-[max(3.2vmin,14px)]'
       }`
-    : 'gap-[1.1vmin] border-[length:max(2px,0.28vmin)] border-l-[1.4vmin] rounded-r-[2vmin] py-[0.4vmin] text-left pr-[1.4vmin] pl-[1.6vmin] text-[max(3.6vmin,14px)]';
-  const box = `flex size-full min-w-0 items-center overflow-hidden border-ink bg-paper leading-none text-ink shadow-[0.42vmin_0.42vmin_0_var(--color-ink)] ${shape} ${
-    player.connected ? '' : 'opacity-60'
+    : 'gap-[1.1vmin] py-[0.4vmin] text-left pr-[1.4vmin] pl-[1.6vmin] text-[max(3.6vmin,14px)]';
+  const box = `flex size-full min-w-0 items-center overflow-hidden rounded-[1.9vmin] [background:var(--paper-grain),var(--color-card)] leading-none ${shape} ${
+    // Offline: the avatar fades and the name turns `soft`, which still reads at 6:1 on `card`.
+    player.connected ? 'text-ink' : 'text-soft'
   }`;
   const inner = (
     <>
       {/* The crown sits on the avatar's shoulder, so it never costs the name its width; screen
           readers hear it after the name. */}
-      <span aria-hidden className="relative inline-flex shrink-0">
+      <span
+        aria-hidden
+        className={`relative inline-flex shrink-0 ${player.connected ? '' : 'opacity-60'}`.trim()}
+      >
         <Avatar player={player} size={portrait ? (compact ? '4vmin' : '5vmin') : '4.6vmin'} />
         {crown && (
           <span className="absolute -top-[0.45em] -right-[0.35em] text-[0.6em] leading-none">
@@ -159,7 +167,11 @@ export function IndexTab({
     </>
   );
   return (
-    <li data-tab={player.pid} className="flex min-h-0 min-w-0">
+    <li
+      data-tab={player.pid}
+      // Room for the colour peeking out, inside the tag's slot.
+      className={`flex min-h-0 min-w-0 ${portrait ? 'pt-[1.1vmin]' : 'pl-[1.1vmin]'}`}
+    >
       {onSelect ? (
         <button
           type="button"

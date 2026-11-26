@@ -1,6 +1,6 @@
-// The Screen's sketchbook frame and lobby (F62): the notebook on the desk, the rings in the gutter,
-// the code strip, the players as index tabs, the lobby's two pages, and the restyled Tap to start
-// and "Jun is back" notes.
+// The Screen's Craft table frame and lobby (F62, restyled F92): torn sheets on the kraft desk, the
+// sugar-paper mat between them, the code on kraft tape, the players as card tags, the lobby's two
+// sheets, and the restyled Tap to start and "Jun is back" notes.
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -77,39 +77,53 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-describe('the notebook on the desk', () => {
+describe('the sheets on the desk', () => {
   const desk = (layout: 'landscape' | 'portrait', code: string | null = 'KPRW') =>
     renderToStaticMarkup(
       <ScreenDesk layout={layout} code={code} left={<p>left</p>} right={<p>right</p>} />,
     );
 
-  it('is a paper book with an ink border and a hard ink shadow', () => {
+  it('lays torn sheets with the paper shadow on the desk: no notebook border, no hard shadow', () => {
     const html = desk('landscape');
-    expect(html).toMatch(/data-book="true" class="[^"]*border-ink bg-paper text-ink/);
-    expect(html).toContain('shadow-[0.8vmin_1vmin_0_var(--color-ink)]');
+    expect(html).toMatch(/data-book="true" class="relative z-\[1\] size-full text-ink grid/);
+    expect(html.match(/data-sheet="grain"/g)).toHaveLength(2);
+    expect(html.match(/paper-shadow/g)).toHaveLength(2);
+    expect(html.match(/torn-top/g)).toHaveLength(4);
+    expect(html).not.toMatch(/border-ink|_0_var\(--color-ink\)|paper-dots|data-rings/);
   });
 
-  it('is a spread in landscape: left page, a gutter of vertical rings, right page', () => {
+  it('is a spread in landscape: left sheet, the sugar mat down the gap, right sheet', () => {
     const html = desk('landscape');
     expect(html).toContain('grid-cols-[minmax(0,1.1fr)_4.7vmin_minmax(0,1fr)]');
-    expect(html.indexOf('>left<')).toBeLessThan(html.indexOf('data-rings="column"'));
-    expect(html.indexOf('data-rings="column"')).toBeLessThan(html.indexOf('>right<'));
-    expect(html.match(/h-\[1.7vmin\] w-\[6.4vmin\]/g)).toHaveLength(11);
+    expect(html.indexOf('data-page="left"')).toBeLessThan(html.indexOf('>left<'));
+    expect(html.indexOf('>left<')).toBeLessThan(html.indexOf('data-mat="column"'));
+    expect(html.indexOf('data-mat="column"')).toBeLessThan(html.indexOf('data-page="right"'));
+    expect(html.indexOf('data-page="right"')).toBeLessThan(html.indexOf('>right<'));
+    expect(html).toMatch(
+      /data-mat="column" class="[^"]*\[background:var\(--paper-grain\),var\(--paper-fibre\),var\(--color-sugar\)\] shadow-card my-\[2\.5vmin\]"/,
+    );
   });
 
-  it('stacks in portrait with horizontal rings between the pages', () => {
+  it('stacks sheet, mat, sheet in portrait, the mat across', () => {
     const html = desk('portrait');
     expect(html).toContain('grid-rows-[auto_4.2vmin_minmax(0,1fr)]');
-    expect(html).toContain('data-rings="row"');
-    expect(html.match(/h-\[6.1vmin\] w-\[1.7vmin\]/g)).toHaveLength(14);
+    expect(html).toMatch(/data-mat="row" class="[^"]*color-sugar[^"]*mx-\[2\.5vmin\]"/);
+    expect(html.indexOf('>left<')).toBeLessThan(html.indexOf('data-mat="row"'));
+    expect(html.indexOf('data-mat="row"')).toBeLessThan(html.indexOf('>right<'));
   });
 
-  it('puts the code on a strip of tape under the book, the code first in portrait', () => {
+  it('lets a sheet’s content scroll inside the paper rather than clip it', () => {
+    expect(desk('landscape')).toMatch(
+      /<div class="relative size-full overflow-y-auto overscroll-contain p-\[3vmin\]"><p>left/,
+    );
+  });
+
+  it('puts the code on a strip of kraft tape under the sheets in Nunito, the code first in portrait', () => {
     const land = desk('landscape');
     expect(land).toContain('data-code-strip');
-    expect(land).toContain('data-tape="wide"');
+    expect(land).toMatch(/data-tape="wide" class="kraft-tape/);
     expect(land).toMatch(/sketchy\.kimnejudne\.dev · <strong[^>]*>KPRW<\/strong>/);
-    expect(land).toMatch(/font-num/);
+    expect(land).toMatch(/font-num text-\[max\(2\.8vmin,14px\)\] font-black text-ink/);
     expect(desk('portrait')).toMatch(/<strong[^>]*>KPRW<\/strong> · sketchy\.kimnejudne\.dev/);
   });
 
@@ -117,15 +131,26 @@ describe('the notebook on the desk', () => {
     expect(desk('landscape', null)).not.toContain('data-code-strip');
   });
 
-  it('is one page with no rings for `single`', () => {
+  it('is one sheet with no mat for `single`', () => {
     const html = renderToStaticMarkup(
       <ScreenDesk layout="landscape" code="KPRW" single={<p>one</p>} />,
     );
     expect(html).toContain('>one<');
-    expect(html).not.toContain('data-rings');
+    expect(html.match(/data-sheet="grain"/g)).toHaveLength(1);
+    expect(html).not.toContain('data-mat');
+    expect(html).not.toContain('data-page');
   });
 
-  it('sizes the book in vmin, leaving room for the tabs only when there are players', () => {
+  it('gives the square turn spread the sheets’ whole height, with no border to take off', () => {
+    const html = renderToStaticMarkup(
+      <ScreenDesk layout="landscape" code="KPRW" square left="l" right="r" />,
+    );
+    expect(html).toContain(
+      'grid-template-columns:min(100cqh, calc(100cqw - 4.7vmin - 31vmin)) 4.7vmin minmax(0, 1fr)',
+    );
+  });
+
+  it('sizes the desk in vmin, leaving room for the tabs only when there are players', () => {
     const none = desk('landscape');
     const tabs = renderToStaticMarkup(
       <ScreenDesk layout="landscape" code="KPRW" players={players(3)} left="l" right="r" />,
@@ -135,7 +160,7 @@ describe('the notebook on the desk', () => {
   });
 });
 
-describe('the index tabs', () => {
+describe('the card tags', () => {
   it('follow the view’s turn order, each with the avatar and the name', () => {
     const html = renderToStaticMarkup(<PlayerTabs players={players(5)} layout="landscape" />);
     const at = NAMES.slice(0, 5).map((n) => html.indexOf(`>${n}<`));
@@ -144,13 +169,13 @@ describe('the index tabs', () => {
     expect(html.match(/data-avatar/g)).toHaveLength(5);
   });
 
-  it('stand in a landscape column, paper with an ink border, the crayon on the left edge', () => {
+  it('stand in a landscape column, grained card, the colour peeking out on the left', () => {
     const html = renderToStaticMarkup(<PlayerTabs players={players(2)} layout="landscape" />);
     expect(html).toContain('data-tabs="landscape"');
-    expect(html).toContain('border-l-[1.4vmin]');
-    expect(html).toContain(`border-left-color:${PLAYER_COLORS[1]}`);
-    expect(html).toContain('border-ink bg-paper');
-    expect(html).toContain('shadow-[0.42vmin_0.42vmin_0_var(--color-ink)]');
+    expect(html).toContain('rounded-[1.9vmin] [background:var(--paper-grain),var(--color-card)]');
+    expect(html).toContain(`box-shadow:-1.1vmin 0 0 0 ${PLAYER_COLORS[1]}, var(--shadow-card)`);
+    expect(html).toMatch(/data-tab="p1" class="[^"]*pl-\[1\.1vmin\]"/);
+    expect(html).not.toMatch(/border-ink|bg-paper|border-l-|_0_var\(--color-ink\)/);
   });
 
   it('write names at 3.6 vmin or more in landscape (≥ 3.5 vh on a TV)', () => {
@@ -172,11 +197,12 @@ describe('the index tabs', () => {
     expect(html.match(/data-tab="/g)).toHaveLength(12);
   });
 
-  it('run along the bottom in portrait, crayon on top, two rows above six players', () => {
+  it('run along the bottom in portrait, the colour peeking out on top, two rows above six players', () => {
     const six = renderToStaticMarkup(<PlayerTabs players={players(6)} layout="portrait" />);
     expect(six).toContain('data-tabs="portrait"');
-    expect(six).toContain('border-t-[1.4vmin]');
-    expect(six).toContain(`border-top-color:${PLAYER_COLORS[0]}`);
+    expect(six).toContain(`box-shadow:0 -1.1vmin 0 0 ${PLAYER_COLORS[0]}, var(--shadow-card)`);
+    expect(six).toMatch(/data-tab="p0" class="[^"]*pt-\[1\.1vmin\]"/);
+    expect(six).not.toContain('border-t-');
     expect(six).toContain('grid-template-rows:minmax(0, 1fr)');
     const twelve = renderToStaticMarkup(<PlayerTabs players={players(12)} layout="portrait" />);
     expect(twelve).toContain('grid-template-columns:repeat(6, minmax(0, 1fr))');
@@ -189,11 +215,17 @@ describe('the index tabs', () => {
     expect(html).toContain('grid-template-columns:repeat(4, minmax(0, 1fr))');
   });
 
-  it('crown the host on the avatar, fade an offline player, and are buttons only with onSelect', () => {
+  it('crown the host on the avatar, fade an offline player’s avatar, and are buttons only with onSelect', () => {
     const list = [chip(0), chip(1, { connected: false })];
     const html = renderToStaticMarkup(<PlayerTabs players={list} layout="landscape" />);
     expect(html).toContain('👑');
-    expect(html).toContain('opacity-60');
+    // The offline name turns soft rather than fading below 4.5:1.
+    expect(html).toMatch(
+      /data-tab="p1"[^>]*><span class="[^"]*text-soft"[^>]*><span aria-hidden="true" class="relative inline-flex shrink-0 opacity-60"/,
+    );
+    expect(html).toMatch(
+      /data-tab="p0"[^>]*><span class="[^"]*text-ink"[^>]*><span aria-hidden="true" class="relative inline-flex shrink-0"/,
+    );
     expect(html).not.toContain('<button');
     const host = renderToStaticMarkup(
       <PlayerTabs players={list} layout="landscape" onSelect={() => {}} />,
@@ -208,35 +240,40 @@ describe('the lobby spread', () => {
       <ScreenLobby view={lobby(host, n)} socket={{} as GameSocket} t={t} layout={layout} />,
     );
 
-  it('writes the logo, "Join at …", the code as 4 Nunito cells on pen underlines and the taped QR', () => {
+  it('writes the logo, "Join at …", the code as 4 Nunito cells on pen underlines and the QR on a taped card', () => {
     const html = render(false);
     const logo = html.indexOf('Sketchy');
     const join = html.indexOf('Join at sketchy.kimnejudne.dev');
     const cells = html.match(/border-pen text-center font-num[^"]*">([A-Z])</g);
     expect(cells).toHaveLength(4);
     expect(html).toContain('<p class="sr-only">Code: KPRW</p>');
-    const tape = html.indexOf('data-tape="tl"');
+    const tape = html.indexOf('data-tape="tl" class="kraft-tape');
     const qr = html.indexOf('Scan to join');
     expect(logo).toBeGreaterThan(-1);
     expect(join).toBeGreaterThan(logo);
     expect(tape).toBeGreaterThan(join);
     expect(qr).toBeGreaterThan(tape);
-    expect(html).toContain('bg-canvas text-ink');
+    expect(html).toMatch(
+      /class="relative shrink-0 rounded-\[1\.1vmin\] bg-card p-\[1\.1vmin\] shadow-card"><span aria-hidden="true" data-tape="tl"/,
+    );
+    expect(html).toMatch(/<svg role="img"[^>]*class="[^"]*bg-card text-ink"/);
+    // The pen scribble under the logo is gone.
+    expect(html).toContain(
+      '<h1 class="text-[max(8.9vmin,32px)] leading-none font-normal">Sketchy</h1>',
+    );
   });
 
-  it('numbers How to play in pen circles, the copy whole for screen readers', () => {
+  it('lists How to play under a sentence-case label in soft, each step as the copy writes it', () => {
     const html = render(false);
+    expect(html).toMatch(/<h2 id="how-to-play" class="[^"]*text-soft">How to play<\/h2>/);
+    expect(html).not.toContain('sr-only">How to play');
     for (const [i, step] of [
       'One person draws on their phone',
       'Everyone else types guesses 🤫',
       'Faster = more points',
     ].entries()) {
-      expect(html).toContain(`<span class="sr-only">${i + 1} · ${step}</span>`);
-      expect(html).toContain(`<span aria-hidden="true">${step}</span>`);
+      expect(html).toContain(`<li>${i + 1} · ${step}</li>`);
     }
-    expect(
-      html.match(/rounded-full border-\[length:max\(2px,0\.35vmin\)\] border-pen/g),
-    ).toHaveLength(3);
   });
 
   it('has on the right page "Who’s here", the hosting line, the settings line and Start', () => {
@@ -252,7 +289,10 @@ describe('the lobby spread', () => {
     ].map((s) => html.indexOf(s, right));
     expect(order.every((x) => x > right)).toBe(true);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
-    expect(html).toMatch(/sketch-border[^"]*bg-hl text-ink[^"]*">Start game/);
+    expect(html).toMatch(/class="card-stock [^"]*card-stock-primary text-ink[^"]*">Start game/);
+    for (const label of ['Settings', 'Add your own words'])
+      expect(html).toMatch(new RegExp(`class="card-stock [^"]*min-h-11![^"]*"[^>]*>[^<]*${label}`));
+    expect(html).not.toMatch(/sketch-border|_0_var\(--color-ink\)/);
   });
 
   it('shows the waiting line without the token, and no buttons at all', () => {
@@ -273,29 +313,37 @@ describe('the lobby spread', () => {
     expect(render(true, 'landscape')).toMatch(/w-full[^"]*">Start game/);
   });
 
-  it('writes "Keep this device plugged in" on a sticky note', () => {
+  it('writes "Keep this device plugged in" on a grained sticky note', () => {
     pointer.coarse = true;
-    expect(render(false)).toMatch(/bg-sticky[^"]*">🔌 Keep this device plugged in/);
+    expect(render(false)).toMatch(
+      /var\(--color-sticky\)\][^"]*shadow-card">🔌 Keep this device plugged in/,
+    );
   });
 });
 
 describe('the Tap to start veil and "Jun is back"', () => {
-  it('is a paper veil with the label on the highlighter and the hint in soft', () => {
+  it('is a paper veil with the label on a big pear card and the hint in soft', () => {
     const html = renderToStaticMarkup(<StartOverlay coarse onStart={() => {}} t={t} />);
     expect(html).toContain('bg-paper/95');
     expect(html).toContain('font-hand text-ink');
-    expect(html).toMatch(/class="highlight[^"]*">Tap to start</);
+    expect(html).toMatch(
+      /class="card-stock card-stock-primary [^"]*text-\[max\(10vmin,40px\)\][^"]*">Tap to start</,
+    );
     expect(html).toMatch(/text-soft">Turns on sound/);
+    expect(html).not.toContain('highlight');
   });
 
-  it('writes "Jun is back (new phone)" on a hand-bordered sticky note', () => {
+  it('writes "Jun is back (new phone)" on a grained sticky note with the card shadow', () => {
     const html = renderToStaticMarkup(<RejoinedToast name="Jun" t={t} />);
-    expect(html).toMatch(/sketch-border bg-sticky[^"]*text-ink/);
+    expect(html).toMatch(
+      /\[background:var\(--paper-grain\),var\(--color-sticky\)\][^"]*text-ink shadow-card/,
+    );
+    expect(html).not.toMatch(/sketch-border|_0_var\(--color-ink\)/);
   });
 });
 
 describe('the restyled files', () => {
-  it('use only the sketchbook tokens: no hex, no white/NN, no display face', () => {
+  it('use only the Craft tokens: no hex, no white/NN, no display face, no sketchbook primitive', () => {
     for (const file of [
       './ScreenDesk.tsx',
       './PlayerChip.tsx',
@@ -307,12 +355,15 @@ describe('the restyled files', () => {
       const src = read(file);
       expect(src, file).not.toMatch(/#[0-9A-Fa-f]{3,8}\b/);
       expect(src, file).not.toMatch(/white\/\d|text-white|bg-white|font-display/);
+      expect(src, file).not.toMatch(
+        /paper-dots|paper-ruled|sketch-border|wobbly|index-card|SpiralRings|sketch\/Tape|sketch\/Stamp|sketch\/Highlight|sketchButtonClass|_0_var\(--color-ink\)/,
+      );
     }
   });
 
-  it('puts the desk behind every Screen page', () => {
+  it('puts the grained kraft desk behind every Screen page', () => {
     expect(read('../../pages/Screen.tsx')).toMatch(
-      /<main className="[^"]*bg-desk[^"]*font-hand text-ink/,
+      /<main\s+className=\{`relative h-dvh w-screen overflow-hidden \$\{DESK\}[^`]*font-hand text-ink/,
     );
   });
 });

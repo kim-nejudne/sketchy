@@ -114,11 +114,11 @@ const row = (html: string, pid: string) => {
 };
 
 describe('the scoreboard page (F66)', () => {
-  it('is one dot-grid page in the book, "Round 1 of 2 done", with no tabs and the code strip', () => {
+  it('is one grained sheet on the desk, "Round 1 of 2 done", with no tabs and the code strip', () => {
     const html = render(view('SCOREBOARD'));
     expect(html).toContain('data-book');
     expect(html).not.toContain('data-page=');
-    expect(html).toContain('paper-dots');
+    expect(html).toContain('data-sheet="grain"');
     expect(html).toContain('Round 1 of 2 done');
     expect(html).not.toContain('data-tab');
     expect(html).toContain('data-code-strip');
@@ -326,8 +326,9 @@ describe('the final page (F66)', () => {
 
   it('the gallery is taped white sheets, two rows from five drawings, sized from the page', () => {
     const html = render(final());
-    expect(html.match(/data-sheet/g)).toHaveLength(5);
-    const sheet = html.slice(html.indexOf('data-sheet'));
+    // `data-sheet="true"` is a gallery sheet; the desk's torn sheets are `data-sheet="grain"`.
+    expect(html.match(/data-sheet="true"/g)).toHaveLength(5);
+    const sheet = html.slice(html.indexOf('data-sheet="true"'));
     expect(sheet).toMatch(/<button[^>]*bg-canvas/);
     expect(sheet.slice(0, sheet.indexOf('</li>'))).toContain('data-tape="top"');
     expect(html).toContain('grid-template-rows:repeat(2, minmax(0, 1fr))');
@@ -355,21 +356,21 @@ describe('the final page (F66)', () => {
   it('portrait puts Rematch and Back to lobby beside the title, so the gallery keeps its height', () => {
     const host = { host: { customWords: 0 } } as unknown as Partial<ScreenView>;
     const html = render(final(host), 'portrait', true);
-    const rings = html.indexOf('data-rings="row"');
+    const mat = html.indexOf('data-mat="row"');
     expect(html.indexOf('data-final-action="rematch"')).toBeGreaterThan(
       html.indexOf('Final scores'),
     );
     expect(html.indexOf('data-final-action="rematch"')).toBeLessThan(html.indexOf('data-podium'));
-    expect(html.indexOf('data-final-action="rematch"')).toBeLessThan(rings);
+    expect(html.indexOf('data-final-action="rematch"')).toBeLessThan(mat);
     expect(html.match(/data-final-action="rematch"/g)).toHaveLength(1);
   });
 
   it('portrait stacks the podium page over the gallery page', () => {
     const html = render(final(), 'portrait');
     expect(html).toContain('data-desk="portrait"');
-    expect(html).toContain('data-rings="row"');
-    expect(html.indexOf('data-podium')).toBeLessThan(html.indexOf('data-rings="row"'));
-    expect(html.indexOf('data-gallery')).toBeGreaterThan(html.indexOf('data-rings="row"'));
+    expect(html).toContain('data-mat="row"');
+    expect(html.indexOf('data-podium')).toBeLessThan(html.indexOf('data-mat="row"'));
+    expect(html.indexOf('data-gallery')).toBeGreaterThan(html.indexOf('data-mat="row"'));
   });
 
   it('Tonight is a ruled paper card, not the old dark panel', () => {
