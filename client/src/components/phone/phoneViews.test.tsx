@@ -602,6 +602,40 @@ describe('the join form’s avatar grid (F53)', () => {
     const html = form();
     expect(html.indexOf('type="submit"')).toBeLessThan(html.indexOf('aria-pressed'));
   });
+
+  // Craft look (F87).
+  it('has a card-stock name field with the pen focus ring, and the pear Join card button', () => {
+    const html = form();
+    const input = html.match(/<input id="name"[^>]*class="([^"]*)"/)![1]!;
+    expect(input).toContain('rounded-input bg-card');
+    expect(input).toContain('shadow-[inset_0_0_0_1.5px_var(--color-soft)]');
+    expect(input).toContain('focus-visible:outline-pen');
+    expect(input).toContain('caret-pen');
+    // `outline-none` and `outline-hidden` set the outline style to none, hiding the ring (F87 ux review).
+    expect(input).not.toMatch(/outline-(none|hidden)/);
+    expect(html).toMatch(/<button type="submit" data-variant="primary" class="card-stock /);
+    expect(html).not.toMatch(/sketch-border|wobbly|_0_var\(--color-ink\)/);
+  });
+
+  it('draws each avatar as a disc of at least 44 px, the picked one pear in an ink ring', () => {
+    const html = form();
+    const cells = [
+      ...html.matchAll(
+        /<button type="button" aria-label="Avatar ([^"]+)" aria-pressed="(true|false)" class="([^"]*)"/g,
+      ),
+    ];
+    expect(cells).toHaveLength(AVATARS.length);
+    for (const [, , pressed, cls] of cells) {
+      expect(cls).toContain('rounded-full');
+      expect(cls).toContain('aspect-square min-h-11');
+      expect(cls).toContain('var(--shadow-card)');
+      expect(cls).toContain(
+        pressed === 'true'
+          ? 'shadow-[inset_0_0_0_3px_var(--color-ink),var(--shadow-card)]'
+          : 'shadow-[inset_0_0_0_1.5px_var(--color-edge),var(--shadow-card)]',
+      );
+    }
+  });
 });
 
 describe('TakeOverPrompt (F42)', () => {
@@ -613,6 +647,7 @@ describe('TakeOverPrompt (F42)', () => {
   it('asks "Are you Jun?" with Rejoin as Jun and Pick another name', () => {
     const html = render(false);
     expect(html).toContain('Are you Jun?');
+    expect(html.match(/class="card-stock /g)).toHaveLength(2);
     expect(html).toContain('>Rejoin as Jun</button>');
     expect(html).toContain('>Pick another name</button>');
     expect(html).not.toContain('disabled=""');

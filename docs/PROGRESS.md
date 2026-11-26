@@ -106,8 +106,74 @@ Things only Kim can do: real phones and devices, mobile data, and reviewing word
 - [ ] F84 (generation spend on the droplet): after F83's key is set and the deploy is done, sign in at https://sketchy.kimnejudne.dev/admin and generate one category of 40 words · the **This month**, **All time** and **Last generation** tiles show a few cents (expect about $0.05–0.10), **History (1)** lists it with "N of 40 kept", and the amount is close to the usage shown in the Anthropic console for that key. On the droplet, `ls -l /opt/sketchy/data/generation-history.json` exists, owned by 1000. To change the cap, append `SKETCHY_GENERATION_CAP_USD=…` to `/opt/sketchy/.env` as `deploy` (see F83's check) and restart; with `0.01` after one generation, Generate is held with "This month's generation spend is $0.0…, and the cap is $0.0100 … opens again on 1 December (UTC)."
 - [ ] F85 (M14 end to end on live, laptop plus real phones): follow README → **Admin**. (1) As root on the droplet, check `grep -c '^SKETCHY_ADMIN_SETUP_CODE=' /opt/sketchy/.env` is 1, and add the key with the README's `read -rs KEY … runuser -u deploy -- tee -a` line, then `cd /opt/sketchy && docker compose up -d` and `docker compose logs app | grep -E 'Admin:|Word generation'`. (2) On the laptop open https://sketchy.kimnejudne.dev/admin, set the password with the setup code, **Sign out**, sign in again. (3) Sign out, use **Forgot password?** with the setup code and a new password, sign in with it; the old password must be refused. (4) Generate a category (e.g. "Kitchen gadgets", 40), review it, untick a couple, **Save**, then untick **Hidden** on it. (5) Open the lobby on the TV, join 3 real phones (one on mobile data), tick only that category in the picker and play a full cycle. (6) Back to lobby, tick everything except **Spicy** and play another cycle · the log lines name the mode and never print the code or key; the old password is refused after the reset; the generated category plays and its chip shows on the Screen and phones after each choice; with Spicy unticked no word from 🌶️ Spicy ever appears in the drawer's three choices or at a reveal; the spend tiles show the generation's cost.
 - [ ] F86 (Craft primitives on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/dev/sketch` on an iPhone (Safari) and the budget Android (Chrome), and scroll to the kraft section under the sketchbook one · both sheets have a torn top edge with a pale fibre line under the tear and a soft shadow (no straight top edge, no missing paper: the iOS mask works); the grain is a fine speckle, not blotches; pressing Join, Start and Tap again moves each card down onto its edge with no lag; scrolling the page stays smooth on the Android (grain and the sheets' drop-shadow filter repaint cheaply); the kraft tape has torn long edges; the stickers' figures are level while the pill tilts.
+- [ ] F87 (Craft landing and join form on real phones): `npm run dev` + `npm run lan`, then open `http://<laptop-ip>:5173/` on an iPhone (Safari) and the budget Android (Chrome); on the laptop, start a game and scan its QR with each phone · the landing is a cream sheet torn along its top under a strip of kraft, with both cards (tape on top) and Start on screen without scrolling; tapping the code cells brings up the keyboard and typed letters fill the cells in capitals; on the join form the name field shows a blue ring when focused and typing in it doesn't lag (the sheet's shadow filter), the avatar discs are easy to hit, and the page scrolls smoothly if the keyboard pushes the grid below; with the iPhone in landscape and on a notched phone, the sheet's text stays clear of the notch and home bar.
 
 <!-- entries below, newest first -->
+
+## F87 — Craft landing and join form (2026-11-26)
+**What changed:** **New dependencies:** none.
+- **Landing (`pages/Landing.tsx`):**
+  - On a phone, the page is a grained `Sheet` torn along its top, under a 30 px (`TORN_ROW_PX`) row of kraft `DESK`.
+  - The logo is "Sketchy" alone, without the pen scribble. The tag line keeps "drawing game" on the pear band.
+  - Both cards are cut card: grain on `card`, with `rounded-card`, `shadow-card` and `KraftTape` on top. Start's card is faint pear (`hl` 22% over `card`).
+  - Join is the primary card button and Start the ghost one, both `full` (60 px, 28 px type), as in the mockup.
+  - On `lg`, one large sheet sits 34 px in from the desk's edges, with the two columns and the umbrella `InkReplay`. The replay is static under reduced motion, as before.
+  - The code field's focus outline is now 3 px, and the Start hint is `lg:text-xl`.
+  - Unchanged: the code cells, `cleanCode`, the exists-check and Start.
+- **Join form (`phone/JoinForm.tsx`):**
+  - The name field is a card-stock input: `card`, `rounded-input`, a 1.5 px inset outline in `soft`, a `pen` caret and the `pen` focus ring.
+  - Join is a `CardButton`, and so are both buttons of `TakeOverPrompt`.
+- **Avatar picker (`phone/AvatarPicker.tsx`):** the cells are discs of grained card with a 1.5 px `edge` ring and `shadow-card`. The picked disc is pear with a 3 px `ink` ring, and the focus offset is 2 px. The change avatar dialog shares the picker, so it has the discs too.
+- **`pages/Play.tsx`:** a `TornPage` (desk row plus `Sheet`) replaces `PAPER_PAGE` and the rings for the join form, the take-over question, connecting and ended.
+- **`craft/Sheet.tsx`:** exports `DESK`, the kraft desk background (grain, fibre, `desk`).
+
+**Sizes:** `npm run size` gives join JS **118.1 of 120 KB** and CSS and fonts **55.9 of 59.0 KB**.
+
+**Decisions:** DECISIONS row 113:
+- `DESK`.
+- The laptop sheet's 34 px inset at `lg`.
+- Full card buttons on the landing.
+- `TornPage` for Play's off-pad pages.
+- The avatar disc states.
+- The name field without grain.
+
+**Verification:**
+- `/verify` is green: format, lint, typecheck, **2079 tests** in 143 files, and build.
+- **Tests:**
+  - `Landing.test.tsx` was rewritten for the Craft look, going from 4 to 6 look cases: the sheet and desk, the cards and tape, the card buttons, and no scribble or rings.
+  - `phoneViews.test.tsx` gained 2 join-form cases (the card-stock field without `outline-none` or `outline-hidden`, and the avatar discs) and a card-stock check on `TakeOverPrompt`.
+- **Playtest `.playtest/F87/`** (gitignored). `scenario.ts` passes 8 of 8 steps with no console errors:
+  - The phone landing at 360×560, 390×664 and 412×780 has no overflow or scroll, and Join is on screen.
+  - The code field: "ab" then "cd" gives `ABCD`, and `ZZZZ` is refused.
+  - The laptop landing at 1920×1080 has two columns, and under reduced motion no animation runs.
+  - Start makes a room, and the phone joins it with the lowercase code.
+  - The join form at all three phone sizes: no overflow, and Join on screen.
+  - The avatar discs are at least 44 px; the smallest is 49.7.
+  - Ana joins and shows on the Screen.
+- **More sizes (`sizes.mjs`):** no overflow at 390×664, 412×780, 1280×720, 1024×768 or 768×1024.
+- **Focus (`focus.mjs`):** a keyboard Tab to the name field gives a solid 3 px `pen` outline, 2 px out (`join-focus-360.png`).
+- **Mockup comparison:** `mockup-phone.png` and `mockup-laptop.png` sit next to `landing-*.png`. The look matches.
+- **What still differs from `craft.html`:**
+  - Join is disabled (half opacity) until 4 letters are in, where the mockup shows `KPRW` filled.
+  - Below `lg` (a 768 px tablet), the phone column sits on a full-width sheet.
+  - The change avatar dialog's own paper is still dot grid (F88 restyles that dialog).
+  - `Play.tsx` still holds the live view's rings, toasts and hard shadows, for F88–F91.
+- **Done-when evidence:**
+  1. CRAFT.md's Definition of done is met for the landing and join surfaces: the touched component files pass the grep apart from `Play.tsx`'s live view (DECISIONS 113 (4)), and the look tests were rewritten with more cases.
+  2. The phone landing: `Landing.test` "is a grained sheet torn…" and "puts both cards on cut card…", plus playtest steps 1–2.
+  3. The laptop landing: `lg:p-[34px]` and the two columns, playtest steps 3–4, and `landing-laptop-laptop.png`.
+  4. The join form: the `phoneViews` cases, playtest steps 6–7, and `focus.mjs`.
+  5. The existing `Landing` and `JoinForm` behaviour tests stay green.
+- **Reviews:**
+  - spec-checker: PASS WITH FIXES. Its Must-fixes were process items, now done: this entry, the ux review, size, and screenshots at every size. Its Should-fixes are covered by DECISIONS 113.
+  - mobile-ux-reviewer: PASS WITH FIXES. Its Must-fix was the name field's focus ring: `outline-none` set the style to `none`, so it is dropped and checked in a browser. Also done: one bottom safe-area pad instead of two, the avatar focus offset at 2 px, the code focus at 3 px, and the larger laptop hint. The admin inputs have the same ring bug and went to Backlog. The change avatar dialog's paper stays for F88.
+- No server, shared or ink code changed, so the secrets reviewer was not needed.
+
+**Notes for next session:**
+- **`TornPage`** in `Play.tsx` is the pattern for the live view (F88). It is the desk row plus `Sheet` with `flex-1 shrink-0`, so the sheet grows with a scrolling page. Use `DESK` from `craft/Sheet.tsx` for the kraft.
+- **Inputs:** never pair `outline-none` or `outline-hidden` with `focus-visible:outline-*`. Both set `--tw-outline-style: none`, so the ring never shows.
+
+**How to try it:** `npm run dev`, then open `http://localhost:5173/` at phone width and at laptop width. Start a game, then open `/play/<CODE>` in a phone-sized window for the join form. On phones, use the F87 Kim check.
 
 ## F86 — Craft foundation (2026-11-26)
 **What changed:** **New dependencies:** none.

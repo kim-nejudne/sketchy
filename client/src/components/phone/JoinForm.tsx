@@ -2,13 +2,14 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { PLAYER_NAME_MAX } from '../../../../shared/constants.js';
 import type { Avatar } from '../../../../shared/types.js';
 import type { Translate } from '../../lib/copy.js';
-import { SketchButton } from '../sketch/SketchButton.js';
+import { CardButton } from '../craft/CardButton.js';
 import { AvatarPicker } from './AvatarPicker.js';
 
 /**
  * The name step at `/play/:code`, for a phone that has never joined this room, with the avatar
  * grid under it (F53): the last avatar this phone used here, else a random one, already picked.
- * Sketchbook look (F57): `Play` puts it on dot-grid paper under the rings.
+ * Craft look (F87): `Play` puts it on a grained sheet torn from the pad; the name is a card-stock
+ * input and Join the pear card button.
  */
 export function JoinForm({
   code,
@@ -37,10 +38,7 @@ export function JoinForm({
   };
 
   return (
-    <form
-      onSubmit={submit}
-      className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pt-2 pb-[max(1rem,env(safe-area-inset-bottom))]"
-    >
+    <form onSubmit={submit} className="mx-auto flex w-full max-w-md flex-col gap-3 px-4 pt-2 pb-4">
       <h1 className="text-[32px] leading-tight font-normal break-words">
         {t('joinTitle', { code })}
       </h1>
@@ -59,11 +57,11 @@ export function JoinForm({
           spellCheck={false}
           enterKeyHint="go"
           aria-describedby="join-error"
-          className="sketch-border min-h-12 w-full min-w-0 bg-paper px-4 text-[22px] text-ink outline-none placeholder:text-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
+          className="min-h-12 w-full min-w-0 rounded-input bg-card px-4 text-[22px] text-ink shadow-[inset_0_0_0_1.5px_var(--color-soft)] caret-pen placeholder:text-soft focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen"
         />
-        <SketchButton type="submit" disabled={!trimmed || busy} className="shrink-0">
+        <CardButton type="submit" disabled={!trimmed || busy} className="shrink-0">
           {busy ? t('joining') : t('join')}
-        </SketchButton>
+        </CardButton>
       </div>
       <p id="join-error" role="alert" className="min-h-6 text-lg leading-snug text-red">
         {error}
@@ -107,12 +105,12 @@ export function TakeOverPrompt({
         {t('areYou', { name })}
       </h1>
       <p className="text-lg leading-snug text-soft">{t('areYouHint', { name })}</p>
-      <SketchButton onClick={onRejoin} disabled={busy} className="break-words">
+      <CardButton onClick={onRejoin} disabled={busy} className="break-words">
         {busy ? t('joining') : t('rejoinAs', { name })}
-      </SketchButton>
-      <SketchButton variant="ghost" onClick={onPickAnother} disabled={busy}>
+      </CardButton>
+      <CardButton variant="ghost" onClick={onPickAnother} disabled={busy}>
         {t('pickAnotherName')}
-      </SketchButton>
+      </CardButton>
     </section>
   );
 }

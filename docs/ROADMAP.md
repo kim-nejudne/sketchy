@@ -244,15 +244,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F86 Craft foundation
 
-- [ ] F87 Craft landing and join form
-  - Spec: UI by role and phase (Landing page, Look and feel); Roles and devices (Creating and joining a room); docs/design/CRAFT.md (Surfaces: Landing, Join form)
-  - Depends: F86
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The phone landing (`#craft-landing`) is a torn sheet on the kraft desk: the logo without the pen scribble, the tag line with "drawing game" on the pear band, and the Join and Start cards as card stock with kraft tape. The code cells, auto-uppercase and exists-check behave as before.
-    - The laptop landing is one torn sheet on kraft with two columns and the umbrella replay, static under reduced motion.
-    - The join form has card-stock inputs with the `pen` focus ring, avatar cells as discs ≥ 44 px, and the primary card button. It fits 360×560 with Join on screen.
-  - Tests: existing `Landing` and `JoinForm` tests stay green
+- [x] F87 Craft landing and join form
 
 - [ ] F88 Craft phone shell and lobby
   - Spec: UI by role and phase (Guesser phone, Host controls, Look and feel); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Lobby)
@@ -388,6 +380,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 ## Backlog
 
 - F86 ux review: if the Craft sheets' `paper-shadow` filter (three drop shadows) makes typing or scrolling lag on a budget Android, give `Sheet` a `shadow={false}` and use it on full-screen phone sheets.
+- Admin inputs show no keyboard focus ring: `outline-none` with `focus-visible:outline-3` resolves the style to `none` (`pages/admin/adminUi.tsx:22`, `pages/admin/Generate.tsx:184`); drop `outline-none` as F87 did for the join name field (F87 ux review).
 - Admin: push the lobby's category list to open lobbies right after an edit (today it shows on the next state emit; F81 secrets review).
 - Admin: an undo (or inline confirm) for deleting a word, and a URL per open category so Back works (F81 mobile-ux review).
 - Admin: import an Export all file (`sketchy-categories.json`, an array of packs) as a restore, with one clash choice per taken id; today import takes one category's file and refuses the array with a message (F82 spec review).

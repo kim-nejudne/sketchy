@@ -1,4 +1,12 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from 'react';
 import { Link, useNavigate, useParams } from '../lib/router.js';
 import type {
   Ack,
@@ -16,6 +24,7 @@ import { RematchOverlay } from '../components/RematchOverlay.js';
 import { HostDrawer } from '../components/phone/HostDrawer.js';
 import { JoinForm, TakeOverPrompt } from '../components/phone/JoinForm.js';
 import { SpiralRings } from '../components/sketch/SpiralRings.js';
+import { DESK, Sheet, TORN_ROW_PX } from '../components/craft/Sheet.js';
 import { PhoneLobby } from '../components/phone/PhoneLobby.js';
 import { PhoneStandings } from '../components/phone/PhoneStandings.js';
 import { WordChoice } from '../components/phone/WordChoice.js';
@@ -51,9 +60,6 @@ type Status = 'form' | 'takeOver' | 'joining' | 'live' | 'ended' | 'removed';
 
 const ACK_TIMEOUT_MS = 5000;
 const CROWN_TOAST_MS = 4000;
-/** A page of the sketchbook: dot-grid paper under the rings (the join step, connecting, ended). */
-const PAPER_PAGE =
-  'paper-dots flex h-dvh flex-col bg-paper pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)] font-hand text-ink';
 /** "You're the host now 👑" and "Need 2 players": a sticky note with a hard shadow, level. */
 const TOAST =
   'sketch-border pointer-events-none absolute left-1/2 z-50 -translate-x-1/2 bg-sticky px-4 py-1.5 text-xl whitespace-nowrap text-ink shadow-[3px_4px_0_var(--color-ink)]';
@@ -411,8 +417,7 @@ export function Play() {
 
   if (status === 'ended' || status === 'removed') {
     return (
-      <main className={PAPER_PAGE}>
-        <SpiralRings />
+      <TornPage>
         <div className="grid flex-1 place-items-center p-6 text-center">
           <div className="flex flex-col items-center gap-6">
             <h1 className="text-[30px] leading-tight">
@@ -426,14 +431,13 @@ export function Play() {
             </Link>
           </div>
         </div>
-      </main>
+      </TornPage>
     );
   }
 
   if (takeOverName !== null && (status === 'takeOver' || (status === 'joining' && !silent))) {
     return (
-      <main className={`${PAPER_PAGE} overflow-y-auto`}>
-        <SpiralRings />
+      <TornPage scroll>
         <TakeOverPrompt
           name={takeOverName}
           busy={status === 'joining'}
@@ -441,14 +445,13 @@ export function Play() {
           onPickAnother={pickAnotherName}
           t={t}
         />
-      </main>
+      </TornPage>
     );
   }
 
   if (status === 'form' || status === 'takeOver' || (status === 'joining' && !silent)) {
     return (
-      <main className={`${PAPER_PAGE} overflow-y-auto`}>
-        <SpiralRings />
+      <TornPage scroll>
         <JoinForm
           code={code}
           initialName={formName}
@@ -458,16 +461,15 @@ export function Play() {
           onJoin={startJoin}
           t={t}
         />
-      </main>
+      </TornPage>
     );
   }
 
   if (!view) {
     return (
-      <main className={PAPER_PAGE}>
-        <SpiralRings />
+      <TornPage>
         <p className="grid flex-1 place-items-center text-2xl text-soft">{t('connecting')}</p>
-      </main>
+      </TornPage>
     );
   }
 
@@ -602,6 +604,26 @@ export function Play() {
       {/* Paper veils (F61); the Host pill stays above them, so Resume and Cancel stay in reach. */}
       {view.paused && <PausedOverlay view={view} receivedAt={state!.at} variant="phone" t={t} />}
       {counting && <RematchOverlay view={view} receivedAt={state!.at} variant="phone" t={t} />}
+    </main>
+  );
+}
+
+/**
+ * A phone page off the pad (the join step, the take-over question, connecting, ended; Craft look
+ * F87): a grained sheet torn along its top, on the kraft desk that shows in the 30 px row the rings
+ * used. `scroll` lets a long page (the avatar grid) scroll, the sheet growing with it.
+ */
+function TornPage({ scroll = false, children }: { scroll?: boolean; children: ReactNode }) {
+  return (
+    <main
+      className={`${DESK} flex h-dvh flex-col pt-[env(safe-area-inset-top)] font-hand text-ink ${
+        scroll ? 'overflow-y-auto' : ''
+      }`}
+    >
+      <div aria-hidden className="shrink-0" style={{ height: TORN_ROW_PX }} />
+      <Sheet className="flex flex-1 shrink-0 flex-col pt-2 pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]">
+        {children}
+      </Sheet>
     </main>
   );
 }

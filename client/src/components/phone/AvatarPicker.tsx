@@ -5,6 +5,8 @@ import type { Translate } from '../../lib/copy.js';
 /**
  * The avatar grid (F53), adapted from Buzzr's join form (buzzer/client/src/pages/Play.tsx): the 24
  * emoji as toggle buttons, one always picked, so unlike Buzzr's a second tap doesn't clear it.
+ * Craft look (F87): each is a disc of grained card with an `edge` ring; the picked one is pear with
+ * a 3 px `ink` ring.
  */
 export function AvatarPicker({
   avatar,
@@ -27,8 +29,10 @@ export function AvatarPicker({
             aria-label={t('avatarOption', { emoji: option })}
             aria-pressed={avatar === option}
             onClick={() => onAvatar(option)}
-            className={`wobbly grid aspect-square min-h-11 place-items-center border-[2.5px] text-[26px] leading-none focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-pen ${
-              avatar === option ? 'border-ink bg-hl' : 'border-soft bg-paper'
+            className={`grid aspect-square min-h-11 place-items-center rounded-full text-[26px] leading-none focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-pen ${
+              avatar === option
+                ? '[background:var(--paper-grain),var(--color-hl)] shadow-[inset_0_0_0_3px_var(--color-ink),var(--shadow-card)]'
+                : '[background:var(--paper-grain),var(--color-card)] shadow-[inset_0_0_0_1.5px_var(--color-edge),var(--shadow-card)]'
             }`}
           >
             {option}

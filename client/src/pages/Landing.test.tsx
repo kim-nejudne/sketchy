@@ -1,5 +1,6 @@
-// The Sketchbook landing (F57): markup only. The look and the fit at 360×560 are checked by the
-// F57 playtest against the mockup; the join and start behaviour is the same code as before.
+// The Craft landing (F87, was the Sketchbook one of F57): markup only. The look and the fit at
+// 360×560 are checked by the F87 playtest against the mockup (docs/design/craft.html#craft-landing);
+// the join and start behaviour is the same code as before.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { InkReplay } from '../components/sketch/InkReplay.js';
@@ -13,10 +14,11 @@ const landing = () =>
     </MemoryRouter>,
   );
 
-describe('the landing page (F57)', () => {
+describe('the landing page (F87)', () => {
   it('has the logo, the tag line with "drawing game" on the highlighter, and both cards', () => {
     const html = landing();
-    expect(html).toMatch(/<h1[^>]*>Sketchy<span aria-hidden="true"/);
+    // The logo alone: no pen scribble under it.
+    expect(html).toMatch(/<h1[^>]*>Sketchy<\/h1>/);
     // F76: the tagline that replaced "Draw it. Guess it. Laugh.", from copy.ts.
     expect(html).toMatch(
       /<p class="[^"]*">A party <span class="highlight">drawing game<\/span> for game nights\.<\/p>/,
@@ -25,8 +27,40 @@ describe('the landing page (F57)', () => {
     expect(html).toContain('>Join a game</label>');
     expect(html).toContain('Start a game on this screen</h2>');
     expect(html).toContain('a laptop on the TV, a tablet, or a spare phone');
-    expect(html.match(/data-tape="top"/g)).toHaveLength(2);
-    expect(html).toContain('data-rings="row"');
+    expect(html).not.toContain('data-rings');
+  });
+
+  it('is a grained sheet torn along its top, on the kraft desk, under a 30 px row of desk', () => {
+    const html = landing();
+    expect(html).toMatch(
+      /^<main class="\[background:var\(--paper-grain\),var\(--paper-fibre\),var\(--color-desk\)\] /,
+    );
+    expect(html).toContain(
+      '<div aria-hidden="true" class="shrink-0 lg:hidden" style="height:30px">',
+    );
+    expect(html).toContain('data-sheet="grain"');
+    expect(html).toContain('torn-top');
+    // The laptop's one large sheet sits 34 px in from the desk's edges.
+    expect(html).toMatch(/<main class="[^"]*lg:p-\[34px\]/);
+  });
+
+  it('puts both cards on cut card with kraft tape and the card shadow, Start on faint pear', () => {
+    const html = landing();
+    const cards = [
+      ...html.matchAll(
+        /<section class="([^"]*)"><span aria-hidden="true" data-tape="top" class="kraft-tape/g,
+      ),
+    ].map((m) => m[1]!);
+    expect(cards).toHaveLength(2);
+    for (const card of cards) {
+      expect(card).toContain('rounded-card');
+      expect(card).toContain('shadow-card');
+      expect(card).toContain('var(--paper-grain)');
+    }
+    expect(cards[0]).toContain('var(--color-card)]');
+    expect(cards[1]).toContain('color-mix(in_srgb,var(--color-hl)_22%,var(--color-card))');
+    expect(html).not.toMatch(/_0_var\(--color-ink\)/);
+    expect(html).not.toMatch(/paper-dots|sketch-border|wobbly|index-card/);
   });
 
   it('keeps one real code input, labelled and uppercase, over 4 hidden cells', () => {
@@ -38,12 +72,14 @@ describe('the landing page (F57)', () => {
     expect(html.match(/<span aria-hidden="true" data-code-cell="true"/g)).toHaveLength(4);
   });
 
-  it('Join is a primary sketch button that waits for 4 letters; Start is a ghost one', () => {
+  it('Join is a primary card button that waits for 4 letters; Start is a ghost one', () => {
     const html = landing();
     expect(html).toMatch(
-      /<button type="submit" data-variant="primary" [^>]*disabled=""[^>]*>Join</,
+      /<button type="submit" data-variant="primary" class="card-stock [^"]*card-stock-primary[^"]*min-h-\[60px\] w-full[^"]*" disabled=""[^>]*>Join</,
     );
-    expect(html).toMatch(/<button type="button" data-variant="ghost" [^>]*>Start</);
+    expect(html).toMatch(
+      /<button type="button" data-variant="ghost" class="card-stock [^"]*min-h-\[60px\] w-full[^>]*>Start</,
+    );
   });
 
   it('draws the ink replay for the laptop columns only', () => {
