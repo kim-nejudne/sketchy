@@ -260,14 +260,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 
 - [x] F94 Craft Screen turn, landscape
 
-- [ ] F95 Craft Screen portrait and reveal
-  - Spec: UI by role and phase (Screen); DECISIONS "Proposed spec changes" 2026-11-26 (Craft table look); docs/design/CRAFT.md (Surfaces: Portrait and reveal)
-  - Depends: F94
-  - Done when:
-    - The M15 checks in `docs/design/CRAFT.md` (Definition of done)
-    - The portrait turn (`#craft-drawing` with `O`) puts the right sheet as a top bar over the square: timer, blanks, drawer line and the latest guess, following the spec's portrait priority (round, turn and the chip dropped). Then the horizontal `sugar` mat, the square and the tags. It fits 3:4 and 9:16.
-    - Reveal (`#craft-reveal`, both orientations) shows "It was…" and the word in Nunito 900 on the pear band, the largest text (≥ 12 vh), with `pop`. Then the "Got it" rows in corrected order, "Almost:" struck in `red` (close guesses first), the drawer line only when above 0, and "Next: Jun draws". "Nobody got it!" has no point rows. The "Got it" rows sit on 1 px solid `dot` hairlines (F94 left them dashed, DECISIONS 120).
-  - Tests: existing `ScreenTurn` reveal tests and `revealLook` green (the look test rewritten)
+- [x] F95 Craft Screen portrait and reveal
 
 - [ ] F96 Craft Screen scoreboard and final
   - Spec: UI by role and phase (Screen); Scoring; docs/design/CRAFT.md (Surfaces: Scoreboard and final, Motion)

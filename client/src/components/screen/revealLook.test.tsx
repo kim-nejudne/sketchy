@@ -1,7 +1,8 @@
-// The Screen's portrait turn and the reveal in the sketchbook (F65): the top bar over the square
-// (timer, blanks, drawer line, latest guess; no round or turn), the same height all turn long, the
-// lane between the drawing and the tabs, and the reveal: "It was…", the word on the highlighter
-// with the pop, the got-it rows, "Almost:" struck in red, the drawer's points and "Next: Jun draws".
+// The Screen's portrait turn and the reveal on the Craft table (F65; Craft look F95): the right
+// sheet as a top bar over the square (timer, blanks, category chip, drawer line, latest guess; no
+// round or turn), the same height all turn long, the mat across, the lane between the drawing and
+// the tags, and the reveal: "It was…", the word in Nunito 900 on the pear band with the pop, the
+// got-it rows on 1 px `dot` hairlines, "Almost:" struck in red, the drawer's points and "Next".
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -282,6 +283,94 @@ describe('the reveal (F65)', () => {
     expect(JSON.stringify(view('REVEAL').nextDrawer)).toBe(
       JSON.stringify({ pid: 'jun', name: 'Jun', color: JUN }),
     );
+  });
+});
+
+describe('the Craft look (F95)', () => {
+  const FOOD = { kind: 'category', title: 'Food', emoji: '🍔' } as const;
+  const withFood = (phase: ScreenView['phase']) => {
+    const v = view(phase);
+    return { ...v, turn: { ...v.turn!, category: FOOD } };
+  };
+
+  it('puts the landscape got-it rows on 1 px solid `dot` hairlines, never dashed', () => {
+    const html = render(view('REVEAL'), 'landscape');
+    const rows = [...html.matchAll(/<li data-chip="[^"]+" class="([^"]*)"/g)].map((m) => m[1]!);
+    expect(rows).toHaveLength(2);
+    for (const cls of rows) {
+      expect(cls.split(' ')).toEqual(expect.arrayContaining(['border-b', 'border-dot']));
+      expect(cls).not.toMatch(/dashed|border-b-\[/);
+    }
+    expect(read('./ScreenTurn.tsx')).not.toContain('border-dashed');
+  });
+
+  it('lays the word on the pear band: `highlight` is `hl` behind the letters, the text level', () => {
+    const css = read('../../index.css');
+    const band = css.slice(
+      css.indexOf('@utility highlight'),
+      css.indexOf('@utility', css.indexOf('@utility highlight') + 1),
+    );
+    expect(band).toContain('var(--color-hl)');
+    expect(band).toMatch(/&::before[^}]*rotate\(-1deg\)/);
+    for (const layout of ['landscape', 'portrait'] as const) {
+      const cls = /<p class="([^"]*)"[^>]*data-reveal-word/.exec(
+        render(view('REVEAL'), layout),
+      )![1]!;
+      expect(cls.split(' '), layout).toEqual(
+        expect.arrayContaining(['highlight', 'font-num', 'font-black', 'uppercase', 'text-ink']),
+      );
+      expect(cls, layout).not.toMatch(/rotate/);
+    }
+  });
+
+  it('makes the word the reveal’s largest text: 12 vh, the rest capped at 0.75 of it', () => {
+    expect(wordSize(6)).toMatch(/^min\(12vh, /);
+    // Landscape: the whole page's text; portrait: the top bar's "It was…" line.
+    expect(render(view('REVEAL'), 'landscape')).toContain(
+      'font-size:calc(min(max(3.5vh, 16px), var(--word) * 0.75) * var(--fit, 1))',
+    );
+    const bar = render(view('REVEAL'), 'portrait');
+    const top = bar.slice(bar.indexOf('data-top-bar'), bar.indexOf('It was…'));
+    expect(top).toContain('text-[min(max(3.5vmin,16px),calc(var(--word)*0.75))]');
+  });
+
+  it('keeps the category chip in the portrait top bar under the blanks (the spec’s portrait priority)', () => {
+    const html = render(withFood('DRAWING'), 'portrait');
+    const bar = html.slice(html.indexOf('data-top-bar'), html.indexOf('data-mat="row"'));
+    expect(bar.indexOf('data-category-chip')).toBeGreaterThan(
+      bar.indexOf('aria-label="7 letters"'),
+    );
+    expect(text(bar)).not.toMatch(/Round|Turn \d/);
+  });
+
+  it('sets the portrait top bar on the first torn sheet, the mat across, then the drawing’s sheet', () => {
+    for (const phase of ['DRAWING', 'REVEAL'] as const) {
+      const html = render(view(phase), 'portrait');
+      const first = html.indexOf('data-page="left"');
+      expect(first, phase).toBeGreaterThan(-1);
+      expect(html.indexOf('data-top-bar'), phase).toBeGreaterThan(first);
+      expect(html.indexOf('data-mat="row"'), phase).toBeGreaterThan(html.indexOf('data-top-bar'));
+      expect(html.indexOf('data-page="right"'), phase).toBeGreaterThan(
+        html.indexOf('data-mat="row"'),
+      );
+    }
+  });
+
+  it('heads a nobody-got-it reveal with "Nobody got it! 😱", "It was…" and the word, with no points rows', () => {
+    const v = view('REVEAL');
+    const nobody: ScreenView = {
+      ...v,
+      turn: { ...v.turn!, correct: [] },
+      players: v.players.map((p) => ({ ...p, guessed: false, turnPoints: 0 })),
+    };
+    for (const layout of ['landscape', 'portrait'] as const) {
+      const html = render(nobody, layout);
+      const out = text(html);
+      expect(out, layout).toMatch(/Nobody got it! 😱It was…/);
+      expect(out.indexOf('pillow'), layout).toBeGreaterThan(out.indexOf('It was…'));
+      expect(html, layout).not.toContain('data-chip=');
+      expect(html, layout).not.toContain('data-drawer-points');
+    }
   });
 });
 

@@ -719,7 +719,7 @@ export function RevealPanel({ view, turn, t }: { view: ScreenView; turn: TurnVie
 /**
  * Who got it (corrected order, from the server) with their points, "Almost:" with each guess
  * struck in red pen, the drawer's points (only above 0) and "Next: Jun draws". Nobody got it: no
- * points rows at all. No "+0" anywhere. Landscape: one got-it row each on a dashed rule. `compact`
+ * points rows at all. No "+0" anywhere. Landscape: one got-it row each on a 1 px `dot` hairline. `compact`
  * (the portrait lane): everything runs on as wrapped lines at a smaller size, so a full room fits.
  */
 function RevealDetails({
@@ -772,7 +772,7 @@ function RevealDetails({
         className={
           compact
             ? 'flex items-center gap-[0.6vmin]'
-            : 'flex items-center gap-[1vmin] border-b-[1.5px] border-dashed border-dot py-[0.5vmin]'
+            : 'flex items-center gap-[1vmin] border-b border-dot py-[0.5vmin]'
         }
       >
         {p && <Avatar player={p} size="1.1em" />}
