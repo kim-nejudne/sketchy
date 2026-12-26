@@ -52,7 +52,7 @@ Audience: groups of 4–6 friends, mostly millennials and Gen Z, first-timers, j
 | Who creates the room | **[decided]** The Screen device. It holds the `hostToken` and shows host controls (on-screen bar and keyboard). |
 | Host when everyone plays | **[decided]** One player holds a **host crown**. In the lobby their phone *is* the host view (big **Start game**, settings summary); once the game starts it gains a small controls drawer. It never shows the word unless that player is drawing. The crown is the main way to run the game; the Screen's controls are the fallback. |
 | Separate non-playing host remote | Not in v1 (see Open questions). A non-playing host can use the Screen's controls. |
-| Word choice | **[decided]** The drawer picks 1 of 3 words within 12 s: one easy, one medium, one hard when the deck has them. When time runs out the **easiest** word is picked for them. No skips; the host's Skip is the only exit. From the second turn on, the next drawer chooses while the Screen shows the reveal. |
+| Word choice | **[decided]** The drawer picks 1 of 3 words within the room's choosing time (`chooseSeconds`: 10, 12, 15 or 20 s, default 12): one easy, one medium, one hard when the deck has them. When time runs out the **easiest** word is picked for them. No skips; the host's Skip is the only exit. From the second turn on, the next drawer chooses while the Screen shows the reveal. |
 | Difficulty | **[decided]** Words have a difficulty (1–3) that filters which words are dealt (Easy or Mixed) and shapes the three choices. Scoring is flat. |
 | Language | **[decided]** English only, for words and UI copy, with no language setting. UI spelling is US; guesses accept US and UK spellings (alternates list both). Every word must be globally recognisable. |
 | Custom words | **[decided]** A lobby box for the group's own words. Session only, never saved. |
@@ -197,7 +197,7 @@ To cut dead air, choosing **overlaps the reveal**: entering REVEAL deals the nex
 stateDiagram-v2
   [*] --> LOBBY
   LOBBY --> CHOOSING: host start (≥2 players)
-  CHOOSING --> DRAWING: drawer picks, or 12 s up (auto-pick)
+  CHOOSING --> DRAWING: drawer picks, or chooseSeconds up (auto-pick)
   DRAWING --> REVEAL: time up, everyone guessed, host skip, drawer gone
   REVEAL --> DRAWING: next drawer (this cycle) already chose
   REVEAL --> CHOOSING: next drawer (this cycle) still choosing
@@ -217,7 +217,7 @@ Host **End game** jumps from any phase to FINAL. **Pause** is a flag over the ph
 | Phase | What happens | Lasts |
 | --- | --- | --- |
 | LOBBY | Players join; host sets settings and custom words | Until host starts |
-| CHOOSING | The drawer sees 3 words and taps one. Everyone else sees "Mika is choosing a word…". Only for the first turn of a game, or when the dealt drawer hasn't chosen by the end of REVEAL/SCOREBOARD | Until 12 s after the deal |
+| CHOOSING | The drawer sees 3 words and taps one. Everyone else sees "Mika is choosing a word…". Only for the first turn of a game, or when the dealt drawer hasn't chosen by the end of REVEAL/SCOREBOARD | Until `chooseSeconds` (default 12 s) after the deal |
 | DRAWING | The drawer draws; guessers guess; correct guesses score | `drawSeconds` (default 60 s), or less if everyone guesses |
 | REVEAL | The word, who got it and this turn's points. Meanwhile the next drawer chooses on their phone | 8 s with auto-advance, else until host taps Next |
 | SCOREBOARD | Full ranking after each cycle except the last. The next drawer may still be choosing | 6 s with auto-advance, else until Next |
@@ -251,7 +251,7 @@ Implement these in `server/reducer.ts` as a pure function `reduce(room, action, 
 | Any | `player:join`, `player:leave`, `player:rename` (LOBBY only), `host:kick`, `host:crown`, `host:settings` (LOBBY only), `host:customWords` (LOBBY only) | Same | See Reducer actions and effects |
 | Any, paused | `host:pause` / `host:resume`, connection and visibility actions | Same | See Pausing |
 
-**Deal** (a turn for the next drawer in `turnOrder`; at the end of a cycle, the next cycle's order is built first): draw 3 choices from the deck (Word selection); set `dealtAt = now`; schedule `chooseUp` at `dealtAt + CHOOSE_MS` (12 s); `fx yourTurn` to that drawer. From LOBBY or a skipped CHOOSING the dealt turn is `room.turn` and the phase is CHOOSING; from DRAWING → REVEAL it is `room.upcoming`.
+**Deal** (a turn for the next drawer in `turnOrder`; at the end of a cycle, the next cycle's order is built first): draw 3 choices from the deck (Word selection); set `dealtAt = now`; schedule `chooseUp` at `dealtAt + chooseSeconds`; `fx yourTurn` to that drawer. From LOBBY or a skipped CHOOSING the dealt turn is `room.turn` and the phase is CHOOSING; from DRAWING → REVEAL it is `room.upcoming`.
 
 **Take up** `upcoming` at the end of REVEAL or SCOREBOARD: if its drawer has left, been kicked or is disconnected, discard it (words back to the bottom of the deck; a disconnected drawer draws again from the next cycle) and deal to the following eligible drawer with a standalone CHOOSING. Otherwise `turn = upcoming`, `upcoming = null`; if its word is set, **start drawing**; if not, go to CHOOSING (the Screen shows "Jun is choosing…") with `chooseUp` still due at `dealtAt + 12 s`.
 
@@ -282,7 +282,7 @@ The reducer never sets timers. It returns `schedule` effects `{at, timer, turnId
 
 | Timer | Scheduled | Fires |
 | --- | --- | --- |
-| `chooseUp` | a deal (and again on every phase change while that choice is open) | at `dealtAt + 12 s`; carries the dealt turn's id |
+| `chooseUp` | a deal (and again on every phase change while that choice is open) | at `dealtAt + chooseSeconds`; carries the dealt turn's id |
 | `drawUp` | entering DRAWING | at `endsAt + GRACE_MS` (300 ms) |
 | `hint` | entering DRAWING with hints on | at 50% and 75% of `drawSeconds` |
 | `allGuessed` | the last eligible guesser is correct | after 1.5 s |
@@ -357,7 +357,7 @@ export interface Turn {
   cycle: number;           // 1-based
   drawerPid: string;
   choices: [WordEntry, WordEntry, WordEntry]; // easy, medium, hard when the deck has them
-  dealtAt: number;         // monotonic ms of the deal; chooseUp fires 12 s later (moved by pauses)
+  dealtAt: number;         // monotonic ms of the deal; chooseUp fires chooseSeconds later (moved by pauses)
   word: WordEntry | null;  // null until chosen
   clockStart: number | null; // monotonic ms the drawing clock started, moved forward by pauses
   endsAt: number | null;   // clockStart + drawSeconds * 1000
@@ -397,6 +397,7 @@ export interface Paused {
 
 export interface RoomSettings {
   drawSeconds: 45 | 60 | 80 | 100;     // default 60
+  chooseSeconds: 10 | 12 | 15 | 20;    // default 12
   cycles: 1 | 2 | 3;                   // default 2
   hints: boolean;                      // default true
   difficulty: 'easy' | 'mixed';        // default 'mixed'
@@ -621,7 +622,7 @@ op       = ["b", strokeId, color, size, x, y]     begin a stroke at (x, y)
          | ["u"]                                 undo the last action (a stroke or a clear)
          | ["c"]                                 clear (itself undoable)
 color    = 0–7 palette index, 8 = eraser (paints the canvas colour)
-size     = 0 | 1 | 2  (S, M, L = 4, 10, 24 grid units wide)
+size     = 0 | 1 | 2 | 3 | 4  (S, M, L, XL, XXL = 4, 10, 24, 48, 96 grid units wide)
 strokeId = 1, 2, 3 … per turn
 ```
 
@@ -718,10 +719,18 @@ Measure it with the `?debug=1` overlay (see Test plan) and a slow-motion video c
 While the drawer's page shows the draw pad:
 
 - The canvas has `touch-action: none`; the page has `overscroll-behavior: none` and the body is `position: fixed; inset: 0; overflow: hidden` (no pull-to-refresh, no rubber-banding).
-- The viewport meta is `width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no`. iOS Safari ignores `user-scalable`, so also `preventDefault()` on `gesturestart`, `gesturechange` and on `touchmove` with more than one touch, and use `touch-action: manipulation` on buttons to stop double-tap zoom.
+- The viewport meta is `width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no`. iOS Safari ignores `user-scalable`, so also `preventDefault()` on `gesturestart`, `gesturechange` and on `touchstart` and `touchmove` with more than one touch, and use `touch-action: manipulation` on buttons to stop double-tap zoom.
+- Android can force zoom on (an accessibility setting), which overrides the viewport meta and `touch-action`. So the canvas also calls `preventDefault()` on `touchstart` with one touch: once a line is under way, a pinch can no longer be cancelled. A page that is already zoomed keeps the browser's pinch, so the drawer can get back out.
+- The lobby has the same zoom lock, without the scroll lock.
 - `-webkit-touch-callout: none` and `user-select: none` on the pad and toolbar (no long-press menu or text selection).
-- Use Pointer Events. Track only the first pointer that goes down on the canvas (`setPointerCapture`); ignore any second finger or palm until it lifts. A `pointercancel` ends the stroke.
+- Use Pointer Events. The first pointer that goes down on the canvas draws (`setPointerCapture`). A second finger within 150 ms, before the first has moved 24 px, makes a pinch (Pinch zoom); ignore any later one, or a palm, until it lifts. A `pointercancel` ends the stroke.
 - Request a Screen Wake Lock while drawing (re-request on `visibilitychange`), so the phone doesn't sleep mid-drawing.
+
+### Pinch zoom
+
+- Two fingers on the drawer's pad zoom and move the drawing in one gesture, from 1x to 3x. Pinching in is the way back; below 1.15x it settles on the whole drawing. A new turn starts with the whole drawing. The lobby's doodle pad doesn't zoom.
+- It is the drawer's own view. The Screen always shows the whole drawing, points are still sent on the 1024 grid, and a brush keeps its size on the drawing.
+- One finger still draws while zoomed. The mark the first finger made before the second landed is taken back; the Screen may show a dot for a moment.
 
 ### Tools
 
@@ -730,7 +739,7 @@ Minimal on purpose: one row of colours, one row of tools. Everything is a big ta
 | Tool | Behaviour | Default |
 | --- | --- | --- |
 | Colours | 8 swatches: black `#1D1B22`, red `#E5383B`, orange `#F48C06`, yellow `#FFC300`, green `#2DC653`, blue `#2F80ED`, purple `#8E44AD`, brown `#8B5A2B` | black |
-| Size | S / M / L = 4 / 10 / 24 grid units, shown as three dots | M |
+| Size | S / M / L / XL / XXL = 4 / 10 / 24 / 48 / 96 grid units: one button that cycles them, shown as a dot and the letters | M |
 | Eraser | Paints the canvas colour at the chosen size (colour index 8). Tap a colour to leave the eraser. | off |
 | Undo | Removes the last stroke, or undoes the last Clear. Repeats back to an empty canvas. | |
 | Clear | Clears the canvas in one tap. Undoable, so no confirm dialog. | |
@@ -758,7 +767,7 @@ No fill, shapes, text or opacity in v1.
 
 ### Word pack format
 
-Words live in **categories**, held by the CategoryStore in `DATA_DIR/categories.json` (see Admin). The JSON files in `data/packs/` are only its **seed**: when `categories.json` is missing at start, the 9 repo packs are validated with zod and written into it, once. It is never re-seeded, so every category, the seeded ones included, is edited in the admin from then on. An invalid seed pack or a malformed store file stops the server with a readable error (exit 1).
+Words live in **categories**, held by the CategoryStore in `DATA_DIR/categories.json` (see Admin). The JSON files in `data/packs/` are only its **seed**: when `categories.json` is missing at start, the 12 repo packs are validated with zod and written into it, once. It is never re-seeded, so every category, the seeded ones included, is edited in the admin from then on. An invalid seed pack or a malformed store file stops the server with a readable error (exit 1).
 
 A seed pack, which is also the admin's export and import format:
 
@@ -802,7 +811,7 @@ Writing guide for packs:
 - Words must be globally recognisable: things friends anywhere see every day, food, places, animals, jobs, sports, pop culture without brand names. No country-specific items, local slang or regional dishes; nothing that needs letters or numbers to draw.
 - Every word must be drawable as a thing, a place or an action; no feelings or slang that only work as words.
 - `alt` lists every common spelling people type, in English: US and UK spellings both ways (`airplane` / `aeroplane`, `donut` / `doughnut`), irregular plurals, and common short forms (`motorbike`, `plane`).
-- The family seed packs ship ≥ 450 English words in total (about 500), each pack balanced across difficulties with about 100 difficulty-3 words, and the Spicy seed ships ≥ 60 words (roadmap M13). Kim reviewed every Spicy word.
+- The family seed packs ship ≥ 640 English words in total (about 700), each pack balanced across difficulties with about 190 difficulty-3 words, and the Spicy seed ships ≥ 60 words (roadmap M13). Kim reviewed every Spicy word.
 - The same guide applies to words added in the admin and to LLM drafts (Admin, Word generation).
 
 The Spicy category (seeded from `en-spicy`) is adult-ish English party humour: drinking, dating, hangover and party jokes (e.g. `hangover`, `walk of shame`, `beer pong`, `blind date`, `bar crawl`, `last call`). Nothing explicit, nothing that targets groups of people. It is an ordinary category with `defaultOn: false`: it is in the deck only when the host ticks it.
@@ -969,7 +978,7 @@ Why `t` is measured from the server's turn start for everyone: guessers watch th
 | Setting | Options | Default |
 | --- | --- | --- |
 | Drawing time | 45 / 60 / 80 / 100 s | 60 s |
-| Choosing time | fixed, from the deal | 12 s |
+| Choosing time | `chooseSeconds`, from the deal | 12 s |
 | Cycles (each player draws once per cycle) | 1 / 2 / 3 | 2 |
 | Letter hints | on / off | on |
 | Auto-advance (reveal and scoreboard) | on / off | on; reveal 8 s, scoreboard 6 s |
@@ -1041,7 +1050,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 │   │👑Mika│ │ Jun  │ │ Ana  │ │ Bea  │   + waiting for more…    │
 │   └──────┘ └──────┘ └──────┘ └──────┘                          │
 │   👑 Mika is hosting · tap a name to change                    │
-│   Classic · 60 s · 2 rounds · 8 categories                     │
+│   Classic · 60 s · 2 rounds · 11 categories                    │
 │                                         [ Start game ▶ ]       │
 └────────────────────────────────────────────────────────────────┘
 ```
@@ -1051,7 +1060,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 - With the token, the Screen shows Start, the settings (with the category picker, Host controls) and custom words, and "👑 Mika is hosting · tap a name to change"; tapping a chip offers "Give host crown" and "Kick" (Kick takes two taps: "Remove Jun?"). Without the token, it shows "Waiting for 👑 Mika to start". With 2 players: "Better with 3+".
 - Tablet and phone Screens show "Keep this device plugged in".
 
-**Choosing** (first turn, or when the next drawer is still choosing): the canvas area shows the drawer's name and colour large: "Mika is choosing a word…" with a ring counting down to 12 s from the deal. The sidebar shows the players.
+**Choosing** (first turn, or when the next drawer is still choosing): the canvas area shows the drawer's name and colour large: "Mika is choosing a word…" with a ring counting down the choosing time from the deal. The sidebar shows the players.
 
 **Drawing (landscape)**
 
@@ -1250,7 +1259,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 
 **On the crown holder's phone, in LOBBY**: the lobby view itself is the host view. "You're the host 👑", a big **Start game ▶** (disabled with "Need 2 players" below 2), and under it a one-line settings summary ("Classic · 60 s · 2 rounds · **Change**"). Change opens presets (Quick / Classic / Party Night, a client-side shortcut for `host:settings`), the settings, **Categories**, Add your own words and the players list (Kick in two taps, Give crown). Settings stay collapsed; the defaults are good enough that most hosts never open them. The doodle pad sits below Start.
 
-**Categories** (LOBBY, on the crown phone and in the token Screen's settings): one chip per visible category with its emoji, title and word count, ticked when it is in the game; a tap toggles it. A new room starts with the `defaultOn` categories ticked. The summary names the count ("Classic · 60 s · 2 rounds · 8 categories · **Change**"). The host's last pick is remembered on that device (localStorage) and applied to the next room it hosts, ignoring ids that no longer exist. Presets don't change categories.
+**Categories** (LOBBY, on the crown phone and in the token Screen's settings): one chip per visible category with its emoji, title and word count, ticked when it is in the game; a tap toggles it. A new room starts with the `defaultOn` categories ticked. The summary names the count ("Classic · 60 s · 2 rounds · 11 categories · **Change**"). The host's last pick is remembered on that device (localStorage) and applied to the next room it hosts, ignoring ids that no longer exist. Presets don't change categories.
 
 **Once the game has started**: a 👑 **Host** button in the top bar opens a bottom drawer over the normal player view (the player keeps playing underneath). It holds only public controls:
 
@@ -1284,6 +1293,7 @@ When the crown holder is the drawer, the drawer stays closed by default and open
 | Setting | Values | Default | Changeable |
 | --- | --- | --- | --- |
 | `drawSeconds` | 45, 60, 80, 100 | 60 | Lobby |
+| `chooseSeconds` | 10, 12, 15, 20 | 12 | Lobby |
 | `cycles` | 1, 2, 3 | 2 | Lobby |
 | `hints` | on, off | on | Lobby |
 | `difficulty` | easy, mixed | mixed | Lobby |
@@ -1300,7 +1310,7 @@ When the crown holder is the drawer, the drawer stays closed by default and open
 
 Presets are a client-side shortcut: picking one sends `host:settings` with its values.
 
-Fixed constants (in `shared/constants.ts`): choosing 12 s from the deal, reveal 8 s, scoreboard 6 s, early end 1.5 s, grace 300 ms, latency cap 250 ms, drawer-away debounce 2 s, drawer-away limit 30 s, Screen-away debounce 3 s, doodle 20 KB per player, resume countdown 3 s, rematch countdown 3 s, 2–10 players, names 1–16 characters, guesses ≤ 40 characters and 1 per 700 ms, feed of 8, room idle expiry 3 h.
+Fixed constants (in `shared/constants.ts`): reveal 8 s, scoreboard 6 s, early end 1.5 s, grace 300 ms, latency cap 250 ms, drawer-away debounce 2 s, drawer-away limit 30 s, Screen-away debounce 3 s, doodle 20 KB per player, resume countdown 3 s, rematch countdown 3 s, 2–10 players, names 1–16 characters, guesses ≤ 40 characters and 1 per 700 ms, feed of 8, room idle expiry 3 h.
 
 Screen-local (stored on the Screen device, not in the room): sound mode, fullscreen. Host-device-local: the last category pick (Host controls).
 
@@ -1523,11 +1533,11 @@ Devices: a laptop on a TV (Screen), a portrait tablet (Screen), a spare phone pr
 - [ ] First-time players join by QR and by typed code in under 15 s each; the name field is usable within 5 s of scanning on the budget Android over mobile data
 - [ ] A full Classic game (5 players, 2 cycles) runs start to finish from the crown phone only; the crown phone never shows the word except on its own turn
 - [ ] The same game runs from the Screen keyboard only, and the word never appears on the Screen before the reveal
-- [ ] Drawing on the budget Android: no page scroll, zoom, pull-to-refresh, text selection or long-press menu; a second finger does nothing; lines are smooth; the pad and both toolbar rows fit with no overflow
+- [ ] Drawing on the budget Android: no page scroll, zoom, pull-to-refresh, text selection or long-press menu; two fingers together zoom the drawing, not the page, and leave no mark; a palm or a finger that lands mid-line does nothing; the same with Chrome's Accessibility > Force enable zoom on; lines are smooth; the pad and both toolbar rows fit with no overflow
 - [ ] Lobby doodles appear as avatars on the Screen and never on another phone
 - [ ] A correct guesser's phone never shows the word; the drawer's word is small while drawing
 - [ ] From turn 2 the next drawer picks during the reveal and drawing starts straight after it
-- [ ] Drawing on the iPhone: pinch and double-tap don't zoom; the page doesn't bounce
+- [ ] Drawing on the iPhone: a pinch zooms the drawing, not the page; double-tap doesn't zoom; the page doesn't bounce
 - [ ] Ink delay by slow-motion video: median ≤ 150 ms with the drawer on mobile data
 - [ ] Every Screen: the drawing is the largest square that fits; timer, blanks and names legible from across the room (5 m for the TV, 2 m for the tablet and the phone)
 - [ ] Rotate the tablet Screen mid-turn: the layout switches and the drawing is intact
