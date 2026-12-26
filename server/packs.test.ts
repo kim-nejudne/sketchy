@@ -464,11 +464,14 @@ describe('loadPacks', () => {
     const spicy = packs.filter((p) => p.rating === 'spicy').flatMap((p) => p.words);
     const family = packs.filter((p) => p.rating === 'family').flatMap((p) => p.words);
     const forms = (w: WordEntry) => [w.word, ...w.alt];
+    // One assertion for all the pairs: hundreds of thousands of them pass the test's time limit.
+    const clashes: string[] = [];
     for (const s of spicy)
       for (const f of family) {
-        for (const form of forms(s)) expect(isCorrect(form, f), `${form} → ${f.word}`).toBe(false);
-        for (const form of forms(f)) expect(isCorrect(form, s), `${form} → ${s.word}`).toBe(false);
+        for (const form of forms(s)) if (isCorrect(form, f)) clashes.push(`${form} → ${f.word}`);
+        for (const form of forms(f)) if (isCorrect(form, s)) clashes.push(`${form} → ${s.word}`);
       }
+    expect(clashes).toEqual([]);
     for (const s of spicy)
       for (const form of forms(s)) {
         const hits = spicy.filter((w) => isCorrect(form, w) || isCorrect(`${form}s`, w));
