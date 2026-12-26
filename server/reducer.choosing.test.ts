@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { CHOOSE_MS, GRACE_MS } from '../shared/constants.js';
+import { GRACE_MS } from '../shared/constants.js';
 import type { Action, Room, RoomSettings, Turn } from '../shared/types.js';
 import { reduce } from './reducer.js';
+import { toView } from './views.js';
 import { buildSnapshot } from './snapshot.js';
 import { EN_PACK, testCategory, testPack, TEST_SNAPSHOT } from './test/packs.js';
 import {
+  CHOOSE_MS,
   SCREEN,
   SCREEN_HOST,
   T0,
@@ -70,6 +72,25 @@ describe('the deal: LOBBY → CHOOSING', () => {
       epoch: room.timerEpoch,
     });
     expect(effects.some((e) => e.type === 'inkOpen')).toBe(false);
+  });
+
+  it('gives the drawer the room’s choosing time: chooseUp and the clock both follow it', () => {
+    for (const chooseSeconds of [10, 12, 15, 20] as const) {
+      const { room: lobby } = lobbyWith({ chooseSeconds });
+      const at = T0 + 500;
+      const { room, effects } = step(
+        lobby,
+        { type: 'host:start', by: SCREEN_HOST, snapshot: TEST_SNAPSHOT },
+        at,
+      );
+      const due = effects.find((e) => e.type === 'schedule' && e.timer === 'chooseUp');
+      expect(due).toMatchObject({ at: at + chooseSeconds * 1000 });
+      expect(toView(room, { kind: 'screen', isHost: false }, at + 4000).turn!.timer).toEqual({
+        remainingMs: chooseSeconds * 1000 - 4000,
+        totalMs: chooseSeconds * 1000,
+        running: true,
+      });
+    }
   });
 
   it('deals three easy words in Easy', () => {

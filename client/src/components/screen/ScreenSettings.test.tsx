@@ -68,6 +68,7 @@ describe('Screen settings panel (F22)', () => {
     for (const label of ['Quick', 'Classic', 'Party Night']) expect(html).toContain(label);
     for (const label of [
       'Drawing time',
+      'Choosing time',
       'Rounds',
       'Hints',
       'Difficulty',
@@ -76,8 +77,8 @@ describe('Screen settings panel (F22)', () => {
     ])
       expect(html).toContain(`>${label}</legend>`);
     // English only (F69): no words or game-text setting, no language options.
-    // The presets, the 6 choice settings and Categories (which replaced Spicy words, F78).
-    expect(html.match(/<\/legend>/g)).toHaveLength(8);
+    // The presets, the 7 choice settings and Categories (which replaced Spicy words, F78).
+    expect(html.match(/<\/legend>/g)).toHaveLength(9);
     expect(html).toContain('>Categories</legend>');
     for (const gone of [
       '>Words</legend>',
@@ -87,13 +88,14 @@ describe('Screen settings panel (F22)', () => {
       'Spicy words',
     ])
       expect(html).not.toContain(gone);
-    for (const n of [45, 60, 80, 100]) expect(html).toContain(`>${n} s</button>`);
+    for (const n of [45, 60, 80, 100, 10, 12, 15, 20]) expect(html).toContain(`>${n} s</button>`);
   });
 
   it('marks Classic and each default as pressed', () => {
     expect(pressed(panel(DEFAULT_SETTINGS))).toEqual([
       'Classic60 s · 2 roundsAbout 10 min',
       '60 s',
+      '12 s',
       '2',
       'On',
       'Mixed',

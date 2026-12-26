@@ -5,6 +5,7 @@
 // them or any part of them; every client gets `toView` output.
 
 import type {
+  CHOOSE_SECONDS_CHOICES,
   CYCLES_CHOICES,
   DIFFICULTY_CHOICES,
   DRAW_SECONDS_CHOICES,
@@ -90,7 +91,7 @@ export interface Turn {
   cycle: number; // 1-based
   drawerPid: string;
   choices: [WordEntry, WordEntry, WordEntry]; // easy, medium, hard when the deck has them
-  dealtAt: number; // monotonic ms of the deal; chooseUp fires 12 s later (moved by pauses)
+  dealtAt: number; // monotonic ms of the deal; chooseUp fires chooseSeconds later (moved by pauses)
   word: WordEntry | null; // null until chosen
   clockStart: number | null; // monotonic ms the drawing clock started, moved forward by pauses
   endsAt: number | null; // clockStart + drawSeconds * 1000
@@ -145,6 +146,7 @@ export interface DrawerAway {
 
 export interface RoomSettings {
   drawSeconds: (typeof DRAW_SECONDS_CHOICES)[number]; // default 60
+  chooseSeconds: (typeof CHOOSE_SECONDS_CHOICES)[number]; // default 12
   cycles: (typeof CYCLES_CHOICES)[number]; // default 2
   hints: boolean; // default true
   difficulty: (typeof DIFFICULTY_CHOICES)[number]; // default 'mixed'
@@ -614,8 +616,8 @@ export interface SecretView {
   choices: ChoiceView[] | null; // while the choice is open
   word: ChoiceView | null; // once chosen
   /**
-   * The `upcoming` drawer's open choice (REVEAL, SCOREBOARD): time left until the auto-pick, 12 s
-   * after the deal. Null otherwise; in CHOOSING the turn's own timer shows it.
+   * The `upcoming` drawer's open choice (REVEAL, SCOREBOARD): time left until the auto-pick,
+   * `chooseSeconds` after the deal. Null otherwise; in CHOOSING the turn's own timer shows it.
    */
   chooseTimer: TimerView | null;
 }

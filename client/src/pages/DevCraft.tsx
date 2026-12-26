@@ -2,7 +2,7 @@
 // (docs/design/craft.html). App.tsx registers this route only in development builds, and the page
 // is its own lazy chunk.
 
-import { AVATARS, CHOOSE_MS, PLAYER_COLORS } from '../../../shared/constants.js';
+import { AVATARS, PLAYER_COLORS } from '../../../shared/constants.js';
 import { Avatar } from '../components/Avatar.js';
 import { CardButton } from '../components/craft/CardButton.js';
 import { KraftTape } from '../components/craft/KraftTape.js';
@@ -34,7 +34,7 @@ export default function DevCraft() {
           </div>
           <CardButton full>Start game</CardButton>
           <div className="flex items-center gap-4">
-            <CountdownRing remainingMs={10_000} totalMs={CHOOSE_MS} choosing size="58px" />
+            <CountdownRing remainingMs={10_000} totalMs={12_000} choosing size="58px" />
             <CountdownRing remainingMs={47_000} totalMs={60_000} size="64px" />
             <CountdownRing remainingMs={8_000} totalMs={60_000} size="64px" />
           </div>

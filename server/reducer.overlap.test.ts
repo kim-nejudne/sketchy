@@ -2,11 +2,12 @@
 // and SCOREBOARD. Phases, Transitions (Deal, Take up) and Scheduled effects in docs/spec.md.
 import { TEST_SNAPSHOT } from './test/packs.js';
 import { describe, expect, it } from 'vitest';
-import { CHOOSE_MS, GRACE_MS, REVEAL_MS, SCOREBOARD_MS } from '../shared/constants.js';
+import { GRACE_MS, REVEAL_MS, SCOREBOARD_MS } from '../shared/constants.js';
 import type { Action, Effect, Room, RoomSettings, TimerName } from '../shared/types.js';
 import { reduce } from './reducer.js';
 import { toView } from './views.js';
 import {
+  CHOOSE_MS,
   NEW_PHONE,
   SCREEN,
   SCREEN_HOST,
@@ -470,6 +471,22 @@ describe('the upcoming drawer’s view', () => {
     const chose = step(room, pick(pids[1]!), at + 4000).room;
     const after = toView(chose, { kind: 'player', pid: pids[1]! }, at + 5000);
     expect(after.role === 'player' && after.secret!.chooseTimer).toBeNull();
+  });
+
+  it('follows the room’s choosing time, past the end of REVEAL', () => {
+    const { room, pids, at } = revealOfTurn1({ chooseSeconds: 20 });
+    const next = toView(room, { kind: 'player', pid: pids[1]! }, at + 3000);
+    expect(next.role === 'player' && next.secret!.chooseTimer).toEqual({
+      remainingMs: 17_000,
+      totalMs: 20_000,
+      running: true,
+    });
+    const choosing = step(room, timer(room, 'revealDone'), at + REVEAL_MS);
+    expect(choosing.room.phase).toBe('CHOOSING');
+    expect(schedules(choosing.effects, 'chooseUp')[0]!.at).toBe(at + 20_000);
+    // A pause here holds what is left of the 20 s.
+    const paused = step(choosing.room, { type: 'host:pause', by: SCREEN_HOST }, at + 11_000).room;
+    expect(paused.paused!.remainingMs).toBe(9_000);
   });
 
   it('freezes the countdown while paused', () => {

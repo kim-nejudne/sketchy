@@ -6,6 +6,9 @@ import { reduce, type ReduceResult } from '../reducer.js';
 import { createRoom } from '../room.js';
 import { EN_PACK, TEST_SNAPSHOT } from './packs.js';
 
+/** How long a drawer has to pick a word at the default settings. */
+export const CHOOSE_MS = DEFAULT_SETTINGS.chooseSeconds * 1000;
+
 /** Monotonic ms at room creation in tests. */
 export const T0 = 1_000_000;
 

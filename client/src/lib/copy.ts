@@ -57,6 +57,7 @@ const EN = {
   presetCustom: 'Custom',
   presetSummary: '{preset} · {summary}',
   settingDrawSeconds: 'Drawing time',
+  settingChooseSeconds: 'Choosing time',
   settingCycles: 'Rounds',
   settingHints: 'Hints',
   settingDifficulty: 'Difficulty',

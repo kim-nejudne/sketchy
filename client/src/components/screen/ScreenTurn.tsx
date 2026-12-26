@@ -189,7 +189,7 @@ function Drawing({
 
 /**
  * CHOOSING on the drawing's page: the drawer's avatar large, "Mika is choosing a word…" with the
- * name in their colour, and the ring counting down the 12 s choice.
+ * name in their colour, and the ring counting down the choice.
  */
 function Choosing({
   view,

@@ -5,7 +5,6 @@
 import { TEST_SNAPSHOT } from './test/packs.js';
 import { describe, expect, it } from 'vitest';
 import {
-  CHOOSE_MS,
   DRAWER_AWAY_DEBOUNCE_MS,
   DRAWER_AWAY_MS,
   GRACE_MS,
@@ -17,6 +16,7 @@ import type { Action, Effect, Room, TimerName } from '../shared/types.js';
 import { reduce } from './reducer.js';
 import { drawerPoints } from './scoring.js';
 import {
+  CHOOSE_MS,
   NEW_PHONE,
   SCREEN,
   SCREEN_HOST,

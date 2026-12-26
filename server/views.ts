@@ -7,7 +7,7 @@
 // list is passed in by the gateway (visible categories only, no words) and goes to the host alone. The word and the choices go only to the
 // drawer they belong to (`secret`) until the reveal; then the word alone goes to everyone.
 
-import { ALMOST_MAX, CHOOSE_MS } from '../shared/constants.js';
+import { ALMOST_MAX } from '../shared/constants.js';
 import { normalize } from './match.js';
 import { feedText } from './profanity.js';
 import { rankPlayers } from './ranking.js';
@@ -262,8 +262,8 @@ function timerView(room: Room, turn: Turn, now: number): TimerView | null {
     totalMs = room.settings.drawSeconds * 1000;
     endsAt = turn.endsAt;
   } else if (room.phase === 'CHOOSING') {
-    totalMs = CHOOSE_MS;
-    endsAt = turn.dealtAt + CHOOSE_MS;
+    totalMs = room.settings.chooseSeconds * 1000;
+    endsAt = turn.dealtAt + totalMs;
   } else {
     return null;
   }
@@ -311,8 +311,9 @@ function secretOf(turn: Turn, choosing: boolean, chooseTimer: TimerView | null):
 /** Time left on an `upcoming` choice until its auto-pick; frozen at the pause while paused. */
 function choiceTimer(room: Room, turn: Turn, now: number): TimerView {
   const at = room.paused ? room.paused.since : now;
-  const left = Math.min(CHOOSE_MS, Math.max(0, turn.dealtAt + CHOOSE_MS - at));
-  return { remainingMs: left, totalMs: CHOOSE_MS, running: room.paused === null };
+  const totalMs = room.settings.chooseSeconds * 1000;
+  const left = Math.min(totalMs, Math.max(0, turn.dealtAt + totalMs - at));
+  return { remainingMs: left, totalMs, running: room.paused === null };
 }
 
 /** A word for its drawer: never the alternates. */

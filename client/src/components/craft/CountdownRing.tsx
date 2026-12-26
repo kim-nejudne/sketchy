@@ -1,9 +1,9 @@
-import { CHOOSE_MS, LAST_SECONDS_MS } from '../../../../shared/constants.js';
+import { LAST_SECONDS_MS } from '../../../../shared/constants.js';
 
 /**
  * What the ring shows: the fraction of time left, whether it is in its red last seconds, and the
- * seconds left rounded up. While choosing the total is the 12 s choice and the ring never turns
- * red (10 of its 12 s would be red otherwise).
+ * seconds left rounded up. While choosing the ring never turns red (most of a 10 to
+ * 20 s choice would be red otherwise).
  */
 // SPEC-QUESTION: "red at ≤ 10 s, except while choosing, where the total is 12 s" read as: no red
 // while choosing; see DECISIONS (F56).
@@ -12,9 +12,8 @@ export function ringState(
   totalMs: number,
   choosing: boolean,
 ): { fraction: number; low: boolean; seconds: number } {
-  const total = choosing ? CHOOSE_MS : totalMs;
   const left = Math.max(0, remainingMs);
-  const fraction = total > 0 ? Math.min(1, left / total) : 0;
+  const fraction = totalMs > 0 ? Math.min(1, left / totalMs) : 0;
   return {
     fraction,
     low: !choosing && left <= LAST_SECONDS_MS,

@@ -1,8 +1,8 @@
 // The countdown ring (F56): the value arc is the fraction of time left, it turns red pen in the
-// last 10 s of a turn, and while choosing it counts down the 12 s choice without turning red.
+// last 10 s of a turn, and while choosing it counts down the choice without turning red.
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import { CHOOSE_MS, LAST_SECONDS_MS } from '../../../../shared/constants.js';
+import { LAST_SECONDS_MS } from '../../../../shared/constants.js';
 import { CountdownRing, ringState } from './CountdownRing.js';
 
 describe('ringState', () => {
@@ -23,9 +23,9 @@ describe('ringState', () => {
     expect(ringState(1_000, 60_000, false).low).toBe(true);
   });
 
-  it('counts the 12 s choice while choosing and never turns low', () => {
-    expect(CHOOSE_MS).toBe(12_000);
-    expect(ringState(6_000, 60_000, true)).toEqual({ fraction: 0.5, low: false, seconds: 6 });
+  it('counts the room’s choosing time while choosing and never turns low', () => {
+    expect(ringState(5_000, 20_000, true).fraction).toBe(0.25);
+    expect(ringState(6_000, 12_000, true)).toEqual({ fraction: 0.5, low: false, seconds: 6 });
     expect(ringState(2_000, 12_000, true).low).toBe(false);
   });
 });
@@ -52,7 +52,7 @@ describe('<CountdownRing>', () => {
 
   it('stays ballpoint blue in the last seconds of choosing', () => {
     const html = renderToStaticMarkup(
-      <CountdownRing remainingMs={3_000} totalMs={CHOOSE_MS} choosing size="58px" />,
+      <CountdownRing remainingMs={3_000} totalMs={12_000} choosing size="58px" />,
     );
     expect(html).toContain('stroke-dasharray="25 100"');
     expect(html).not.toContain('stroke-red');
