@@ -28,7 +28,7 @@ const LEVEL: Record<ChoiceView['difficulty'], CopyKey> = {
 
 /**
  * The drawer's phone in CHOOSING, and the next drawer's during REVEAL and SCOREBOARD (UI by role
- * and phase, Drawer phone; Sketchbook Drawer): the heading, "Hold your phone close 🤫" and the 12 s
+ * and phase, Drawer phone; Sketchbook Drawer): the heading, "Hold your phone close 🤫" and the
  * countdown ring, then three word cards, easiest first: ruled card stock with kraft tape on top, a
  * coral level sticker and the word large (unlike the small word in the drawing bar). The server auto-picks
  * the easiest when the time runs out; the phone only sends the tap.

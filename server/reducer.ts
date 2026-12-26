@@ -11,7 +11,6 @@
 
 import {
   ALL_GUESSED_MS,
-  CHOOSE_MS,
   DEFAULT_SETTINGS,
   CLOSE_GUESSES_MAX,
   DRAWER_AWAY_DEBOUNCE_MS,
@@ -374,8 +373,8 @@ function connection(
 
 /**
  * Every phase change bumps `timerEpoch`, so the choice still open (CHOOSING's, or `upcoming`'s in
- * REVEAL and SCOREBOARD) gets its `chooseUp` again, still due 12 s after its deal. A pause ends
- * with the game (FINAL, LOBBY); otherwise it holds the new phase too (a skip or kick while
+ * REVEAL and SCOREBOARD) gets its `chooseUp` again, still due `chooseMs` after its deal. A pause
+ * ends with the game (FINAL, LOBBY); otherwise it holds the new phase too (a skip or kick while
  * paused): its timers count from now and wait for `resumeGo`, and a running 3-2-1 is re-armed.
  */
 function setPhase(d: Room, phase: Phase, now: number, fx: Effect[]): void {
@@ -410,7 +409,7 @@ function phaseLeft(d: Room, at: number): number | null {
     d.phase === 'DRAWING'
       ? (d.turn?.endsAt ?? null)
       : d.phase === 'CHOOSING' && d.turn
-        ? d.turn.dealtAt + CHOOSE_MS
+        ? d.turn.dealtAt + chooseMs(d)
         : d.advanceAt;
   return due === null ? null : Math.max(0, due - at);
 }
@@ -423,10 +422,13 @@ function openChoice(d: Room): Turn | null {
 
 const inBetween = (phase: Phase) => phase === 'REVEAL' || phase === 'SCOREBOARD';
 
+/** How long a drawer has from the deal to pick a word. Lobby only, so it never moves mid-game. */
+const chooseMs = (d: Room) => d.settings.chooseSeconds * 1000;
+
 /** `chooseUp` for the open choice at this epoch. `resumeGo` calls it after moving `dealtAt`. */
 function scheduleChooseUp(d: Room, fx: Effect[]): void {
   const open = openChoice(d);
-  if (open) fx.push(schedule(d, 'chooseUp', open.dealtAt + CHOOSE_MS, open.id));
+  if (open) fx.push(schedule(d, 'chooseUp', open.dealtAt + chooseMs(d), open.id));
 }
 
 function start(d: Room, a: ActionOf<'host:start'>, now: number, fx: Effect[]): Handled {
@@ -614,8 +616,8 @@ function afterScoreboard(d: Room, now: number, fx: Effect[]): void {
 }
 
 /**
- * **Take up** `upcoming`: drawing at once if its word is chosen, else CHOOSING until 12 s after its
- * deal. If its drawer has left or is disconnected, the deal is discarded (its words back to the
+ * **Take up** `upcoming`: drawing at once if its word is chosen, else CHOOSING until its choice
+ * runs out. If its drawer has left or is disconnected, the deal is discarded (its words back to the
  * deck) and the following connected drawer gets a standalone CHOOSING; a disconnected drawer draws
  * again from the next cycle. A discarded first deal of a new cycle starts that cycle afresh
  * instead, so it never shows a second SCOREBOARD (DECISIONS 44).
@@ -698,7 +700,7 @@ function dealUpcoming(d: Room, now: number, fx: Effect[]): void {
 
 /**
  * **Deal**: three words off the deck for the drawer at `index`, and `fx yourTurn`. The caller puts
- * the turn in `turn` or `upcoming`; `setPhase` schedules its `chooseUp` 12 s on. The words reach
+ * the turn in `turn` or `upcoming`; `setPhase` schedules its `chooseUp`. The words reach
  * only that drawer, through their view.
  */
 function deal(d: Room, index: number, cycle: number, now: number, fx: Effect[]): Turn {

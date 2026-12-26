@@ -2,7 +2,6 @@ import { TEST_SNAPSHOT } from './test/packs.js';
 import { describe, expect, it } from 'vitest';
 import {
   ALL_GUESSED_MS,
-  CHOOSE_MS,
   CLOSE_GUESSES_MAX,
   FEED_MAX,
   GRACE_MS,
@@ -13,6 +12,7 @@ import type { Action, Room } from '../shared/types.js';
 import { reduce } from './reducer.js';
 import { guesserPoints } from './scoring.js';
 import {
+  CHOOSE_MS,
   SCREEN,
   SCREEN_HOST,
   T0,

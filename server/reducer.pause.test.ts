@@ -2,7 +2,6 @@
 // docs/spec.md.
 import { describe, expect, it } from 'vitest';
 import {
-  CHOOSE_MS,
   GRACE_MS,
   HINT_AT,
   RESUME_COUNTDOWN_MS,
@@ -13,6 +12,7 @@ import type { Action, Effect, Room, TimerName } from '../shared/types.js';
 import { reduce } from './reducer.js';
 import { guesserPoints } from './scoring.js';
 import {
+  CHOOSE_MS,
   SCREEN,
   SCREEN_HOST,
   asPlayer,

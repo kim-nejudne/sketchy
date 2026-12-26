@@ -1,5 +1,6 @@
 import { type ReactNode, type Ref, useEffect, useRef, useState } from 'react';
 import {
+  CHOOSE_SECONDS_CHOICES,
   CYCLES_CHOICES,
   DIFFICULTY_CHOICES,
   DRAW_SECONDS_CHOICES,
@@ -61,6 +62,10 @@ function rows(t: Translate): {
       label: t('settingDrawSeconds'),
       options: DRAW_SECONDS_CHOICES.map((n) => ({ value: n, label: t('secondsShort', { n }) })),
     },
+    chooseSeconds: {
+      label: t('settingChooseSeconds'),
+      options: CHOOSE_SECONDS_CHOICES.map((n) => ({ value: n, label: t('secondsShort', { n }) })),
+    },
     cycles: {
       label: t('settingCycles'),
       options: CYCLES_CHOICES.map((n) => ({ value: n, label: String(n) })),
@@ -86,6 +91,7 @@ function rows(t: Translate): {
 
 const SETTING_KEYS = [
   'drawSeconds',
+  'chooseSeconds',
   'cycles',
   'hints',
   'difficulty',

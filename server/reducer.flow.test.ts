@@ -1,10 +1,11 @@
 // Cycles, SCOREBOARD and FINAL (F20): Phases and Turn order in docs/spec.md.
 import { TEST_SNAPSHOT } from './test/packs.js';
 import { describe, expect, it } from 'vitest';
-import { CHOOSE_MS, GRACE_MS, REVEAL_MS, SCOREBOARD_MS } from '../shared/constants.js';
+import { GRACE_MS, REVEAL_MS, SCOREBOARD_MS } from '../shared/constants.js';
 import type { Action, Phase, Room, RoomSettings, TimerName } from '../shared/types.js';
 import { reduce } from './reducer.js';
 import {
+  CHOOSE_MS,
   NEW_PHONE,
   SCREEN,
   SCREEN_HOST,

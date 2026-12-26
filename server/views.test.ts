@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { CHOOSE_MS, REVEAL_MS } from '../shared/constants.js';
+import { REVEAL_MS } from '../shared/constants.js';
 import type { Action, Room, RoomSettings, Turn, View, WordEntry } from '../shared/types.js';
 import { maskWord, toView, type Viewer } from './views.js';
-import { SCREEN_HOST, asPlayer, choose, started, step } from './test/rooms.js';
+import { CHOOSE_MS, SCREEN_HOST, asPlayer, choose, started, step } from './test/rooms.js';
 import { testPack } from './test/packs.js';
 
 // Every secret starts with `qz`, so a substring search of the serialised view finds any of them.

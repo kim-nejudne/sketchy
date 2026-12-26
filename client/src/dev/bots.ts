@@ -23,7 +23,7 @@ export const BOT_GUESS_MIN_MS = 3000;
 export const BOT_GUESS_MAX_MS = 8000;
 /** One doodle step (a pen move) per tick: the doodle takes a few seconds, like a quick sketch. */
 export const DOODLE_STEP_MS = 20;
-/** A drawing bot takes this long to pick one of its three words (the auto-pick is 12 s). */
+/** A drawing bot takes this long to pick one of its three words (the auto-pick is 10 s at the soonest). */
 export const BOT_CHOOSE_MS = 1500;
 /** Socket.IO acks never time out by themselves. */
 export const BOT_ACK_TIMEOUT_MS = 5000;

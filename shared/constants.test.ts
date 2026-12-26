@@ -49,7 +49,6 @@ function deltaE(a: string, b: string): number {
 describe('fixed constants', () => {
   it('match the spec', () => {
     expect({
-      CHOOSE_MS: C.CHOOSE_MS,
       REVEAL_MS: C.REVEAL_MS,
       SCOREBOARD_MS: C.SCOREBOARD_MS,
       ALL_GUESSED_MS: C.ALL_GUESSED_MS,
@@ -90,7 +89,6 @@ describe('fixed constants', () => {
       DRAWER_SHARE: C.DRAWER_SHARE,
       HINT_AT: C.HINT_AT,
     }).toEqual({
-      CHOOSE_MS: 12_000,
       REVEAL_MS: 8_000,
       SCOREBOARD_MS: 6_000,
       ALL_GUESSED_MS: 1_500,
@@ -148,11 +146,13 @@ describe('settings', () => {
   it('defaults are valid settings and match the spec', () => {
     expect(roomSettingsSchema.parse(DEFAULT_SETTINGS)).toEqual(DEFAULT_SETTINGS);
     expect(DEFAULT_SETTINGS).toMatchObject({ drawSeconds: 60, cycles: 2, hints: true });
+    expect(DEFAULT_SETTINGS.chooseSeconds).toBe(12);
     // English only (F69): no words or copy setting. Categories replace spicy (F78).
     expect(Object.keys(DEFAULT_SETTINGS).sort()).toEqual(
       [
         'autoAdvance',
         'categories',
+        'chooseSeconds',
         'cycles',
         'difficulty',
         'drawSeconds',

@@ -18,6 +18,7 @@ import {
   AVATARS,
   CUSTOM_WORD_MAX,
   CUSTOM_WORD_MIN,
+  CHOOSE_SECONDS_CHOICES,
   CUSTOM_WORDS_MAX,
   CYCLES_CHOICES,
   DIFFICULTY_CHOICES,
@@ -110,6 +111,7 @@ export const categoryIdsSchema = z
 
 export const roomSettingsSchema = z.object({
   drawSeconds: z.literal(DRAW_SECONDS_CHOICES),
+  chooseSeconds: z.literal(CHOOSE_SECONDS_CHOICES),
   cycles: z.literal(CYCLES_CHOICES),
   hints: z.boolean(),
   difficulty: z.enum(DIFFICULTY_CHOICES),

@@ -3,7 +3,6 @@ import type { AddressInfo } from 'node:net';
 import { io as connectClient, type Socket as ClientSocket } from 'socket.io-client';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  CHOOSE_MS,
   DRAWER_AWAY_DEBOUNCE_MS,
   GRACE_MS,
   HINT_AT,
@@ -16,6 +15,7 @@ import {
   VISIBILITY_RATE_LIMIT,
   REMATCH_COUNTDOWN_MS,
 } from '../shared/constants.js';
+import { CHOOSE_MS } from './test/rooms.js';
 import type { Ack, ClientEvent, Fx, PlayerView, ScreenView, View } from '../shared/types.js';
 import { hintCount } from './hints.js';
 import { generateHostToken, hashHostToken } from './hostToken.js';

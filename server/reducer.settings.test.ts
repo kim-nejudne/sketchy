@@ -50,9 +50,18 @@ describe('host:settings in LOBBY', () => {
     }
   });
 
+  it('accepts every allowed choosing time, 12 s by default', () => {
+    expect(makeRoom().settings.chooseSeconds).toBe(12);
+    for (const chooseSeconds of [10, 12, 15, 20] as const) {
+      const { room } = step(makeRoom(), settings({ chooseSeconds }), T0);
+      expect(room.settings.chooseSeconds).toBe(chooseSeconds);
+    }
+  });
+
   it('applies every setting at once', () => {
     const all: RoomSettings = {
       drawSeconds: 45,
+      chooseSeconds: 20,
       cycles: 3,
       hints: false,
       difficulty: 'easy',
@@ -142,6 +151,7 @@ describe('host:settings mid-game: only guessFeed', () => {
     const room = inPhase(phase);
     for (const s of [
       { drawSeconds: 45 },
+      { chooseSeconds: 20 },
       { cycles: 3 },
       { hints: false },
       { difficulty: 'easy' },

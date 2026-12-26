@@ -1,0 +1,99 @@
+--- a/docs/spec.md
++++ b/docs/spec.md
+@@ -52,7 +52,7 @@
+ | Who creates the room | **[decided]** The Screen device. It holds the `hostToken` and shows host controls (on-screen bar and keyboard). |
+ | Host when everyone plays | **[decided]** One player holds a **host crown**. In the lobby their phone *is* the host view (big **Start game**, settings summary); once the game starts it gains a small controls drawer. It never shows the word unless that player is drawing. The crown is the main way to run the game; the Screen's controls are the fallback. |
+ | Separate non-playing host remote | Not in v1 (see Open questions). A non-playing host can use the Screen's controls. |
+-| Word choice | **[decided]** The drawer picks 1 of 3 words within 12 s: one easy, one medium, one hard when the deck has them. When time runs out the **easiest** word is picked for them. No skips; the host's Skip is the only exit. From the second turn on, the next drawer chooses while the Screen shows the reveal. |
++| Word choice | **[decided]** The drawer picks 1 of 3 words within the room's choosing time (`chooseSeconds`: 10, 12, 15 or 20 s, default 12): one easy, one medium, one hard when the deck has them. When time runs out the **easiest** word is picked for them. No skips; the host's Skip is the only exit. From the second turn on, the next drawer chooses while the Screen shows the reveal. |
+ | Difficulty | **[decided]** Words have a difficulty (1–3) that filters which words are dealt (Easy or Mixed) and shapes the three choices. Scoring is flat. |
+ | Language | **[decided]** English only, for words and UI copy, with no language setting. UI spelling is US; guesses accept US and UK spellings (alternates list both). Every word must be globally recognisable. |
+ | Custom words | **[decided]** A lobby box for the group's own words. Session only, never saved. |
+@@ -197,7 +197,7 @@
+ stateDiagram-v2
+   [*] --> LOBBY
+   LOBBY --> CHOOSING: host start (≥2 players)
+-  CHOOSING --> DRAWING: drawer picks, or 12 s up (auto-pick)
++  CHOOSING --> DRAWING: drawer picks, or chooseSeconds up (auto-pick)
+   DRAWING --> REVEAL: time up, everyone guessed, host skip, drawer gone
+   REVEAL --> DRAWING: next drawer (this cycle) already chose
+   REVEAL --> CHOOSING: next drawer (this cycle) still choosing
+@@ -217,7 +217,7 @@
+ | Phase | What happens | Lasts |
+ | --- | --- | --- |
+ | LOBBY | Players join; host sets settings and custom words | Until host starts |
+-| CHOOSING | The drawer sees 3 words and taps one. Everyone else sees "Mika is choosing a word…". Only for the first turn of a game, or when the dealt drawer hasn't chosen by the end of REVEAL/SCOREBOARD | Until 12 s after the deal |
++| CHOOSING | The drawer sees 3 words and taps one. Everyone else sees "Mika is choosing a word…". Only for the first turn of a game, or when the dealt drawer hasn't chosen by the end of REVEAL/SCOREBOARD | Until `chooseSeconds` (default 12 s) after the deal |
+ | DRAWING | The drawer draws; guessers guess; correct guesses score | `drawSeconds` (default 60 s), or less if everyone guesses |
+ | REVEAL | The word, who got it and this turn's points. Meanwhile the next drawer chooses on their phone | 8 s with auto-advance, else until host taps Next |
+ | SCOREBOARD | Full ranking after each cycle except the last. The next drawer may still be choosing | 6 s with auto-advance, else until Next |
+@@ -251,7 +251,7 @@
+ | Any | `player:join`, `player:leave`, `player:rename` (LOBBY only), `host:kick`, `host:crown`, `host:settings` (LOBBY only), `host:customWords` (LOBBY only) | Same | See Reducer actions and effects |
+ | Any, paused | `host:pause` / `host:resume`, connection and visibility actions | Same | See Pausing |
+ 
+-**Deal** (a turn for the next drawer in `turnOrder`; at the end of a cycle, the next cycle's order is built first): draw 3 choices from the deck (Word selection); set `dealtAt = now`; schedule `chooseUp` at `dealtAt + CHOOSE_MS` (12 s); `fx yourTurn` to that drawer. From LOBBY or a skipped CHOOSING the dealt turn is `room.turn` and the phase is CHOOSING; from DRAWING → REVEAL it is `room.upcoming`.
++**Deal** (a turn for the next drawer in `turnOrder`; at the end of a cycle, the next cycle's order is built first): draw 3 choices from the deck (Word selection); set `dealtAt = now`; schedule `chooseUp` at `dealtAt + chooseSeconds`; `fx yourTurn` to that drawer. From LOBBY or a skipped CHOOSING the dealt turn is `room.turn` and the phase is CHOOSING; from DRAWING → REVEAL it is `room.upcoming`.
+ 
+ **Take up** `upcoming` at the end of REVEAL or SCOREBOARD: if its drawer has left, been kicked or is disconnected, discard it (words back to the bottom of the deck; a disconnected drawer draws again from the next cycle) and deal to the following eligible drawer with a standalone CHOOSING. Otherwise `turn = upcoming`, `upcoming = null`; if its word is set, **start drawing**; if not, go to CHOOSING (the Screen shows "Jun is choosing…") with `chooseUp` still due at `dealtAt + 12 s`.
+ 
+@@ -282,7 +282,7 @@
+ 
+ | Timer | Scheduled | Fires |
+ | --- | --- | --- |
+-| `chooseUp` | a deal (and again on every phase change while that choice is open) | at `dealtAt + 12 s`; carries the dealt turn's id |
++| `chooseUp` | a deal (and again on every phase change while that choice is open) | at `dealtAt + chooseSeconds`; carries the dealt turn's id |
+ | `drawUp` | entering DRAWING | at `endsAt + GRACE_MS` (300 ms) |
+ | `hint` | entering DRAWING with hints on | at 50% and 75% of `drawSeconds` |
+ | `allGuessed` | the last eligible guesser is correct | after 1.5 s |
+@@ -357,7 +357,7 @@
+   cycle: number;           // 1-based
+   drawerPid: string;
+   choices: [WordEntry, WordEntry, WordEntry]; // easy, medium, hard when the deck has them
+-  dealtAt: number;         // monotonic ms of the deal; chooseUp fires 12 s later (moved by pauses)
++  dealtAt: number;         // monotonic ms of the deal; chooseUp fires chooseSeconds later (moved by pauses)
+   word: WordEntry | null;  // null until chosen
+   clockStart: number | null; // monotonic ms the drawing clock started, moved forward by pauses
+   endsAt: number | null;   // clockStart + drawSeconds * 1000
+@@ -397,6 +397,7 @@
+ 
+ export interface RoomSettings {
+   drawSeconds: 45 | 60 | 80 | 100;     // default 60
++  chooseSeconds: 10 | 12 | 15 | 20;    // default 12
+   cycles: 1 | 2 | 3;                   // default 2
+   hints: boolean;                      // default true
+   difficulty: 'easy' | 'mixed';        // default 'mixed'
+@@ -969,7 +970,7 @@
+ | Setting | Options | Default |
+ | --- | --- | --- |
+ | Drawing time | 45 / 60 / 80 / 100 s | 60 s |
+-| Choosing time | fixed, from the deal | 12 s |
++| Choosing time | `chooseSeconds`, from the deal | 12 s |
+ | Cycles (each player draws once per cycle) | 1 / 2 / 3 | 2 |
+ | Letter hints | on / off | on |
+ | Auto-advance (reveal and scoreboard) | on / off | on; reveal 8 s, scoreboard 6 s |
+@@ -1051,7 +1052,7 @@
+ - With the token, the Screen shows Start, the settings (with the category picker, Host controls) and custom words, and "👑 Mika is hosting · tap a name to change"; tapping a chip offers "Give host crown" and "Kick" (Kick takes two taps: "Remove Jun?"). Without the token, it shows "Waiting for 👑 Mika to start". With 2 players: "Better with 3+".
+ - Tablet and phone Screens show "Keep this device plugged in".
+ 
+-**Choosing** (first turn, or when the next drawer is still choosing): the canvas area shows the drawer's name and colour large: "Mika is choosing a word…" with a ring counting down to 12 s from the deal. The sidebar shows the players.
++**Choosing** (first turn, or when the next drawer is still choosing): the canvas area shows the drawer's name and colour large: "Mika is choosing a word…" with a ring counting down the choosing time from the deal. The sidebar shows the players.
+ 
+ **Drawing (landscape)**
+ 
+@@ -1284,6 +1285,7 @@
+ | Setting | Values | Default | Changeable |
+ | --- | --- | --- | --- |
+ | `drawSeconds` | 45, 60, 80, 100 | 60 | Lobby |
++| `chooseSeconds` | 10, 12, 15, 20 | 12 | Lobby |
+ | `cycles` | 1, 2, 3 | 2 | Lobby |
+ | `hints` | on, off | on | Lobby |
+ | `difficulty` | easy, mixed | mixed | Lobby |
+@@ -1300,7 +1302,7 @@
+ 
+ Presets are a client-side shortcut: picking one sends `host:settings` with its values.
+ 
+-Fixed constants (in `shared/constants.ts`): choosing 12 s from the deal, reveal 8 s, scoreboard 6 s, early end 1.5 s, grace 300 ms, latency cap 250 ms, drawer-away debounce 2 s, drawer-away limit 30 s, Screen-away debounce 3 s, doodle 20 KB per player, resume countdown 3 s, rematch countdown 3 s, 2–10 players, names 1–16 characters, guesses ≤ 40 characters and 1 per 700 ms, feed of 8, room idle expiry 3 h.
++Fixed constants (in `shared/constants.ts`): reveal 8 s, scoreboard 6 s, early end 1.5 s, grace 300 ms, latency cap 250 ms, drawer-away debounce 2 s, drawer-away limit 30 s, Screen-away debounce 3 s, doodle 20 KB per player, resume countdown 3 s, rematch countdown 3 s, 2–10 players, names 1–16 characters, guesses ≤ 40 characters and 1 per 700 ms, feed of 8, room idle expiry 3 h.
+ 
+ Screen-local (stored on the Screen device, not in the room): sound mode, fullscreen. Host-device-local: the last category pick (Host controls).
+ 

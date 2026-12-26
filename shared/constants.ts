@@ -48,8 +48,6 @@ export const NAME_OF_DISCONNECTED_ERROR = 'nameOfDisconnected';
 
 // ---------- Timings ----------
 
-/** The drawer has this long from the deal to pick a word. */
-export const CHOOSE_MS = 12_000;
 /** Auto-advance: how long REVEAL and SCOREBOARD stay up. */
 export const REVEAL_MS = 8_000;
 export const SCOREBOARD_MS = 6_000;
@@ -270,6 +268,8 @@ export const PLAYER_COLORS = [
 // ---------- Settings ----------
 
 export const DRAW_SECONDS_CHOICES = [45, 60, 80, 100] as const;
+/** The drawer has this long from the deal to pick a word. */
+export const CHOOSE_SECONDS_CHOICES = [10, 12, 15, 20] as const;
 export const CYCLES_CHOICES = [1, 2, 3] as const;
 export const DIFFICULTY_CHOICES = ['easy', 'mixed'] as const;
 export const GUESS_FEED_CHOICES = ['all', 'clean', 'off'] as const;
@@ -281,6 +281,7 @@ export const CATEGORIES_MAX = 100;
 
 export const DEFAULT_SETTINGS: RoomSettings = {
   drawSeconds: 60,
+  chooseSeconds: 12,
   cycles: 2,
   hints: true,
   difficulty: 'mixed',

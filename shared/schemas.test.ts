@@ -100,9 +100,15 @@ const cases: { [E in ClientEvent]: { valid: unknown[]; invalid: unknown[] } } = 
   'host:kick': { valid: [{ pid: 'p_1' }], invalid: [{}, { pid: '' }, { pid: 'a b' }] },
   'host:crown': { valid: [{ pid: 'p-2' }], invalid: [{}, { pid: 'x'.repeat(65) }] },
   'host:settings': {
-    valid: [{}, { drawSeconds: 80 }, { guessFeed: 'off', difficulty: 'easy', cycles: 3 }],
+    valid: [
+      {},
+      { drawSeconds: 80 },
+      { chooseSeconds: 20 },
+      { guessFeed: 'off', difficulty: 'easy', cycles: 3 },
+    ],
     invalid: [
       { drawSeconds: 50 },
+      { chooseSeconds: 60 },
       { cycles: 4 },
       { guessFeed: 'loud' },
       { drawSecs: 60 },
