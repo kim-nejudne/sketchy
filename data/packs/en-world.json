@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "id": "en-world",
+  "title": "World and Landmarks",
+  "language": "en",
+  "rating": "family",
+  "words": [
+    {
+      "id": "eiffel-tower",
+      "word": "eiffel tower",
+      "difficulty": 1
+    },
+    {
+      "id": "globe",
+      "word": "globe",
+      "difficulty": 1
+    },
+    {
+      "id": "map",
+      "word": "map",
+      "alt": ["world map"],
+      "difficulty": 1
+    },
+    {
+      "id": "passport",
+      "word": "passport",
+      "difficulty": 1
+    },
+    {
+      "id": "suitcase",
+      "word": "suitcase",
+      "alt": ["luggage", "baggage"],
+      "difficulty": 1
+    },
+    {
+      "id": "compass",
+      "word": "compass",
+      "difficulty": 1
+    },
+    {
+      "id": "igloo",
+      "word": "igloo",
+      "difficulty": 1
+    },
+    {
+      "id": "pyramid",
+      "word": "pyramid",
+      "difficulty": 1
+    },
+    {
+      "id": "canoe",
+      "word": "canoe",
+      "alt": ["kayak"],
+      "difficulty": 1
+    },
+    {
+      "id": "anchor",
+      "word": "anchor",
+      "difficulty": 1
+    },
+    {
+      "id": "palm-tree",
+      "word": "palm tree",
+      "alt": ["palm"],
+      "difficulty": 1
+    },
+    {
+      "id": "island",
+      "word": "island",
+      "alt": ["desert island"],
+      "difficulty": 1
+    },
+    {
+      "id": "flag",
+      "word": "flag",
+      "difficulty": 1
+    },
+    {
+      "id": "windmill",
+      "word": "windmill",
+      "difficulty": 1
+    },
+    {
+      "id": "postcard",
+      "word": "postcard",
+      "difficulty": 1
+    },
+    {
+      "id": "sombrero",
+      "word": "sombrero",
+      "difficulty": 1
+    },
+    {
+      "id": "chopsticks",
+      "word": "chopsticks",
+      "alt": ["chopstick"],
+      "difficulty": 1
+    },
+    {
+      "id": "binoculars",
+      "word": "binoculars",
+      "difficulty": 1
+    },
+    {
+      "id": "statue-of-liberty",
+      "word": "statue of liberty",
+      "alt": ["lady liberty"],
+      "difficulty": 2
+    },
+    {
+      "id": "big-ben",
+      "word": "big ben",
+      "difficulty": 2
+    },
+    {
+      "id": "leaning-tower-of-pisa",
+      "word": "leaning tower of pisa",
+      "alt": ["leaning tower", "tower of pisa"],
+      "difficulty": 2
+    },
+    {
+      "id": "great-wall-of-china",
+      "word": "great wall of china",
+      "alt": ["great wall"],
+      "difficulty": 2
+    },
+    {
+      "id": "taj-mahal",
+      "word": "taj mahal",
+      "difficulty": 2
+    },
+    {
+      "id": "colosseum",
+      "word": "colosseum",
+      "alt": ["coliseum"],
+      "difficulty": 2
+    },
+    {
+      "id": "stonehenge",
+      "word": "stonehenge",
+      "difficulty": 2
+    },
+    {
+      "id": "mount-fuji",
+      "word": "mount fuji",
+      "alt": ["mt fuji", "fuji"],
+      "difficulty": 2
+    },
+    {
+      "id": "golden-gate-bridge",
+      "word": "golden gate bridge",
+      "alt": ["golden gate"],
+      "difficulty": 2
+    },
+    {
+      "id": "sphinx",
+      "word": "sphinx",
+      "difficulty": 2
+    },
+    {
+      "id": "sydney-opera-house",
+      "word": "sydney opera house",
+      "alt": ["opera house"],
+      "difficulty": 2
+    },
+    {
+      "id": "easter-island",
+      "word": "easter island",
+      "alt": ["moai", "easter island head"],
+      "difficulty": 2
+    },
+    {
+      "id": "gondola",
+      "word": "gondola",
+      "difficulty": 2
+    },
+    {
+      "id": "pagoda",
+      "word": "pagoda",
+      "difficulty": 2
+    },
+    {
+      "id": "kimono",
+      "word": "kimono",
+      "difficulty": 2
+    },
+    {
+      "id": "kilt",
+      "word": "kilt",
+      "difficulty": 2
+    },
+    {
+      "id": "bagpipes",
+      "word": "bagpipes",
+      "alt": ["bagpipe"],
+      "difficulty": 2
+    },
+    {
+      "id": "totem-pole",
+      "word": "totem pole",
+      "alt": ["totem"],
+      "difficulty": 2
+    },
+    {
+      "id": "desert",
+      "word": "desert",
+      "difficulty": 2
+    },
+    {
+      "id": "iceberg",
+      "word": "iceberg",
+      "difficulty": 2
+    },
+    {
+      "id": "oasis",
+      "word": "oasis",
+      "difficulty": 2
+    },
+    {
+      "id": "rickshaw",
+      "word": "rickshaw",
+      "alt": ["tuk-tuk"],
+      "difficulty": 2
+    },
+    {
+      "id": "cable-car",
+      "word": "cable car",
+      "difficulty": 2
+    },
+    {
+      "id": "cruise-ship",
+      "word": "cruise ship",
+      "alt": ["cruise", "ocean liner"],
+      "difficulty": 2
+    },
+    {
+      "id": "double-decker-bus",
+      "word": "double-decker bus",
+      "alt": ["double-decker", "london bus"],
+      "difficulty": 2
+    },
+    {
+      "id": "nesting-dolls",
+      "word": "nesting dolls",
+      "alt": ["russian dolls", "matryoshka", "nesting doll", "russian doll"],
+      "difficulty": 2
+    },
+    {
+      "id": "mount-everest",
+      "word": "mount everest",
+      "alt": ["mt everest", "everest"],
+      "difficulty": 3
+    },
+    {
+      "id": "niagara-falls",
+      "word": "niagara falls",
+      "alt": ["niagara"],
+      "difficulty": 3
+    },
+    {
+      "id": "grand-canyon",
+      "word": "grand canyon",
+      "alt": ["canyon"],
+      "difficulty": 3
+    },
+    {
+      "id": "mount-rushmore",
+      "word": "mount rushmore",
+      "alt": ["mt rushmore", "rushmore"],
+      "difficulty": 3
+    },
+    {
+      "id": "tower-bridge",
+      "word": "tower bridge",
+      "alt": ["london bridge"],
+      "difficulty": 3
+    },
+    {
+      "id": "north-pole",
+      "word": "north pole",
+      "difficulty": 3
+    },
+    {
+      "id": "christ-the-redeemer",
+      "word": "christ the redeemer",
+      "difficulty": 3
+    },
+    {
+      "id": "bermuda-triangle",
+      "word": "bermuda triangle",
+      "difficulty": 3
+    },
+    {
+      "id": "safari",
+      "word": "safari",
+      "difficulty": 3
+    },
+    {
+      "id": "jet-lag",
+      "word": "jet lag",
+      "difficulty": 3
+    },
+    {
+      "id": "lost-luggage",
+      "word": "lost luggage",
+      "alt": ["lost baggage", "lost suitcase"],
+      "difficulty": 3
+    },
+    {
+      "id": "souvenir-shop",
+      "word": "souvenir shop",
+      "alt": ["gift shop", "souvenir"],
+      "difficulty": 3
+    },
+    {
+      "id": "northern-lights",
+      "word": "northern lights",
+      "alt": ["aurora borealis", "aurora"],
+      "difficulty": 3
+    },
+    {
+      "id": "dog-sled",
+      "word": "dog sled",
+      "alt": ["dog sledding", "dog sleigh", "husky sled"],
+      "difficulty": 3
+    },
+    {
+      "id": "carnival",
+      "word": "carnival",
+      "alt": ["mardi gras"],
+      "difficulty": 3
+    },
+    {
+      "id": "sandstorm",
+      "word": "sandstorm",
+      "alt": ["dust storm"],
+      "difficulty": 3
+    },
+    {
+      "id": "sightseeing",
+      "word": "sightseeing",
+      "alt": ["tourist", "tourism"],
+      "difficulty": 3
+    },
+    {
+      "id": "hitchhiking",
+      "word": "hitchhiking",
+      "alt": ["hitchhiker", "hitchhike"],
+      "difficulty": 3
+    },
+    {
+      "id": "backpacking",
+      "word": "backpacking",
+      "alt": ["backpacker"],
+      "difficulty": 3
+    },
+    {
+      "id": "shipwreck",
+      "word": "shipwreck",
+      "alt": ["sinking ship", "sunken ship"],
+      "difficulty": 3
+    },
+    {
+      "id": "seasick",
+      "word": "seasick",
+      "alt": ["seasickness"],
+      "difficulty": 3
+    }
+  ]
+}

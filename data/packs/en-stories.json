@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "id": "en-stories",
+  "title": "Stories and Fairy Tales",
+  "language": "en",
+  "rating": "family",
+  "words": [
+    {
+      "id": "magic-wand",
+      "word": "magic wand",
+      "alt": ["wand"],
+      "difficulty": 1
+    },
+    {
+      "id": "glass-slipper",
+      "word": "glass slipper",
+      "alt": ["slipper", "glass shoe"],
+      "difficulty": 1
+    },
+    {
+      "id": "witchs-hat",
+      "word": "witch's hat",
+      "alt": ["witch hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "broomstick",
+      "word": "broomstick",
+      "alt": ["flying broom", "flying broomstick", "witch's broom"],
+      "difficulty": 1
+    },
+    {
+      "id": "cauldron",
+      "word": "cauldron",
+      "difficulty": 1
+    },
+    {
+      "id": "sword",
+      "word": "sword",
+      "difficulty": 1
+    },
+    {
+      "id": "shield",
+      "word": "shield",
+      "difficulty": 1
+    },
+    {
+      "id": "magic-lamp",
+      "word": "magic lamp",
+      "alt": ["genie lamp", "genie's lamp", "oil lamp"],
+      "difficulty": 1
+    },
+    {
+      "id": "poisoned-apple",
+      "word": "poisoned apple",
+      "alt": ["poison apple"],
+      "difficulty": 1
+    },
+    {
+      "id": "crystal-ball",
+      "word": "crystal ball",
+      "difficulty": 1
+    },
+    {
+      "id": "throne",
+      "word": "throne",
+      "difficulty": 1
+    },
+    {
+      "id": "golden-egg",
+      "word": "golden egg",
+      "difficulty": 1
+    },
+    {
+      "id": "pirate-ship",
+      "word": "pirate ship",
+      "difficulty": 1
+    },
+    {
+      "id": "treasure-map",
+      "word": "treasure map",
+      "difficulty": 1
+    },
+    {
+      "id": "beanstalk",
+      "word": "beanstalk",
+      "alt": ["magic beans", "jack and the beanstalk"],
+      "difficulty": 1
+    },
+    {
+      "id": "fairy",
+      "word": "fairy",
+      "alt": ["fairies", "pixie"],
+      "difficulty": 1
+    },
+    {
+      "id": "gingerbread-man",
+      "word": "gingerbread man",
+      "alt": ["gingerbread"],
+      "difficulty": 1
+    },
+    {
+      "id": "eye-patch",
+      "word": "eye patch",
+      "alt": ["pirate patch"],
+      "difficulty": 1
+    },
+    {
+      "id": "queen",
+      "word": "queen",
+      "difficulty": 2
+    },
+    {
+      "id": "prince",
+      "word": "prince",
+      "alt": ["prince charming"],
+      "difficulty": 2
+    },
+    {
+      "id": "genie",
+      "word": "genie",
+      "difficulty": 2
+    },
+    {
+      "id": "giant",
+      "word": "giant",
+      "difficulty": 2
+    },
+    {
+      "id": "ogre",
+      "word": "ogre",
+      "difficulty": 2
+    },
+    {
+      "id": "troll",
+      "word": "troll",
+      "difficulty": 2
+    },
+    {
+      "id": "elf",
+      "word": "elf",
+      "alt": ["elves"],
+      "difficulty": 2
+    },
+    {
+      "id": "gnome",
+      "word": "gnome",
+      "alt": ["garden gnome"],
+      "difficulty": 2
+    },
+    {
+      "id": "phoenix",
+      "word": "phoenix",
+      "alt": ["firebird"],
+      "difficulty": 2
+    },
+    {
+      "id": "centaur",
+      "word": "centaur",
+      "difficulty": 2
+    },
+    {
+      "id": "minotaur",
+      "word": "minotaur",
+      "difficulty": 2
+    },
+    {
+      "id": "cyclops",
+      "word": "cyclops",
+      "difficulty": 2
+    },
+    {
+      "id": "werewolf",
+      "word": "werewolf",
+      "alt": ["werewolves"],
+      "difficulty": 2
+    },
+    {
+      "id": "mummy",
+      "word": "mummy",
+      "alt": ["mummies"],
+      "difficulty": 2
+    },
+    {
+      "id": "scarecrow",
+      "word": "scarecrow",
+      "difficulty": 2
+    },
+    {
+      "id": "gingerbread-house",
+      "word": "gingerbread house",
+      "alt": ["candy house"],
+      "difficulty": 2
+    },
+    {
+      "id": "magic-carpet",
+      "word": "magic carpet",
+      "alt": ["flying carpet"],
+      "difficulty": 2
+    },
+    {
+      "id": "magic-mirror",
+      "word": "magic mirror",
+      "alt": ["mirror on the wall"],
+      "difficulty": 2
+    },
+    {
+      "id": "magic-potion",
+      "word": "magic potion",
+      "alt": ["potion"],
+      "difficulty": 2
+    },
+    {
+      "id": "pumpkin-carriage",
+      "word": "pumpkin carriage",
+      "alt": ["pumpkin coach", "carriage"],
+      "difficulty": 2
+    },
+    {
+      "id": "wishing-well",
+      "word": "wishing well",
+      "alt": ["well"],
+      "difficulty": 2
+    },
+    {
+      "id": "spinning-wheel",
+      "word": "spinning wheel",
+      "difficulty": 2
+    },
+    {
+      "id": "drawbridge",
+      "word": "drawbridge",
+      "difficulty": 2
+    },
+    {
+      "id": "pegasus",
+      "word": "pegasus",
+      "alt": ["flying horse", "winged horse"],
+      "difficulty": 2
+    },
+    {
+      "id": "medusa",
+      "word": "medusa",
+      "alt": ["gorgon"],
+      "difficulty": 2
+    },
+    {
+      "id": "sea-monster",
+      "word": "sea monster",
+      "alt": ["kraken", "sea serpent"],
+      "difficulty": 2
+    },
+    {
+      "id": "trojan-horse",
+      "word": "trojan horse",
+      "alt": ["wooden horse"],
+      "difficulty": 3
+    },
+    {
+      "id": "big-bad-wolf",
+      "word": "big bad wolf",
+      "difficulty": 3
+    },
+    {
+      "id": "three-little-pigs",
+      "word": "three little pigs",
+      "difficulty": 3
+    },
+    {
+      "id": "frog-prince",
+      "word": "frog prince",
+      "alt": ["princess and the frog"],
+      "difficulty": 3
+    },
+    {
+      "id": "sleeping-beauty",
+      "word": "sleeping beauty",
+      "difficulty": 3
+    },
+    {
+      "id": "ugly-duckling",
+      "word": "ugly duckling",
+      "difficulty": 3
+    },
+    {
+      "id": "little-red-riding-hood",
+      "word": "little red riding hood",
+      "alt": ["red riding hood"],
+      "difficulty": 3
+    },
+    {
+      "id": "cinderella",
+      "word": "cinderella",
+      "difficulty": 3
+    },
+    {
+      "id": "rapunzel",
+      "word": "rapunzel",
+      "difficulty": 3
+    },
+    {
+      "id": "pinocchio",
+      "word": "pinocchio",
+      "difficulty": 3
+    },
+    {
+      "id": "goldilocks",
+      "word": "goldilocks",
+      "alt": ["three bears"],
+      "difficulty": 3
+    },
+    {
+      "id": "pied-piper",
+      "word": "pied piper",
+      "alt": ["piper"],
+      "difficulty": 3
+    },
+    {
+      "id": "robin-hood",
+      "word": "robin hood",
+      "difficulty": 3
+    },
+    {
+      "id": "sword-in-the-stone",
+      "word": "sword in the stone",
+      "alt": ["excalibur", "king arthur"],
+      "difficulty": 3
+    },
+    {
+      "id": "tortoise-and-the-hare",
+      "word": "tortoise and the hare",
+      "alt": ["hare and the tortoise", "tortoise and hare"],
+      "difficulty": 3
+    },
+    {
+      "id": "princess-and-the-pea",
+      "word": "princess and the pea",
+      "alt": ["princess and pea"],
+      "difficulty": 3
+    },
+    {
+      "id": "humpty-dumpty",
+      "word": "humpty dumpty",
+      "difficulty": 3
+    },
+    {
+      "id": "dragon-slayer",
+      "word": "dragon slayer",
+      "alt": ["slaying a dragon"],
+      "difficulty": 3
+    },
+    {
+      "id": "happily-ever-after",
+      "word": "happily ever after",
+      "alt": ["happy ending"],
+      "difficulty": 3
+    },
+    {
+      "id": "message-in-a-bottle",
+      "word": "message in a bottle",
+      "difficulty": 3
+    },
+    {
+      "id": "walking-the-plank",
+      "word": "walking the plank",
+      "alt": ["walk the plank"],
+      "difficulty": 3
+    }
+  ]
+}

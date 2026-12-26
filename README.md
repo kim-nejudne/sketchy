@@ -239,7 +239,7 @@ Open `/admin`, enter the setup code and a new password of at least 12 characters
 
   ```sh
   cd /opt/sketchy && docker compose exec app rm /data/categories.json && docker compose restart app
-  docker compose logs app | grep 'Seeded'      # Seeded /data/categories.json from 9 word packs: …
+  docker compose logs app | grep 'Seeded'      # Seeded /data/categories.json from 12 word packs: …
   ```
 
 - **Spend history:** `generation-history.json` is the only record of what generation has cost, and the monthly cap is counted from it. Leave it alone unless you mean to clear the record. If the server can't read or parse it, generation pauses and the admin says why. The server never writes over a file in that state, so fix or remove it by hand and restart.

@@ -58,7 +58,7 @@ describe('data volume', () => {
   it('the Docker smoke test mounts a volume and checks a second start keeps an edited store', () => {
     expect(smoke).toContain('-v "$VOLUME:$DATA_DIR"');
     expect(smoke).toContain('--entrypoint chown -v "$VOLUME:/data" "$TAG" 1000:1000 /data');
-    expect(smoke).toMatch(/grep -q "\^Seeded \$DATA_DIR\/categories\.json from 9 word packs"/);
+    expect(smoke).toMatch(/grep -q "\^Seeded \$DATA_DIR\/categories\.json from 12 word packs"/);
     expect(smoke).toMatch(/grep -q "\^Loaded \$DATA_DIR\/categories\.json: "/);
     expect(smoke).toContain('the second start seeded the store again');
     expect(smoke).toContain('[ "$(store_title)" = "Smoke edited" ]');

@@ -87,8 +87,8 @@ npx --no-install tsx scripts/smoke.ts "$BASE" || fail "scripts/smoke.ts failed"
 
 # The packs came with the image, passed the start-up check and seeded the empty volume.
 docker logs "$NAME" 2>&1 | grep -q 'Sketchy server listening' || fail "no 'listening' line in the logs"
-docker logs "$NAME" 2>&1 | grep -q "^Seeded $DATA_DIR/categories.json from 9 word packs" ||
-  fail "the first start did not seed $DATA_DIR/categories.json from the 9 packs"
+docker logs "$NAME" 2>&1 | grep -q "^Seeded $DATA_DIR/categories.json from 12 word packs" ||
+  fail "the first start did not seed $DATA_DIR/categories.json from the 12 packs"
 echo "ok   the server started with the word packs and seeded the category store"
 
 user=$(docker exec "$NAME" id -un)

@@ -192,13 +192,13 @@ describe('parsePack', () => {
 });
 
 describe('loadPacks', () => {
-  it('ships about 500 English family words, at least 100 of them hard', () => {
+  it('ships about 700 English family words, at least 150 of them hard', () => {
     const packs = loadPacks(SHIPPED);
     expect(packs.every((p) => p.language === 'en')).toBe(true);
     const words = packs.filter((p) => p.rating === 'family').flatMap((p) => p.words);
-    expect(words.length).toBeGreaterThanOrEqual(450);
-    expect(words.length).toBeLessThanOrEqual(560);
-    expect(words.filter((w) => w.difficulty === 3).length).toBeGreaterThanOrEqual(100);
+    expect(words.length).toBeGreaterThanOrEqual(640);
+    expect(words.length).toBeLessThanOrEqual(760);
+    expect(words.filter((w) => w.difficulty === 3).length).toBeGreaterThanOrEqual(150);
     expect(findDuplicateWords(packs)).toEqual([]);
   });
 
@@ -206,7 +206,7 @@ describe('loadPacks', () => {
     // 'mixed' deals one word of each level and 'easy' three level-1 words, so no pack may lean
     // on one level: each level is at least a fifth of the pack and none is more than half.
     const family = loadPacks(SHIPPED).filter((p) => p.rating === 'family');
-    expect(family.length).toBeGreaterThanOrEqual(8);
+    expect(family.length).toBeGreaterThanOrEqual(11);
     for (const p of family)
       for (const level of [1, 2, 3]) {
         const share = p.words.filter((w) => w.difficulty === level).length / p.words.length;
@@ -593,7 +593,7 @@ describe('server start', () => {
   it('summarises the shipped packs', () => {
     expect(loadPacksForStart(SHIPPED)).toMatchObject({
       ok: true,
-      summary: 'Loaded 9 word packs (581 words)',
+      summary: 'Loaded 12 word packs (776 words)',
     });
   });
 

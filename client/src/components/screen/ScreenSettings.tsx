@@ -24,7 +24,7 @@ const PRESET_COPY: Record<PresetId, { label: CopyKey; note: CopyKey }> = {
 export const presetLabel = (t: Translate, id: PresetId) => t(PRESET_COPY[id].label);
 
 /**
- * The lobby's one-line summary: "Classic · 60 s · 2 rounds · 8 categories". With the host's
+ * The lobby's one-line summary: "Classic · 60 s · 2 rounds · 11 categories". With the host's
  * category list (`known`), ids the store has since deleted or hidden aren't counted.
  */
 export function settingsLine(

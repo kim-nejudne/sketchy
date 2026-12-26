@@ -81,10 +81,10 @@ describe('seedCategories', () => {
     expect(food).not.toHaveProperty('language');
   });
 
-  it('seeds the 9 shipped packs: family packs on, Spicy off, none hidden, each with its emoji', () => {
+  it('seeds the 12 shipped packs: family packs on, Spicy off, none hidden, each with its emoji', () => {
     const packs = loadPacks(SHIPPED);
     const seeded = seedCategories(packs);
-    expect(seeded).toHaveLength(9);
+    expect(seeded).toHaveLength(12);
     for (const [i, c] of seeded.entries()) {
       const p = packs[i]!;
       expect(c.id).toBe(p.id);
@@ -95,7 +95,7 @@ describe('seedCategories', () => {
       expect(c.words.map((w) => `${c.id}/${w.id}`)).toEqual(p.words.map((w) => w.id));
     }
     expect(seeded.find((c) => c.id === 'en-spicy')).toMatchObject({ defaultOn: false });
-    expect(new Set(seeded.map((c) => c.emoji)).size).toBe(9);
+    expect(new Set(seeded.map((c) => c.emoji)).size).toBe(12);
   });
 
   it('gives a pack it has no entry for a default emoji, on by default', () => {

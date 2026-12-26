@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "id": "en-science",
+  "title": "Space and Science",
+  "language": "en",
+  "rating": "family",
+  "words": [
+    {
+      "id": "telescope",
+      "word": "telescope",
+      "difficulty": 1
+    },
+    {
+      "id": "planet",
+      "word": "planet",
+      "difficulty": 1
+    },
+    {
+      "id": "saturn",
+      "word": "saturn",
+      "difficulty": 1
+    },
+    {
+      "id": "earth",
+      "word": "earth",
+      "alt": ["planet earth", "the world"],
+      "difficulty": 1
+    },
+    {
+      "id": "flying-saucer",
+      "word": "flying saucer",
+      "alt": ["ufo"],
+      "difficulty": 1
+    },
+    {
+      "id": "satellite",
+      "word": "satellite",
+      "difficulty": 1
+    },
+    {
+      "id": "magnet",
+      "word": "magnet",
+      "difficulty": 1
+    },
+    {
+      "id": "test-tube",
+      "word": "test tube",
+      "difficulty": 1
+    },
+    {
+      "id": "magnifying-glass",
+      "word": "magnifying glass",
+      "alt": ["magnifier"],
+      "difficulty": 1
+    },
+    {
+      "id": "battery",
+      "word": "battery",
+      "alt": ["batteries"],
+      "difficulty": 1
+    },
+    {
+      "id": "thermometer",
+      "word": "thermometer",
+      "difficulty": 1
+    },
+    {
+      "id": "bone",
+      "word": "bone",
+      "difficulty": 1
+    },
+    {
+      "id": "brain",
+      "word": "brain",
+      "difficulty": 1
+    },
+    {
+      "id": "eyeball",
+      "word": "eyeball",
+      "alt": ["eye"],
+      "difficulty": 1
+    },
+    {
+      "id": "atom",
+      "word": "atom",
+      "difficulty": 1
+    },
+    {
+      "id": "gear",
+      "word": "gear",
+      "alt": ["cog", "cogwheel"],
+      "difficulty": 1
+    },
+    {
+      "id": "crescent-moon",
+      "word": "crescent moon",
+      "alt": ["half moon", "new moon"],
+      "difficulty": 1
+    },
+    {
+      "id": "footprint",
+      "word": "footprint",
+      "difficulty": 1
+    },
+    {
+      "id": "microscope",
+      "word": "microscope",
+      "difficulty": 2
+    },
+    {
+      "id": "solar-system",
+      "word": "solar system",
+      "difficulty": 2
+    },
+    {
+      "id": "space-station",
+      "word": "space station",
+      "difficulty": 2
+    },
+    {
+      "id": "space-helmet",
+      "word": "space helmet",
+      "alt": ["astronaut helmet", "spacesuit"],
+      "difficulty": 2
+    },
+    {
+      "id": "moon-rover",
+      "word": "moon rover",
+      "alt": ["mars rover", "rover", "moon buggy", "lunar rover"],
+      "difficulty": 2
+    },
+    {
+      "id": "lab-coat",
+      "word": "lab coat",
+      "difficulty": 2
+    },
+    {
+      "id": "beaker",
+      "word": "beaker",
+      "difficulty": 2
+    },
+    {
+      "id": "bunsen-burner",
+      "word": "bunsen burner",
+      "alt": ["burner"],
+      "difficulty": 2
+    },
+    {
+      "id": "safety-goggles",
+      "word": "safety goggles",
+      "alt": ["goggles", "lab goggles", "safety glasses"],
+      "difficulty": 2
+    },
+    {
+      "id": "dna",
+      "word": "dna",
+      "alt": ["double helix", "helix"],
+      "difficulty": 2
+    },
+    {
+      "id": "x-ray",
+      "word": "x-ray",
+      "difficulty": 2
+    },
+    {
+      "id": "stethoscope",
+      "word": "stethoscope",
+      "difficulty": 2
+    },
+    {
+      "id": "syringe",
+      "word": "syringe",
+      "alt": ["needle", "injection", "vaccine", "jab"],
+      "difficulty": 2
+    },
+    {
+      "id": "fossil",
+      "word": "fossil",
+      "difficulty": 2
+    },
+    {
+      "id": "crystal",
+      "word": "crystal",
+      "difficulty": 2
+    },
+    {
+      "id": "pendulum",
+      "word": "pendulum",
+      "difficulty": 2
+    },
+    {
+      "id": "prism",
+      "word": "prism",
+      "difficulty": 2
+    },
+    {
+      "id": "solar-panel",
+      "word": "solar panel",
+      "difficulty": 2
+    },
+    {
+      "id": "wind-turbine",
+      "word": "wind turbine",
+      "alt": ["turbine"],
+      "difficulty": 2
+    },
+    {
+      "id": "comet",
+      "word": "comet",
+      "difficulty": 2
+    },
+    {
+      "id": "asteroid",
+      "word": "asteroid",
+      "difficulty": 2
+    },
+    {
+      "id": "constellation",
+      "word": "constellation",
+      "difficulty": 2
+    },
+    {
+      "id": "lungs",
+      "word": "lungs",
+      "alt": ["lung"],
+      "difficulty": 2
+    },
+    {
+      "id": "germ",
+      "word": "germ",
+      "alt": ["bacteria", "virus", "microbe"],
+      "difficulty": 2
+    },
+    {
+      "id": "hourglass",
+      "word": "hourglass",
+      "alt": ["sand timer", "egg timer"],
+      "difficulty": 2
+    },
+    {
+      "id": "satellite-dish",
+      "word": "satellite dish",
+      "alt": ["dish"],
+      "difficulty": 2
+    },
+    {
+      "id": "drone",
+      "word": "drone",
+      "difficulty": 2
+    },
+    {
+      "id": "black-hole",
+      "word": "black hole",
+      "difficulty": 3
+    },
+    {
+      "id": "rocket-launch",
+      "word": "rocket launch",
+      "alt": ["liftoff", "blast off", "launch"],
+      "difficulty": 3
+    },
+    {
+      "id": "moon-landing",
+      "word": "moon landing",
+      "alt": ["man on the moon"],
+      "difficulty": 3
+    },
+    {
+      "id": "alien-abduction",
+      "word": "alien abduction",
+      "alt": ["abduction", "abducted by aliens"],
+      "difficulty": 3
+    },
+    {
+      "id": "spacewalk",
+      "word": "spacewalk",
+      "difficulty": 3
+    },
+    {
+      "id": "zero-gravity",
+      "word": "zero gravity",
+      "alt": ["weightless", "weightlessness", "no gravity"],
+      "difficulty": 3
+    },
+    {
+      "id": "big-bang",
+      "word": "big bang",
+      "difficulty": 3
+    },
+    {
+      "id": "galaxy",
+      "word": "galaxy",
+      "alt": ["galaxies", "milky way"],
+      "difficulty": 3
+    },
+    {
+      "id": "time-machine",
+      "word": "time machine",
+      "alt": ["time travel", "time traveler", "time traveller"],
+      "difficulty": 3
+    },
+    {
+      "id": "mad-scientist",
+      "word": "mad scientist",
+      "alt": ["evil scientist"],
+      "difficulty": 3
+    },
+    {
+      "id": "science-experiment",
+      "word": "science experiment",
+      "alt": ["experiment"],
+      "difficulty": 3
+    },
+    {
+      "id": "science-fair",
+      "word": "science fair",
+      "difficulty": 3
+    },
+    {
+      "id": "static-electricity",
+      "word": "static electricity",
+      "alt": ["static"],
+      "difficulty": 3
+    },
+    {
+      "id": "photosynthesis",
+      "word": "photosynthesis",
+      "difficulty": 3
+    },
+    {
+      "id": "evolution",
+      "word": "evolution",
+      "difficulty": 3
+    },
+    {
+      "id": "cloning",
+      "word": "cloning",
+      "alt": ["clone"],
+      "difficulty": 3
+    },
+    {
+      "id": "gravity",
+      "word": "gravity",
+      "difficulty": 3
+    },
+    {
+      "id": "global-warming",
+      "word": "global warming",
+      "alt": ["climate change"],
+      "difficulty": 3
+    },
+    {
+      "id": "food-chain",
+      "word": "food chain",
+      "difficulty": 3
+    },
+    {
+      "id": "meteor-shower",
+      "word": "meteor shower",
+      "difficulty": 3
+    }
+  ]
+}

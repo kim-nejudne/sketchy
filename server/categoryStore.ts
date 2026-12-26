@@ -78,8 +78,11 @@ export const SEED_CATEGORIES: Readonly<Record<string, { emoji: string; defaultOn
   'en-home': { emoji: '🏠', defaultOn: true },
   'en-jobs': { emoji: '👷', defaultOn: true },
   'en-outdoors': { emoji: '🌳', defaultOn: true },
+  'en-science': { emoji: '🔭', defaultOn: true },
   'en-spicy': { emoji: '🌶️', defaultOn: false },
   'en-sports': { emoji: '⚽', defaultOn: true },
+  'en-stories': { emoji: '🧚', defaultOn: true },
+  'en-world': { emoji: '🌍', defaultOn: true },
 };
 const SEED_DEFAULT = { emoji: '🎨', defaultOn: true };
 
