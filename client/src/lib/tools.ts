@@ -1,4 +1,4 @@
-// The drawer's tools (Canvas and drawing tools, Tools): one of the 8 colours, a size (S/M/L) and
+// The drawer's tools (Canvas and drawing tools, Tools): one of the 8 colours, a size (S to XXL) and
 // the eraser, which paints the canvas colour (colour index 8) at the chosen size. The pen colour is
 // kept while erasing, so tapping Eraser again goes back to it; tapping a colour leaves the eraser.
 
@@ -12,7 +12,7 @@ import {
 export interface DrawTool {
   /** 0–7, the pen's palette colour. */
   color: number;
-  /** 0, 1, 2 = S, M, L. */
+  /** 0–4 = S, M, L, XL, XXL. */
   size: number;
   eraser: boolean;
 }
@@ -29,7 +29,7 @@ export function pickColor(tool: DrawTool, color: number): DrawTool {
   return { ...tool, color, eraser: false };
 }
 
-/** S → M → L → S. */
+/** S → M → L → XL → XXL → S. */
 export function cycleSize(tool: DrawTool): DrawTool {
   return { ...tool, size: (tool.size + 1) % INK_SIZES.length };
 }

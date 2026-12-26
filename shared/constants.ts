@@ -192,7 +192,7 @@ export const INK_RDP_EPSILON = 1;
  */
 export const INK_SEGMENT_MAX = 24;
 /** Brush widths in grid units for S, M and L (`size` 0, 1, 2). */
-export const INK_SIZES = [4, 10, 24] as const;
+export const INK_SIZES = [4, 10, 24, 48, 96] as const;
 export const DEFAULT_INK_SIZE = 1;
 /** Drawing colours, `color` 0 to 7. Black is the default. */
 export const DRAW_COLORS = [

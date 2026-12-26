@@ -184,7 +184,7 @@ describe('drawStroke (F30)', () => {
     expect(ctx.lineJoin).toBe('round');
   });
 
-  it('draws each of the 8 colours and the S/M/L widths, scaled to the canvas', () => {
+  it('draws each of the 8 colours and the S to XXL widths, scaled to the canvas', () => {
     for (let c = 0; c < DRAW_COLORS.length; c++) {
       const { as, ctx } = recorder();
       drawStroke(as, stroke(c, 1, [10, 10]), INK_GRID);

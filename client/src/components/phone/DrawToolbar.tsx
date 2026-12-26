@@ -14,10 +14,10 @@ const COLOUR_NAMES = [
   'colorPurple',
   'colorBrown',
 ] as const;
-const SIZE_NAMES = ['sizeSmall', 'sizeMedium', 'sizeLarge'] as const;
-const SIZE_LETTERS = ['S', 'M', 'L'] as const;
-/** The size button's dot, in CSS px, for S/M/L (4/10/24 grid units, compressed to stay visible). */
-const SIZE_DOT_PX = [6, 12, 22] as const;
+const SIZE_NAMES = ['sizeSmall', 'sizeMedium', 'sizeLarge', 'sizeXL', 'sizeXXL'] as const;
+const SIZE_LETTERS = ['S', 'M', 'L', 'XL', 'XXL'] as const;
+/** The size button's dot, in CSS px, for S to XXL (4 to 96 grid units, compressed to fit the button). */
+const SIZE_DOT_PX = [6, 12, 18, 23, 28] as const;
 /** A swatch's look (the mockup's `.sw`): the colour comes from `style`. */
 const SWATCH =
   'block size-10 rounded-full shadow-[0_0_0_2px_var(--color-card),0_0_0_3.5px_var(--color-edge),0_3px_0_0_var(--color-edge)]';
@@ -74,7 +74,7 @@ const TOOL_BUTTON =
   'card-stock flex h-11 items-center justify-center text-ink transition-[translate,box-shadow] duration-120 ease-snap not-disabled:active:[--stock-e:1px] motion-safe:not-disabled:active:translate-y-[3px] not-disabled:hover:brightness-[.97] focus-visible:outline-3 focus-visible:outline-offset-1 focus-visible:outline-pen disabled:opacity-40';
 
 /**
- * One card button that cycles S → M → L, shown as a dot of that size (the pen's colour,
+ * One card button that cycles S → M → L → XL → XXL, shown as a dot of that size (the pen's colour,
  * the canvas's while erasing) and the letter in Nunito.
  */
 export function SizeButton({ tool, onTool, disabled, t, className = '' }: SwatchProps) {
@@ -87,7 +87,7 @@ export function SizeButton({ tool, onTool, disabled, t, className = '' }: Swatch
       onClick={() => onTool(cycleSize(tool))}
       className={`${TOOL_BUTTON} min-w-11 gap-1.5 px-2 font-num font-black ${className}`.trim()}
     >
-      <span className="grid size-6 place-items-center" aria-hidden>
+      <span className="grid size-7 shrink-0 place-items-center" aria-hidden>
         <span
           style={{
             width: dot,

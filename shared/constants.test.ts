@@ -117,7 +117,7 @@ describe('fixed constants', () => {
       INK_FLUSH_MS: 50,
       INK_RADIAL_MIN: 3,
       INK_RDP_EPSILON: 1,
-      INK_SIZES: [4, 10, 24],
+      INK_SIZES: [4, 10, 24, 48, 96],
       INK_BATCH_MAX_BYTES: 4 * 1024,
       INK_POINTS_PER_OP_MAX: 200,
       INK_TURN_MAX_BYTES: 200 * 1024,

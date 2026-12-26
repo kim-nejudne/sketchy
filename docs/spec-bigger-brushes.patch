@@ -1,0 +1,20 @@
+--- a/docs/spec.md
++++ b/docs/spec.md
+@@ -621,7 +621,7 @@ op       = ["b", strokeId, color, size, x, y]     begin a stroke at (x, y)
+          | ["u"]                                 undo the last action (a stroke or a clear)
+          | ["c"]                                 clear (itself undoable)
+ color    = 0–7 palette index, 8 = eraser (paints the canvas colour)
+-size     = 0 | 1 | 2  (S, M, L = 4, 10, 24 grid units wide)
++size     = 0 | 1 | 2 | 3 | 4  (S, M, L, XL, XXL = 4, 10, 24, 48, 96 grid units wide)
+ strokeId = 1, 2, 3 … per turn
+ ```
+ 
+@@ -730,7 +730,7 @@ Minimal on purpose: one row of colours, one row of tools. Everything is a big ta
+ | Tool | Behaviour | Default |
+ | --- | --- | --- |
+ | Colours | 8 swatches: black `#1D1B22`, red `#E5383B`, orange `#F48C06`, yellow `#FFC300`, green `#2DC653`, blue `#2F80ED`, purple `#8E44AD`, brown `#8B5A2B` | black |
+-| Size | S / M / L = 4 / 10 / 24 grid units, shown as three dots | M |
++| Size | S / M / L / XL / XXL = 4 / 10 / 24 / 48 / 96 grid units: one button that cycles them, shown as a dot and the letters | M |
+ | Eraser | Paints the canvas colour at the chosen size (colour index 8). Tap a colour to leave the eraser. | off |
+ | Undo | Removes the last stroke, or undoes the last Clear. Repeats back to an empty canvas. | |
+ | Clear | Clears the canvas in one tap. Undoable, so no confirm dialog. | |

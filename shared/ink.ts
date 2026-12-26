@@ -20,7 +20,7 @@ export interface InkStroke {
   id: number;
   /** 0–7 palette index, 8 = eraser. */
   color: number;
-  /** 0, 1, 2 = S, M, L. */
+  /** 0–4 = S, M, L, XL, XXL. */
   size: number;
   /** Absolute grid points, flat: `[x0, y0, x1, y1, …]`. */
   points: number[];

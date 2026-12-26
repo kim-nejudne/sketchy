@@ -242,7 +242,7 @@ describe('inkOpSchema', () => {
       ['x'],
       ['b', 0, 0, 1, 10, 10], // strokeId starts at 1
       ['b', 1, 9, 1, 10, 10], // colour past the eraser
-      ['b', 1, 0, 3, 10, 10], // no size 3
+      ['b', 1, 0, 5, 10, 10], // no size 5
       ['b', 1, 0, 1, INK_GRID, 10], // off the grid
       ['b', 1, 0, 1, 10.5, 10],
       ['b', 1, 0, 1, 10], // missing y

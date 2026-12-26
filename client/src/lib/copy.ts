@@ -282,6 +282,8 @@ const EN = {
   sizeSmall: 'small',
   sizeMedium: 'medium',
   sizeLarge: 'large',
+  sizeXL: 'extra large',
+  sizeXXL: 'extra extra large',
   eraser: 'Eraser',
   undo: 'Undo',
   clear: 'Clear',
