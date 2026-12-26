@@ -1,6 +1,7 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import {
   createInkStack,
+  popAction,
   pushStroke,
   visibleStrokes,
   type InkStroke,
@@ -9,8 +10,16 @@ import { mergeSnapshot, type DrawerInkLink } from '../../ink/drawerSync.js';
 import { createInkSender, toGrid } from '../../ink/inkSender.js';
 import { padClear, padState, padUndo, type PadState } from '../../ink/padTools.js';
 import { drawStroke, redrawPicture } from '../../lib/ink.js';
-import { createPointerGate } from '../../lib/phone.js';
+import {
+  createPadGesture,
+  FULL_VIEW,
+  padToDrawing,
+  pinchView,
+  settleView,
+  type Point,
+} from '../../lib/padZoom.js';
 import { inkColor, type DrawTool } from '../../lib/tools.js';
+import { pageZoomed } from '../../lib/useDrawLock.js';
 
 /** The pad's backing store never goes past this, whatever the phone's pixel ratio. */
 const MAX_BACKING_PX = 2048;
@@ -39,8 +48,9 @@ interface Props {
 }
 
 /**
- * The drawer's square pad. Pointer Events, first pointer only (captured), so a second finger or a
- * palm is ignored until it lifts; `pointercancel` ends the stroke (Stopping scroll and zoom).
+ * The drawer's square pad. Pointer Events, captured: the first finger draws, two together zoom and
+ * move this phone's view of the drawing (`padZoom.ts`), and a later second finger or a palm is
+ * ignored until it lifts; `pointercancel` ends the stroke (Stopping scroll and zoom).
  * Strokes go to `inkSender` on the 1024 grid and into the pad's own action stack (`shared/ink.ts`),
  * drawn with the Screen's `drawStroke`. The pad draws every point at once; the Screen gets the
  * filtered, simplified line, within a few grid units of it. One sender per turn: a new `turnId`
@@ -80,7 +90,11 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
     // Screen stay the same picture.
     const stack = createInkStack();
     const drawn = new Map<number, number>();
-    const gate = createPointerGate();
+    const gesture = createPadGesture();
+    // What the pad shows of the drawing. A new turn starts with all of it.
+    let view = FULL_VIEW;
+    let pinchFrom: { view: typeof view; fingers: [Point, Point] } | null = null;
+    let moved = false;
     let stroke: InkStroke | null = null;
     let pointerId = -1;
     // Read once per stroke: a layout read per coalesced point is slow on budget phones.
@@ -91,6 +105,7 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
     const paint = () => {
       frame = 0;
       if (px === 0) return;
+      if (moved) return repaint();
       for (const stroke of visibleStrokes(stack)) {
         const from = drawn.get(stroke.id) ?? 0;
         if (from < stroke.points.length / 2 - 1 || !drawn.has(stroke.id))
@@ -105,6 +120,10 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
       const side = sizeRef.current;
       const next = Math.min(MAX_BACKING_PX, Math.round(side * (window.devicePixelRatio || 1)));
       if (next !== px) px = canvas.width = canvas.height = next;
+      moved = false;
+      // Strokes are drawn at the view's scale, not stretched, so a zoomed line stays sharp.
+      const { scale, x, y } = view;
+      ctx.setTransform(scale, 0, 0, scale, -x * scale * px, -y * scale * px);
       drawn.clear();
       for (const [id, from] of redrawPicture(ctx, stack, px)) drawn.set(id, from);
     };
@@ -126,7 +145,18 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
     });
 
     const gridPoint = (e: PointerEvent): [number, number] => {
-      return [toGrid(e.clientX - rect.left, rect.width), toGrid(e.clientY - rect.top, rect.height)];
+      const at = onPad({ x: e.clientX, y: e.clientY });
+      const [x, y] = padToDrawing(view, at.x, at.y);
+      return [toGrid(x, 1), toGrid(y, 1)];
+    };
+    /** A place on the page as fractions of the pad's side. */
+    const onPad = ({ x, y }: Point): Point => ({
+      x: (x - rect.left) / rect.width,
+      y: (y - rect.top) / rect.height,
+    });
+    const pinchFingers = (): [Point, Point] | null => {
+      const fingers = gesture.fingers();
+      return fingers && [onPad(fingers[0]), onPad(fingers[1])];
     };
 
     const addPoint = (stroke: InkStroke, [x, y]: [number, number]) => {
@@ -138,11 +168,34 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
       sender.move(x, y);
     };
 
+    /** A second finger landed at once: the first one's mark was never meant. */
+    const startPinch = () => {
+      if (stroke) {
+        stroke = null;
+        sender.cancel();
+        popAction(stack);
+        repaint();
+        report();
+      }
+      // A page the browser already zoomed takes the pinch itself, so nobody is stuck in it.
+      const fingers = pageZoomed() ? null : pinchFingers();
+      pinchFrom = fingers && { view, fingers };
+    };
+    const endPinch = () => {
+      if (!pinchFrom) return;
+      pinchFrom = null;
+      view = settleView(view);
+      repaint();
+    };
+
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
-      if (disabledRef.current || !gate.down(e.pointerId)) return;
+      if (disabledRef.current) return;
+      const touch = gesture.down(e.pointerId, e.clientX, e.clientY, e.timeStamp);
+      if (touch === 'ignore') return;
       e.preventDefault();
       canvas.setPointerCapture(e.pointerId);
+      if (touch === 'pinch') return startPinch();
       pointerId = e.pointerId;
       rect = canvas.getBoundingClientRect();
       const [x, y] = gridPoint(e);
@@ -154,7 +207,17 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
       report();
     };
     const onMove = (e: PointerEvent) => {
-      if (!stroke || !gate.owns(e.pointerId)) return;
+      const touch = gesture.move(e.pointerId, e.clientX, e.clientY);
+      if (touch === 'pinch') {
+        const fingers = pinchFingers();
+        if (!pinchFrom || !fingers) return;
+        e.preventDefault();
+        view = pinchView(pinchFrom.view, pinchFrom.fingers, fingers);
+        moved = true;
+        schedule();
+        return;
+      }
+      if (!stroke || touch !== 'draw') return;
       e.preventDefault();
       // Fast strokes on a 60 Hz event stream: the coalesced points keep curves round.
       const events = typeof e.getCoalescedEvents === 'function' ? e.getCoalescedEvents() : [];
@@ -162,18 +225,28 @@ export function DrawPad({ turnId, size, ink, disabled, label, tool, controlsRef,
       schedule();
     };
     const endStroke = (id: number) => {
-      if (!stroke || !gate.up(id)) return;
+      if (!stroke) return;
       stroke.ended = true;
       stroke = null;
       sender.end();
       if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
     };
-    const onEnd = (e: PointerEvent) => endStroke(e.pointerId);
-    endStrokeRef.current = () => endStroke(pointerId);
+    const onEnd = (e: PointerEvent) => {
+      const touch = gesture.up(e.pointerId);
+      if (touch === 'draw') endStroke(e.pointerId);
+      if (touch === 'pinch') endPinch();
+    };
+    /** Ends what the fingers are doing; they do nothing more until they lift. */
+    const letGo = () => {
+      gesture.drop();
+      endStroke(pointerId);
+      endPinch();
+    };
+    endStrokeRef.current = letGo;
     // Undo or clear with a finger still on the pad ends that stroke first (undo then takes it off).
     const padAction = (act: typeof padUndo) => () => {
       if (disabledRef.current) return;
-      endStroke(pointerId);
+      letGo();
       if (act(stack, sender)) repaint();
       report();
     };

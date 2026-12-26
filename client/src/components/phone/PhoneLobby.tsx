@@ -8,6 +8,7 @@ import { doodleKey } from '../../ink/doodle.js';
 import type { Translate } from '../../lib/copy.js';
 import { useHostSender } from '../../lib/hostSend.js';
 import type { GameSocket } from '../../lib/socket.js';
+import { useZoomLock } from '../../lib/useDrawLock.js';
 import { CustomWordsButton, CustomWordsPanel } from '../CustomWords.js';
 import { HostPlayerList } from '../HostPlayerList.js';
 import { Avatar } from '../Avatar.js';
@@ -41,6 +42,8 @@ export function PhoneLobby({
   onAvatarSaved: (avatar: AvatarEmoji) => void;
   t: Translate;
 }) {
+  // A pinch by the doodle pad would zoom the page, and it would stay zoomed into the game.
+  useZoomLock(true);
   const me = view.players.find((p) => p.pid === view.me.pid);
   const crown = view.players.find((p) => p.crown);
   // You first, then the others in join order.
@@ -84,7 +87,7 @@ export function PhoneLobby({
   }, [avatars]);
 
   return (
-    <div className="relative h-full">
+    <div className="relative h-full touch-pan-y">
       <div
         inert={open || words || avatars}
         className={`flex h-full flex-col gap-3 overflow-y-auto overscroll-contain pt-1 pb-3 ${

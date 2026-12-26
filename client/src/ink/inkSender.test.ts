@@ -161,6 +161,35 @@ describe('createInkSender', () => {
     expect(pts.length / 2).toBeLessThan(160 / 3);
   });
 
+  it('cancel drops a stroke nobody has seen, and keeps what was drawn before it', () => {
+    const { sent, ink } = sender();
+    ink.begin(0, 1, 100, 100);
+    ink.end();
+    expect(sent).toHaveLength(1);
+    ink.begin(0, 1, 500, 500);
+    ink.move(520, 500);
+    ink.cancel();
+    vi.advanceTimersByTime(INK_FLUSH_MS * 2);
+    expect(sent).toHaveLength(1);
+    // Nothing left to cancel or end.
+    ink.cancel();
+    ink.end();
+    expect(sent).toHaveLength(1);
+  });
+
+  it('cancel undoes a stroke already sent, and only that one', () => {
+    const { sent, ink } = sender();
+    ink.begin(0, 1, 100, 100);
+    ink.end();
+    ink.begin(0, 1, 500, 500);
+    vi.advanceTimersByTime(INK_FLUSH_MS);
+    ink.move(520, 500);
+    ink.cancel();
+    const stack = createInkStack();
+    for (const [, , ops] of sent) applyInkOps(stack, ops);
+    expect(visibleStrokes(stack).map((s) => s.id)).toEqual([1]);
+  });
+
   it('undo and clear send at once, ending the stroke in hand first', () => {
     const { sent, ink } = sender();
     ink.begin(0, 1, 10, 10);

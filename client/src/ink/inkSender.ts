@@ -39,6 +39,11 @@ export interface InkSender {
   move(x: number, y: number): void;
   /** Ends the open stroke at the finger's last point and sends everything pending at once. */
   end(): void;
+  /**
+   * Takes back the open stroke, which was never meant (the first finger of a pinch). Not sent yet:
+   * it is dropped, and nobody sees it. Sent: it ends and is undone at once.
+   */
+  cancel(): void;
   /** Undoes the last action (a stroke or a clear) and sends at once. Ends an open stroke first. */
   undo(): void;
   /** Clears the canvas (undoable) and sends at once. Ends an open stroke first. */
@@ -181,6 +186,18 @@ export function createInkSender({ turnId, send, held = false }: InkSenderOptions
     end() {
       if (disposed) return;
       finish();
+      flush();
+    },
+    cancel() {
+      if (disposed || !open) return;
+      const { id } = open;
+      if (pending.some((op) => op[0] === 'b' && op[1] === id)) {
+        pending = pending.filter((op) => !((op[0] === 'b' || op[0] === 'p') && op[1] === id));
+        open = null;
+        return;
+      }
+      finish();
+      push(['u']);
       flush();
     },
     undo() {
