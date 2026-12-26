@@ -352,6 +352,217 @@
       "id": "bad-hair-day",
       "word": "bad hair day",
       "difficulty": 3
+    },
+    {
+      "id": "sock",
+      "word": "sock",
+      "alt": ["socks"],
+      "difficulty": 1
+    },
+    {
+      "id": "hat",
+      "word": "hat",
+      "difficulty": 1
+    },
+    {
+      "id": "shoe",
+      "word": "shoe",
+      "alt": ["shoes"],
+      "difficulty": 1
+    },
+    {
+      "id": "shorts",
+      "word": "shorts",
+      "difficulty": 1
+    },
+    {
+      "id": "belt",
+      "word": "belt",
+      "difficulty": 1
+    },
+    {
+      "id": "ring",
+      "word": "ring",
+      "alt": ["diamond ring"],
+      "difficulty": 1
+    },
+    {
+      "id": "boots",
+      "word": "boots",
+      "alt": ["boot"],
+      "difficulty": 1
+    },
+    {
+      "id": "envelope",
+      "word": "envelope",
+      "difficulty": 1
+    },
+    {
+      "id": "handbag",
+      "word": "handbag",
+      "alt": ["shoulder bag"],
+      "difficulty": 2
+    },
+    {
+      "id": "necklace",
+      "word": "necklace",
+      "difficulty": 2
+    },
+    {
+      "id": "swimsuit",
+      "word": "swimsuit",
+      "alt": ["bathing suit", "swimming costume", "bikini"],
+      "difficulty": 2
+    },
+    {
+      "id": "skirt",
+      "word": "skirt",
+      "difficulty": 2
+    },
+    {
+      "id": "piano",
+      "word": "piano",
+      "difficulty": 2
+    },
+    {
+      "id": "violin",
+      "word": "violin",
+      "difficulty": 2
+    },
+    {
+      "id": "trumpet",
+      "word": "trumpet",
+      "difficulty": 2
+    },
+    {
+      "id": "drum-kit",
+      "word": "drum kit",
+      "alt": ["drums", "drum", "drum set"],
+      "difficulty": 2
+    },
+    {
+      "id": "microphone",
+      "word": "microphone",
+      "alt": ["mic"],
+      "difficulty": 2
+    },
+    {
+      "id": "hair-dryer",
+      "word": "hair dryer",
+      "alt": ["blow dryer"],
+      "difficulty": 2
+    },
+    {
+      "id": "nail-polish",
+      "word": "nail polish",
+      "alt": ["nail varnish", "manicure"],
+      "difficulty": 2
+    },
+    {
+      "id": "coat-hanger",
+      "word": "coat hanger",
+      "alt": ["hanger", "clothes hanger"],
+      "difficulty": 2
+    },
+    {
+      "id": "flip-flops",
+      "word": "flip-flops",
+      "alt": ["sandals"],
+      "difficulty": 2
+    },
+    {
+      "id": "tattoo",
+      "word": "tattoo",
+      "difficulty": 2
+    },
+    {
+      "id": "cash-machine",
+      "word": "cash machine",
+      "alt": ["atm", "cash dispenser"],
+      "difficulty": 2
+    },
+    {
+      "id": "stuck-in-an-elevator",
+      "word": "stuck in an elevator",
+      "alt": ["stuck in a lift", "stuck elevator"],
+      "difficulty": 3
+    },
+    {
+      "id": "lost-keys",
+      "word": "lost keys",
+      "difficulty": 3
+    },
+    {
+      "id": "wet-paint",
+      "word": "wet paint",
+      "difficulty": 3
+    },
+    {
+      "id": "no-signal",
+      "word": "no signal",
+      "alt": ["no reception", "bad signal"],
+      "difficulty": 3
+    },
+    {
+      "id": "movie-night",
+      "word": "movie night",
+      "difficulty": 3
+    },
+    {
+      "id": "family-portrait",
+      "word": "family portrait",
+      "alt": ["family photo", "family picture"],
+      "difficulty": 3
+    },
+    {
+      "id": "spilled-coffee",
+      "word": "spilled coffee",
+      "alt": ["coffee stain", "spilt coffee"],
+      "difficulty": 3
+    },
+    {
+      "id": "wet-floor",
+      "word": "wet floor",
+      "alt": ["slippery floor"],
+      "difficulty": 3
+    },
+    {
+      "id": "cracked-screen",
+      "word": "cracked screen",
+      "alt": ["broken phone", "broken screen"],
+      "difficulty": 3
+    },
+    {
+      "id": "fashion-show",
+      "word": "fashion show",
+      "alt": ["catwalk", "runway"],
+      "difficulty": 3
+    },
+    {
+      "id": "shopping-spree",
+      "word": "shopping spree",
+      "alt": ["shopping bags"],
+      "difficulty": 3
+    },
+    {
+      "id": "coffee-break",
+      "word": "coffee break",
+      "difficulty": 3
+    },
+    {
+      "id": "rock-band",
+      "word": "rock band",
+      "difficulty": 3
+    },
+    {
+      "id": "massage",
+      "word": "massage",
+      "difficulty": 3
+    },
+    {
+      "id": "pickpocket",
+      "word": "pickpocket",
+      "difficulty": 3
     }
   ]
 }

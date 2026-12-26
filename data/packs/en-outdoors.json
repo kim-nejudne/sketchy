@@ -121,6 +121,54 @@
       "difficulty": 1
     },
     {
+      "id": "fence",
+      "word": "fence",
+      "difficulty": 1
+    },
+    {
+      "id": "bench",
+      "word": "bench",
+      "alt": ["park bench"],
+      "difficulty": 1
+    },
+    {
+      "id": "puddle",
+      "word": "puddle",
+      "difficulty": 1
+    },
+    {
+      "id": "swing",
+      "word": "swing",
+      "difficulty": 1
+    },
+    {
+      "id": "slide",
+      "word": "slide",
+      "difficulty": 1
+    },
+    {
+      "id": "taxi",
+      "word": "taxi",
+      "alt": ["cab"],
+      "difficulty": 1
+    },
+    {
+      "id": "tractor",
+      "word": "tractor",
+      "difficulty": 1
+    },
+    {
+      "id": "rose",
+      "word": "rose",
+      "difficulty": 1
+    },
+    {
+      "id": "road",
+      "word": "road",
+      "alt": ["street"],
+      "difficulty": 1
+    },
+    {
       "id": "beach",
       "word": "beach",
       "alt": ["seaside"],
@@ -275,6 +323,67 @@
       "difficulty": 2
     },
     {
+      "id": "sailboat",
+      "word": "sailboat",
+      "alt": ["sailing boat", "yacht"],
+      "difficulty": 2
+    },
+    {
+      "id": "submarine",
+      "word": "submarine",
+      "difficulty": 2
+    },
+    {
+      "id": "police-car",
+      "word": "police car",
+      "difficulty": 2
+    },
+    {
+      "id": "seesaw",
+      "word": "seesaw",
+      "alt": ["teeter-totter"],
+      "difficulty": 2
+    },
+    {
+      "id": "sandcastle",
+      "word": "sandcastle",
+      "difficulty": 2
+    },
+    {
+      "id": "fountain",
+      "word": "fountain",
+      "alt": ["water fountain"],
+      "difficulty": 2
+    },
+    {
+      "id": "ferris-wheel",
+      "word": "ferris wheel",
+      "alt": ["big wheel"],
+      "difficulty": 2
+    },
+    {
+      "id": "roller-coaster",
+      "word": "roller coaster",
+      "difficulty": 2
+    },
+    {
+      "id": "crane",
+      "word": "crane",
+      "difficulty": 2
+    },
+    {
+      "id": "traffic-cone",
+      "word": "traffic cone",
+      "alt": ["road cone"],
+      "difficulty": 2
+    },
+    {
+      "id": "farm",
+      "word": "farm",
+      "alt": ["barn"],
+      "difficulty": 2
+    },
+    {
       "id": "earthquake",
       "word": "earthquake",
       "difficulty": 3
@@ -376,6 +485,75 @@
       "id": "movie-theater",
       "word": "movie theater",
       "alt": ["movie theatre", "cinema", "movies"],
+      "difficulty": 3
+    },
+    {
+      "id": "avalanche",
+      "word": "avalanche",
+      "difficulty": 3
+    },
+    {
+      "id": "tsunami",
+      "word": "tsunami",
+      "alt": ["tidal wave"],
+      "difficulty": 3
+    },
+    {
+      "id": "forest-fire",
+      "word": "forest fire",
+      "alt": ["wildfire", "bush fire"],
+      "difficulty": 3
+    },
+    {
+      "id": "quicksand",
+      "word": "quicksand",
+      "difficulty": 3
+    },
+    {
+      "id": "raking-leaves",
+      "word": "raking leaves",
+      "difficulty": 3
+    },
+    {
+      "id": "water-slide",
+      "word": "water slide",
+      "alt": ["water park"],
+      "difficulty": 3
+    },
+    {
+      "id": "merry-go-round",
+      "word": "merry-go-round",
+      "alt": ["carousel"],
+      "difficulty": 3
+    },
+    {
+      "id": "foggy-day",
+      "word": "foggy day",
+      "alt": ["fog", "mist"],
+      "difficulty": 3
+    },
+    {
+      "id": "hedge-maze",
+      "word": "hedge maze",
+      "alt": ["maze", "labyrinth"],
+      "difficulty": 3
+    },
+    {
+      "id": "construction-site",
+      "word": "construction site",
+      "alt": ["building site"],
+      "difficulty": 3
+    },
+    {
+      "id": "out-of-gas",
+      "word": "out of gas",
+      "alt": ["out of petrol", "empty tank"],
+      "difficulty": 3
+    },
+    {
+      "id": "lost-in-the-woods",
+      "word": "lost in the woods",
+      "alt": ["lost in the forest"],
       "difficulty": 3
     }
   ]

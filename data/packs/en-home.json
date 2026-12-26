@@ -397,6 +397,173 @@
       "word": "nightmare",
       "alt": ["bad dream"],
       "difficulty": 3
+    },
+    {
+      "id": "bed",
+      "word": "bed",
+      "difficulty": 1
+    },
+    {
+      "id": "chair",
+      "word": "chair",
+      "difficulty": 1
+    },
+    {
+      "id": "spoon",
+      "word": "spoon",
+      "difficulty": 1
+    },
+    {
+      "id": "cup",
+      "word": "cup",
+      "alt": ["mug"],
+      "difficulty": 1
+    },
+    {
+      "id": "sofa",
+      "word": "sofa",
+      "alt": ["couch", "settee"],
+      "difficulty": 1
+    },
+    {
+      "id": "toilet",
+      "word": "toilet",
+      "alt": ["loo"],
+      "difficulty": 1
+    },
+    {
+      "id": "bathtub",
+      "word": "bathtub",
+      "alt": ["bath", "tub"],
+      "difficulty": 2
+    },
+    {
+      "id": "bucket",
+      "word": "bucket",
+      "alt": ["pail"],
+      "difficulty": 2
+    },
+    {
+      "id": "vacuum-cleaner",
+      "word": "vacuum cleaner",
+      "alt": ["vacuum", "hoover"],
+      "difficulty": 2
+    },
+    {
+      "id": "toaster",
+      "word": "toaster",
+      "difficulty": 2
+    },
+    {
+      "id": "microwave",
+      "word": "microwave",
+      "alt": ["microwave oven"],
+      "difficulty": 2
+    },
+    {
+      "id": "kettle",
+      "word": "kettle",
+      "difficulty": 2
+    },
+    {
+      "id": "bookshelf",
+      "word": "bookshelf",
+      "alt": ["bookcase"],
+      "difficulty": 2
+    },
+    {
+      "id": "rocking-chair",
+      "word": "rocking chair",
+      "difficulty": 2
+    },
+    {
+      "id": "fireplace",
+      "word": "fireplace",
+      "difficulty": 2
+    },
+    {
+      "id": "sewing-machine",
+      "word": "sewing machine",
+      "difficulty": 2
+    },
+    {
+      "id": "alarm-clock",
+      "word": "alarm clock",
+      "difficulty": 2
+    },
+    {
+      "id": "padlock",
+      "word": "padlock",
+      "alt": ["lock"],
+      "difficulty": 2
+    },
+    {
+      "id": "clogged-toilet",
+      "word": "clogged toilet",
+      "alt": ["blocked toilet"],
+      "difficulty": 3
+    },
+    {
+      "id": "secret-door",
+      "word": "secret door",
+      "alt": ["secret passage", "hidden door"],
+      "difficulty": 3
+    },
+    {
+      "id": "treehouse",
+      "word": "treehouse",
+      "difficulty": 3
+    },
+    {
+      "id": "bunk-beds",
+      "word": "bunk beds",
+      "difficulty": 3
+    },
+    {
+      "id": "missing-sock",
+      "word": "missing sock",
+      "alt": ["lost sock", "odd socks"],
+      "difficulty": 3
+    },
+    {
+      "id": "broken-vase",
+      "word": "broken vase",
+      "difficulty": 3
+    },
+    {
+      "id": "making-the-bed",
+      "word": "making the bed",
+      "alt": ["make the bed"],
+      "difficulty": 3
+    },
+    {
+      "id": "housewarming-party",
+      "word": "housewarming party",
+      "alt": ["housewarming"],
+      "difficulty": 3
+    },
+    {
+      "id": "attic",
+      "word": "attic",
+      "alt": ["loft"],
+      "difficulty": 3
+    },
+    {
+      "id": "basement",
+      "word": "basement",
+      "alt": ["cellar"],
+      "difficulty": 3
+    },
+    {
+      "id": "tangled-wires",
+      "word": "tangled wires",
+      "alt": ["tangled cables"],
+      "difficulty": 3
+    },
+    {
+      "id": "lullaby",
+      "word": "lullaby",
+      "difficulty": 3
     }
   ]
 }

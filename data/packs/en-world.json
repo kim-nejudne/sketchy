@@ -102,6 +102,74 @@
       "difficulty": 1
     },
     {
+      "id": "boarding-pass",
+      "word": "boarding pass",
+      "alt": ["plane ticket", "ticket"],
+      "difficulty": 1
+    },
+    {
+      "id": "tipi",
+      "word": "tipi",
+      "alt": ["teepee", "tepee"],
+      "difficulty": 1
+    },
+    {
+      "id": "maracas",
+      "word": "maracas",
+      "alt": ["maraca"],
+      "difficulty": 1
+    },
+    {
+      "id": "hammock",
+      "word": "hammock",
+      "difficulty": 1
+    },
+    {
+      "id": "signpost",
+      "word": "signpost",
+      "alt": ["road sign"],
+      "difficulty": 1
+    },
+    {
+      "id": "raft",
+      "word": "raft",
+      "alt": ["wooden raft"],
+      "difficulty": 1
+    },
+    {
+      "id": "beret",
+      "word": "beret",
+      "difficulty": 1
+    },
+    {
+      "id": "cowboy-hat",
+      "word": "cowboy hat",
+      "difficulty": 1
+    },
+    {
+      "id": "life-jacket",
+      "word": "life jacket",
+      "alt": ["life vest"],
+      "difficulty": 1
+    },
+    {
+      "id": "beach-umbrella",
+      "word": "beach umbrella",
+      "alt": ["parasol"],
+      "difficulty": 1
+    },
+    {
+      "id": "log-cabin",
+      "word": "log cabin",
+      "alt": ["cabin"],
+      "difficulty": 1
+    },
+    {
+      "id": "bamboo",
+      "word": "bamboo",
+      "difficulty": 1
+    },
+    {
       "id": "statue-of-liberty",
       "word": "statue of liberty",
       "alt": ["lady liberty"],
@@ -246,6 +314,76 @@
       "difficulty": 2
     },
     {
+      "id": "empire-state-building",
+      "word": "empire state building",
+      "difficulty": 2
+    },
+    {
+      "id": "parthenon",
+      "word": "parthenon",
+      "alt": ["acropolis"],
+      "difficulty": 2
+    },
+    {
+      "id": "louvre",
+      "word": "louvre",
+      "difficulty": 2
+    },
+    {
+      "id": "arc-de-triomphe",
+      "word": "arc de triomphe",
+      "difficulty": 2
+    },
+    {
+      "id": "loch-ness-monster",
+      "word": "loch ness monster",
+      "alt": ["nessie"],
+      "difficulty": 2
+    },
+    {
+      "id": "museum",
+      "word": "museum",
+      "difficulty": 2
+    },
+    {
+      "id": "temple",
+      "word": "temple",
+      "difficulty": 2
+    },
+    {
+      "id": "church",
+      "word": "church",
+      "alt": ["cathedral"],
+      "difficulty": 2
+    },
+    {
+      "id": "hotel",
+      "word": "hotel",
+      "difficulty": 2
+    },
+    {
+      "id": "accordion",
+      "word": "accordion",
+      "difficulty": 2
+    },
+    {
+      "id": "matador",
+      "word": "matador",
+      "alt": ["bullfighter", "bullfighting"],
+      "difficulty": 2
+    },
+    {
+      "id": "hula-dancer",
+      "word": "hula dancer",
+      "alt": ["hula", "hula dance"],
+      "difficulty": 2
+    },
+    {
+      "id": "bullet-train",
+      "word": "bullet train",
+      "difficulty": 2
+    },
+    {
       "id": "mount-everest",
       "word": "mount everest",
       "alt": ["mt everest", "everest"],
@@ -364,6 +502,63 @@
       "id": "seasick",
       "word": "seasick",
       "alt": ["seasickness"],
+      "difficulty": 3
+    },
+    {
+      "id": "machu-picchu",
+      "word": "machu picchu",
+      "difficulty": 3
+    },
+    {
+      "id": "venice",
+      "word": "venice",
+      "difficulty": 3
+    },
+    {
+      "id": "amazon-river",
+      "word": "amazon river",
+      "alt": ["amazon"],
+      "difficulty": 3
+    },
+    {
+      "id": "south-pole",
+      "word": "south pole",
+      "difficulty": 3
+    },
+    {
+      "id": "coral-reef",
+      "word": "coral reef",
+      "alt": ["great barrier reef"],
+      "difficulty": 3
+    },
+    {
+      "id": "airport-security",
+      "word": "airport security",
+      "alt": ["security check"],
+      "difficulty": 3
+    },
+    {
+      "id": "missed-flight",
+      "word": "missed flight",
+      "alt": ["missing a flight", "missed the plane"],
+      "difficulty": 3
+    },
+    {
+      "id": "currency-exchange",
+      "word": "currency exchange",
+      "alt": ["money exchange"],
+      "difficulty": 3
+    },
+    {
+      "id": "flea-market",
+      "word": "flea market",
+      "alt": ["street market", "market"],
+      "difficulty": 3
+    },
+    {
+      "id": "world-tour",
+      "word": "world tour",
+      "alt": ["around the world"],
       "difficulty": 3
     }
   ]

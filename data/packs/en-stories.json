@@ -106,6 +106,71 @@
       "difficulty": 1
     },
     {
+      "id": "black-cat",
+      "word": "black cat",
+      "difficulty": 1
+    },
+    {
+      "id": "pirate-hat",
+      "word": "pirate hat",
+      "difficulty": 1
+    },
+    {
+      "id": "pirate-flag",
+      "word": "pirate flag",
+      "alt": ["jolly roger", "skull and crossbones"],
+      "difficulty": 1
+    },
+    {
+      "id": "hook",
+      "word": "hook",
+      "alt": ["pirate hook", "hook hand"],
+      "difficulty": 1
+    },
+    {
+      "id": "cannon",
+      "word": "cannon",
+      "difficulty": 1
+    },
+    {
+      "id": "horseshoe",
+      "word": "horseshoe",
+      "difficulty": 1
+    },
+    {
+      "id": "four-leaf-clover",
+      "word": "four-leaf clover",
+      "alt": ["clover", "shamrock"],
+      "difficulty": 1
+    },
+    {
+      "id": "tower",
+      "word": "tower",
+      "alt": ["castle tower"],
+      "difficulty": 1
+    },
+    {
+      "id": "trident",
+      "word": "trident",
+      "difficulty": 1
+    },
+    {
+      "id": "lantern",
+      "word": "lantern",
+      "difficulty": 1
+    },
+    {
+      "id": "gold-coins",
+      "word": "gold coins",
+      "alt": ["coins", "gold"],
+      "difficulty": 1
+    },
+    {
+      "id": "axe",
+      "word": "axe",
+      "difficulty": 1
+    },
+    {
       "id": "queen",
       "word": "queen",
       "difficulty": 2
@@ -251,6 +316,77 @@
       "difficulty": 2
     },
     {
+      "id": "spell-book",
+      "word": "spell book",
+      "difficulty": 2
+    },
+    {
+      "id": "goblin",
+      "word": "goblin",
+      "difficulty": 2
+    },
+    {
+      "id": "leprechaun",
+      "word": "leprechaun",
+      "difficulty": 2
+    },
+    {
+      "id": "griffin",
+      "word": "griffin",
+      "difficulty": 2
+    },
+    {
+      "id": "jack-o-lantern",
+      "word": "jack-o'-lantern",
+      "alt": ["carved pumpkin", "halloween pumpkin"],
+      "difficulty": 2
+    },
+    {
+      "id": "suit-of-armor",
+      "word": "suit of armor",
+      "alt": ["suit of armour", "armor", "armour"],
+      "difficulty": 2
+    },
+    {
+      "id": "sleigh",
+      "word": "sleigh",
+      "alt": ["santa's sleigh"],
+      "difficulty": 2
+    },
+    {
+      "id": "jester",
+      "word": "jester",
+      "alt": ["court jester"],
+      "difficulty": 2
+    },
+    {
+      "id": "dungeon",
+      "word": "dungeon",
+      "difficulty": 2
+    },
+    {
+      "id": "fairy-godmother",
+      "word": "fairy godmother",
+      "difficulty": 2
+    },
+    {
+      "id": "evil-queen",
+      "word": "evil queen",
+      "alt": ["wicked queen", "evil stepmother"],
+      "difficulty": 2
+    },
+    {
+      "id": "cerberus",
+      "word": "cerberus",
+      "alt": ["three-headed dog"],
+      "difficulty": 2
+    },
+    {
+      "id": "zeus",
+      "word": "zeus",
+      "difficulty": 2
+    },
+    {
       "id": "trojan-horse",
       "word": "trojan horse",
       "alt": ["wooden horse"],
@@ -364,6 +500,59 @@
       "id": "walking-the-plank",
       "word": "walking the plank",
       "alt": ["walk the plank"],
+      "difficulty": 3
+    },
+    {
+      "id": "snow-white",
+      "word": "snow white",
+      "alt": ["seven dwarfs", "seven dwarves"],
+      "difficulty": 3
+    },
+    {
+      "id": "hansel-and-gretel",
+      "word": "hansel and gretel",
+      "difficulty": 3
+    },
+    {
+      "id": "puss-in-boots",
+      "word": "puss in boots",
+      "difficulty": 3
+    },
+    {
+      "id": "beauty-and-the-beast",
+      "word": "beauty and the beast",
+      "difficulty": 3
+    },
+    {
+      "id": "noahs-ark",
+      "word": "noah's ark",
+      "alt": ["ark"],
+      "difficulty": 3
+    },
+    {
+      "id": "the-boy-who-cried-wolf",
+      "word": "the boy who cried wolf",
+      "alt": ["cry wolf"],
+      "difficulty": 3
+    },
+    {
+      "id": "emperors-new-clothes",
+      "word": "emperor's new clothes",
+      "difficulty": 3
+    },
+    {
+      "id": "rumpelstiltskin",
+      "word": "rumpelstiltskin",
+      "difficulty": 3
+    },
+    {
+      "id": "alice-in-wonderland",
+      "word": "alice in wonderland",
+      "difficulty": 3
+    },
+    {
+      "id": "icarus",
+      "word": "icarus",
       "difficulty": 3
     }
   ]

@@ -88,6 +88,77 @@
       "difficulty": 1
     },
     {
+      "id": "baby",
+      "word": "baby",
+      "difficulty": 1
+    },
+    {
+      "id": "bride",
+      "word": "bride",
+      "difficulty": 1
+    },
+    {
+      "id": "soldier",
+      "word": "soldier",
+      "alt": ["army"],
+      "difficulty": 1
+    },
+    {
+      "id": "thief",
+      "word": "thief",
+      "alt": ["burglar", "robber"],
+      "difficulty": 1
+    },
+    {
+      "id": "devil",
+      "word": "devil",
+      "alt": ["demon"],
+      "difficulty": 1
+    },
+    {
+      "id": "cupid",
+      "word": "cupid",
+      "difficulty": 1
+    },
+    {
+      "id": "sailor",
+      "word": "sailor",
+      "difficulty": 1
+    },
+    {
+      "id": "monster",
+      "word": "monster",
+      "difficulty": 1
+    },
+    {
+      "id": "ballerina",
+      "word": "ballerina",
+      "alt": ["ballet dancer", "ballet"],
+      "difficulty": 1
+    },
+    {
+      "id": "grandma",
+      "word": "grandma",
+      "alt": ["grandmother", "old lady"],
+      "difficulty": 1
+    },
+    {
+      "id": "grandpa",
+      "word": "grandpa",
+      "alt": ["grandfather", "old man"],
+      "difficulty": 1
+    },
+    {
+      "id": "twins",
+      "word": "twins",
+      "difficulty": 1
+    },
+    {
+      "id": "drummer",
+      "word": "drummer",
+      "difficulty": 1
+    },
+    {
       "id": "doctor",
       "word": "doctor",
       "difficulty": 2
@@ -241,6 +312,80 @@
       "difficulty": 2
     },
     {
+      "id": "judge",
+      "word": "judge",
+      "difficulty": 2
+    },
+    {
+      "id": "butcher",
+      "word": "butcher",
+      "difficulty": 2
+    },
+    {
+      "id": "baker",
+      "word": "baker",
+      "difficulty": 2
+    },
+    {
+      "id": "carpenter",
+      "word": "carpenter",
+      "difficulty": 2
+    },
+    {
+      "id": "mechanic",
+      "word": "mechanic",
+      "difficulty": 2
+    },
+    {
+      "id": "plumber",
+      "word": "plumber",
+      "difficulty": 2
+    },
+    {
+      "id": "hairdresser",
+      "word": "hairdresser",
+      "alt": ["hair stylist"],
+      "difficulty": 2
+    },
+    {
+      "id": "photographer",
+      "word": "photographer",
+      "difficulty": 2
+    },
+    {
+      "id": "librarian",
+      "word": "librarian",
+      "difficulty": 2
+    },
+    {
+      "id": "lumberjack",
+      "word": "lumberjack",
+      "alt": ["woodcutter"],
+      "difficulty": 2
+    },
+    {
+      "id": "miner",
+      "word": "miner",
+      "difficulty": 2
+    },
+    {
+      "id": "conductor",
+      "word": "conductor",
+      "alt": ["orchestra", "orchestra conductor"],
+      "difficulty": 2
+    },
+    {
+      "id": "viking",
+      "word": "viking",
+      "difficulty": 2
+    },
+    {
+      "id": "flight-attendant",
+      "word": "flight attendant",
+      "alt": ["air hostess", "stewardess", "steward"],
+      "difficulty": 2
+    },
+    {
       "id": "cashier",
       "word": "cashier",
       "difficulty": 3
@@ -316,6 +461,88 @@
       "id": "puppeteer",
       "word": "puppeteer",
       "alt": ["puppet show"],
+      "difficulty": 3
+    },
+    {
+      "id": "samurai",
+      "word": "samurai",
+      "difficulty": 3
+    },
+    {
+      "id": "gladiator",
+      "word": "gladiator",
+      "difficulty": 3
+    },
+    {
+      "id": "pharaoh",
+      "word": "pharaoh",
+      "difficulty": 3
+    },
+    {
+      "id": "grim-reaper",
+      "word": "grim reaper",
+      "alt": ["reaper", "death"],
+      "difficulty": 3
+    },
+    {
+      "id": "yeti",
+      "word": "yeti",
+      "alt": ["bigfoot", "abominable snowman", "sasquatch"],
+      "difficulty": 3
+    },
+    {
+      "id": "tightrope-walker",
+      "word": "tightrope walker",
+      "alt": ["tightrope"],
+      "difficulty": 3
+    },
+    {
+      "id": "snake-charmer",
+      "word": "snake charmer",
+      "difficulty": 3
+    },
+    {
+      "id": "lion-tamer",
+      "word": "lion tamer",
+      "difficulty": 3
+    },
+    {
+      "id": "ventriloquist",
+      "word": "ventriloquist",
+      "difficulty": 3
+    },
+    {
+      "id": "window-cleaner",
+      "word": "window cleaner",
+      "alt": ["window washer", "cleaning windows"],
+      "difficulty": 3
+    },
+    {
+      "id": "weather-forecaster",
+      "word": "weather forecaster",
+      "alt": ["weatherman", "weather forecast"],
+      "difficulty": 3
+    },
+    {
+      "id": "invisible-man",
+      "word": "invisible man",
+      "difficulty": 3
+    },
+    {
+      "id": "movie-director",
+      "word": "movie director",
+      "alt": ["film director", "director"],
+      "difficulty": 3
+    },
+    {
+      "id": "surgeon",
+      "word": "surgeon",
+      "alt": ["surgery"],
+      "difficulty": 3
+    },
+    {
+      "id": "paparazzi",
+      "word": "paparazzi",
       "difficulty": 3
     }
   ]

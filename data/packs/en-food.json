@@ -141,6 +141,44 @@
       "difficulty": 1
     },
     {
+      "id": "pear",
+      "word": "pear",
+      "difficulty": 1
+    },
+    {
+      "id": "cherry",
+      "word": "cherry",
+      "alt": ["cherries"],
+      "difficulty": 1
+    },
+    {
+      "id": "orange",
+      "word": "orange",
+      "difficulty": 1
+    },
+    {
+      "id": "pumpkin",
+      "word": "pumpkin",
+      "difficulty": 1
+    },
+    {
+      "id": "potato",
+      "word": "potato",
+      "difficulty": 1
+    },
+    {
+      "id": "ice-cube",
+      "word": "ice cube",
+      "alt": ["ice"],
+      "difficulty": 1
+    },
+    {
+      "id": "cup-of-tea",
+      "word": "cup of tea",
+      "alt": ["tea", "teacup"],
+      "difficulty": 1
+    },
+    {
       "id": "shrimp",
       "word": "shrimp",
       "alt": ["prawn", "shrimps"],
@@ -271,6 +309,88 @@
       "difficulty": 2
     },
     {
+      "id": "taco",
+      "word": "taco",
+      "difficulty": 2
+    },
+    {
+      "id": "croissant",
+      "word": "croissant",
+      "difficulty": 2
+    },
+    {
+      "id": "pretzel",
+      "word": "pretzel",
+      "difficulty": 2
+    },
+    {
+      "id": "garlic",
+      "word": "garlic",
+      "difficulty": 2
+    },
+    {
+      "id": "broccoli",
+      "word": "broccoli",
+      "difficulty": 2
+    },
+    {
+      "id": "cucumber",
+      "word": "cucumber",
+      "difficulty": 2
+    },
+    {
+      "id": "peach",
+      "word": "peach",
+      "difficulty": 2
+    },
+    {
+      "id": "kiwi",
+      "word": "kiwi",
+      "alt": ["kiwi fruit"],
+      "difficulty": 2
+    },
+    {
+      "id": "meatballs",
+      "word": "meatballs",
+      "alt": ["meatball"],
+      "difficulty": 2
+    },
+    {
+      "id": "waffle",
+      "word": "waffle",
+      "difficulty": 2
+    },
+    {
+      "id": "dumplings",
+      "word": "dumplings",
+      "alt": ["dumpling"],
+      "difficulty": 2
+    },
+    {
+      "id": "rice",
+      "word": "rice",
+      "alt": ["bowl of rice"],
+      "difficulty": 2
+    },
+    {
+      "id": "cereal",
+      "word": "cereal",
+      "alt": ["bowl of cereal"],
+      "difficulty": 2
+    },
+    {
+      "id": "ketchup",
+      "word": "ketchup",
+      "alt": ["tomato sauce"],
+      "difficulty": 2
+    },
+    {
+      "id": "frying-pan",
+      "word": "frying pan",
+      "alt": ["skillet"],
+      "difficulty": 2
+    },
+    {
       "id": "eating-contest",
       "word": "eating contest",
       "difficulty": 3
@@ -343,6 +463,93 @@
     {
       "id": "tea-party",
       "word": "tea party",
+      "difficulty": 3
+    },
+    {
+      "id": "chocolate-fountain",
+      "word": "chocolate fountain",
+      "alt": ["chocolate fondue"],
+      "difficulty": 3
+    },
+    {
+      "id": "burnt-toast",
+      "word": "burnt toast",
+      "alt": ["burned toast"],
+      "difficulty": 3
+    },
+    {
+      "id": "melting-ice-cream",
+      "word": "melting ice cream",
+      "alt": ["melted ice cream"],
+      "difficulty": 3
+    },
+    {
+      "id": "wedding-cake",
+      "word": "wedding cake",
+      "difficulty": 3
+    },
+    {
+      "id": "roasting-marshmallows",
+      "word": "roasting marshmallows",
+      "alt": ["marshmallow", "toasting marshmallows"],
+      "difficulty": 3
+    },
+    {
+      "id": "flipping-pancakes",
+      "word": "flipping pancakes",
+      "alt": ["tossing pancakes", "flipping a pancake"],
+      "difficulty": 3
+    },
+    {
+      "id": "decorating-a-cake",
+      "word": "decorating a cake",
+      "alt": ["cake decorating", "icing a cake"],
+      "difficulty": 3
+    },
+    {
+      "id": "lemonade-stand",
+      "word": "lemonade stand",
+      "difficulty": 3
+    },
+    {
+      "id": "romantic-dinner",
+      "word": "romantic dinner",
+      "alt": ["candlelit dinner"],
+      "difficulty": 3
+    },
+    {
+      "id": "chopping-onions",
+      "word": "chopping onions",
+      "alt": ["cutting onions"],
+      "difficulty": 3
+    },
+    {
+      "id": "street-food",
+      "word": "street food",
+      "alt": ["food stall"],
+      "difficulty": 3
+    },
+    {
+      "id": "cookbook",
+      "word": "cookbook",
+      "alt": ["recipe book", "recipe"],
+      "difficulty": 3
+    },
+    {
+      "id": "fruit-salad",
+      "word": "fruit salad",
+      "alt": ["fruit bowl"],
+      "difficulty": 3
+    },
+    {
+      "id": "leftovers",
+      "word": "leftovers",
+      "difficulty": 3
+    },
+    {
+      "id": "vegetable-garden",
+      "word": "vegetable garden",
+      "alt": ["vegetable patch", "veggie garden"],
       "difficulty": 3
     }
   ]

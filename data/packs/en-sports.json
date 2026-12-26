@@ -330,6 +330,240 @@
       "id": "sack-race",
       "word": "sack race",
       "difficulty": 3
+    },
+    {
+      "id": "flying-disc",
+      "word": "flying disc",
+      "alt": ["frisbee"],
+      "difficulty": 1
+    },
+    {
+      "id": "hula-hoop",
+      "word": "hula hoop",
+      "difficulty": 1
+    },
+    {
+      "id": "basketball-hoop",
+      "word": "basketball hoop",
+      "difficulty": 1
+    },
+    {
+      "id": "helmet",
+      "word": "helmet",
+      "alt": ["bike helmet"],
+      "difficulty": 1
+    },
+    {
+      "id": "sled",
+      "word": "sled",
+      "alt": ["sledge", "sledding", "toboggan"],
+      "difficulty": 1
+    },
+    {
+      "id": "domino",
+      "word": "domino",
+      "difficulty": 1
+    },
+    {
+      "id": "punching-bag",
+      "word": "punching bag",
+      "alt": ["punchbag", "boxing bag"],
+      "difficulty": 1
+    },
+    {
+      "id": "stopwatch",
+      "word": "stopwatch",
+      "alt": ["timer"],
+      "difficulty": 1
+    },
+    {
+      "id": "paddle",
+      "word": "paddle",
+      "alt": ["oar"],
+      "difficulty": 1
+    },
+    {
+      "id": "goal",
+      "word": "goal",
+      "alt": ["goalpost", "goal posts"],
+      "difficulty": 1
+    },
+    {
+      "id": "slingshot",
+      "word": "slingshot",
+      "alt": ["catapult"],
+      "difficulty": 1
+    },
+    {
+      "id": "water-gun",
+      "word": "water gun",
+      "alt": ["water pistol", "squirt gun"],
+      "difficulty": 1
+    },
+    {
+      "id": "spinning-top",
+      "word": "spinning top",
+      "difficulty": 1
+    },
+    {
+      "id": "finish-line",
+      "word": "finish line",
+      "alt": ["finishing line"],
+      "difficulty": 1
+    },
+    {
+      "id": "beach-ball",
+      "word": "beach ball",
+      "difficulty": 1
+    },
+    {
+      "id": "paper-plane",
+      "word": "paper plane",
+      "alt": ["paper airplane", "paper aeroplane"],
+      "difficulty": 1
+    },
+    {
+      "id": "snorkel",
+      "word": "snorkel",
+      "alt": ["snorkeling", "snorkelling"],
+      "difficulty": 2
+    },
+    {
+      "id": "baseball-glove",
+      "word": "baseball glove",
+      "alt": ["baseball mitt", "catcher's mitt"],
+      "difficulty": 2
+    },
+    {
+      "id": "gymnastics",
+      "word": "gymnastics",
+      "alt": ["gymnast"],
+      "difficulty": 2
+    },
+    {
+      "id": "horse-racing",
+      "word": "horse racing",
+      "alt": ["horse race"],
+      "difficulty": 2
+    },
+    {
+      "id": "cycling",
+      "word": "cycling",
+      "alt": ["cyclist", "bike race"],
+      "difficulty": 2
+    },
+    {
+      "id": "rowing",
+      "word": "rowing",
+      "alt": ["rowing boat", "rowboat"],
+      "difficulty": 2
+    },
+    {
+      "id": "wrestling",
+      "word": "wrestling",
+      "alt": ["wrestler"],
+      "difficulty": 2
+    },
+    {
+      "id": "cricket",
+      "word": "cricket",
+      "difficulty": 2
+    },
+    {
+      "id": "pinball",
+      "word": "pinball",
+      "alt": ["pinball machine"],
+      "difficulty": 2
+    },
+    {
+      "id": "bumper-cars",
+      "word": "bumper cars",
+      "alt": ["dodgems"],
+      "difficulty": 2
+    },
+    {
+      "id": "racing-car",
+      "word": "racing car",
+      "alt": ["race car"],
+      "difficulty": 2
+    },
+    {
+      "id": "podium",
+      "word": "podium",
+      "alt": ["winners' podium"],
+      "difficulty": 2
+    },
+    {
+      "id": "mini-golf",
+      "word": "mini golf",
+      "alt": ["crazy golf", "miniature golf"],
+      "difficulty": 2
+    },
+    {
+      "id": "treadmill",
+      "word": "treadmill",
+      "difficulty": 2
+    },
+    {
+      "id": "pole-vault",
+      "word": "pole vault",
+      "difficulty": 3
+    },
+    {
+      "id": "rock-climbing",
+      "word": "rock climbing",
+      "alt": ["rock climber"],
+      "difficulty": 3
+    },
+    {
+      "id": "paragliding",
+      "word": "paragliding",
+      "alt": ["hang gliding", "paraglider", "hang glider"],
+      "difficulty": 3
+    },
+    {
+      "id": "synchronized-swimming",
+      "word": "synchronized swimming",
+      "alt": ["synchronised swimming"],
+      "difficulty": 3
+    },
+    {
+      "id": "bobsled",
+      "word": "bobsled",
+      "alt": ["bobsleigh"],
+      "difficulty": 3
+    },
+    {
+      "id": "white-water-rafting",
+      "word": "white water rafting",
+      "alt": ["rafting"],
+      "difficulty": 3
+    },
+    {
+      "id": "long-jump",
+      "word": "long jump",
+      "difficulty": 3
+    },
+    {
+      "id": "javelin",
+      "word": "javelin",
+      "difficulty": 3
+    },
+    {
+      "id": "red-card",
+      "word": "red card",
+      "alt": ["yellow card", "sent off"],
+      "difficulty": 3
+    },
+    {
+      "id": "leapfrog",
+      "word": "leapfrog",
+      "difficulty": 3
+    },
+    {
+      "id": "hole-in-one",
+      "word": "hole in one",
+      "difficulty": 3
     }
   ]
 }

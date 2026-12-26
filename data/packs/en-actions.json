@@ -84,6 +84,101 @@
       "difficulty": 1
     },
     {
+      "id": "walking",
+      "word": "walking",
+      "alt": ["walk"],
+      "difficulty": 1
+    },
+    {
+      "id": "sitting",
+      "word": "sitting",
+      "alt": ["sit"],
+      "difficulty": 1
+    },
+    {
+      "id": "drinking",
+      "word": "drinking",
+      "alt": ["drink"],
+      "difficulty": 1
+    },
+    {
+      "id": "pointing",
+      "word": "pointing",
+      "alt": ["point"],
+      "difficulty": 1
+    },
+    {
+      "id": "thumbs-up",
+      "word": "thumbs up",
+      "difficulty": 1
+    },
+    {
+      "id": "pushing",
+      "word": "pushing",
+      "alt": ["push"],
+      "difficulty": 1
+    },
+    {
+      "id": "pulling",
+      "word": "pulling",
+      "alt": ["pull"],
+      "difficulty": 1
+    },
+    {
+      "id": "writing",
+      "word": "writing",
+      "alt": ["write"],
+      "difficulty": 1
+    },
+    {
+      "id": "kneeling",
+      "word": "kneeling",
+      "alt": ["kneel"],
+      "difficulty": 1
+    },
+    {
+      "id": "crawling",
+      "word": "crawling",
+      "alt": ["crawl"],
+      "difficulty": 1
+    },
+    {
+      "id": "cutting",
+      "word": "cutting",
+      "alt": ["cut"],
+      "difficulty": 1
+    },
+    {
+      "id": "driving",
+      "word": "driving",
+      "alt": ["drive"],
+      "difficulty": 1
+    },
+    {
+      "id": "knocking",
+      "word": "knocking",
+      "alt": ["knock"],
+      "difficulty": 1
+    },
+    {
+      "id": "praying",
+      "word": "praying",
+      "alt": ["pray"],
+      "difficulty": 1
+    },
+    {
+      "id": "hiding",
+      "word": "hiding",
+      "alt": ["hide"],
+      "difficulty": 1
+    },
+    {
+      "id": "peace-sign",
+      "word": "peace sign",
+      "alt": ["victory sign"],
+      "difficulty": 1
+    },
+    {
       "id": "running",
       "word": "running",
       "alt": ["run"],
@@ -236,6 +331,87 @@
       "difficulty": 2
     },
     {
+      "id": "handstand",
+      "word": "handstand",
+      "difficulty": 2
+    },
+    {
+      "id": "cartwheel",
+      "word": "cartwheel",
+      "difficulty": 2
+    },
+    {
+      "id": "somersault",
+      "word": "somersault",
+      "alt": ["forward roll"],
+      "difficulty": 2
+    },
+    {
+      "id": "washing-hands",
+      "word": "washing hands",
+      "alt": ["hand washing", "wash hands"],
+      "difficulty": 2
+    },
+    {
+      "id": "blowing-a-kiss",
+      "word": "blowing a kiss",
+      "alt": ["blow a kiss"],
+      "difficulty": 2
+    },
+    {
+      "id": "tying-shoelaces",
+      "word": "tying shoelaces",
+      "alt": ["shoelaces", "tying shoes"],
+      "difficulty": 2
+    },
+    {
+      "id": "tiptoeing",
+      "word": "tiptoeing",
+      "alt": ["tiptoe", "sneaking"],
+      "difficulty": 2
+    },
+    {
+      "id": "piggyback-ride",
+      "word": "piggyback ride",
+      "alt": ["piggyback"],
+      "difficulty": 2
+    },
+    {
+      "id": "gardening",
+      "word": "gardening",
+      "difficulty": 2
+    },
+    {
+      "id": "taking-a-shower",
+      "word": "taking a shower",
+      "alt": ["shower", "showering"],
+      "difficulty": 2
+    },
+    {
+      "id": "mowing-the-lawn",
+      "word": "mowing the lawn",
+      "alt": ["lawn mower"],
+      "difficulty": 2
+    },
+    {
+      "id": "washing-dishes",
+      "word": "washing dishes",
+      "alt": ["doing the dishes", "washing up"],
+      "difficulty": 2
+    },
+    {
+      "id": "shaving",
+      "word": "shaving",
+      "alt": ["shave"],
+      "difficulty": 2
+    },
+    {
+      "id": "stretching",
+      "word": "stretching",
+      "alt": ["stretch"],
+      "difficulty": 2
+    },
+    {
       "id": "yawning",
       "word": "yawning",
       "alt": ["yawn"],
@@ -355,6 +531,56 @@
     {
       "id": "blowing-out-candles",
       "word": "blowing out candles",
+      "difficulty": 3
+    },
+    {
+      "id": "haircut",
+      "word": "haircut",
+      "alt": ["getting a haircut"],
+      "difficulty": 3
+    },
+    {
+      "id": "eavesdropping",
+      "word": "eavesdropping",
+      "alt": ["eavesdrop"],
+      "difficulty": 3
+    },
+    {
+      "id": "standing-ovation",
+      "word": "standing ovation",
+      "difficulty": 3
+    },
+    {
+      "id": "stage-fright",
+      "word": "stage fright",
+      "difficulty": 3
+    },
+    {
+      "id": "costume-party",
+      "word": "costume party",
+      "alt": ["fancy dress party", "masquerade"],
+      "difficulty": 3
+    },
+    {
+      "id": "talent-show",
+      "word": "talent show",
+      "difficulty": 3
+    },
+    {
+      "id": "arguing",
+      "word": "arguing",
+      "alt": ["argument", "argue", "quarrel"],
+      "difficulty": 3
+    },
+    {
+      "id": "oversleeping",
+      "word": "oversleeping",
+      "alt": ["overslept", "waking up late"],
+      "difficulty": 3
+    },
+    {
+      "id": "fire-drill",
+      "word": "fire drill",
       "difficulty": 3
     }
   ]

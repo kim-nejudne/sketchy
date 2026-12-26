@@ -148,6 +148,38 @@
       "difficulty": 1
     },
     {
+      "id": "bear",
+      "word": "bear",
+      "difficulty": 1
+    },
+    {
+      "id": "goat",
+      "word": "goat",
+      "difficulty": 1
+    },
+    {
+      "id": "snail",
+      "word": "snail",
+      "difficulty": 1
+    },
+    {
+      "id": "ant",
+      "word": "ant",
+      "difficulty": 1
+    },
+    {
+      "id": "starfish",
+      "word": "starfish",
+      "alt": ["sea star"],
+      "difficulty": 1
+    },
+    {
+      "id": "worm",
+      "word": "worm",
+      "alt": ["earthworm"],
+      "difficulty": 1
+    },
+    {
       "id": "mosquito",
       "word": "mosquito",
       "difficulty": 2
@@ -287,6 +319,81 @@
       "difficulty": 2
     },
     {
+      "id": "lizard",
+      "word": "lizard",
+      "alt": ["gecko"],
+      "difficulty": 2
+    },
+    {
+      "id": "hamster",
+      "word": "hamster",
+      "alt": ["guinea pig"],
+      "difficulty": 2
+    },
+    {
+      "id": "seahorse",
+      "word": "seahorse",
+      "difficulty": 2
+    },
+    {
+      "id": "koala",
+      "word": "koala",
+      "difficulty": 2
+    },
+    {
+      "id": "deer",
+      "word": "deer",
+      "alt": ["stag", "reindeer"],
+      "difficulty": 2
+    },
+    {
+      "id": "hedgehog",
+      "word": "hedgehog",
+      "alt": ["porcupine"],
+      "difficulty": 2
+    },
+    {
+      "id": "skunk",
+      "word": "skunk",
+      "difficulty": 2
+    },
+    {
+      "id": "swan",
+      "word": "swan",
+      "difficulty": 2
+    },
+    {
+      "id": "turkey",
+      "word": "turkey",
+      "difficulty": 2
+    },
+    {
+      "id": "lobster",
+      "word": "lobster",
+      "difficulty": 2
+    },
+    {
+      "id": "seal",
+      "word": "seal",
+      "alt": ["sea lion"],
+      "difficulty": 2
+    },
+    {
+      "id": "caterpillar",
+      "word": "caterpillar",
+      "difficulty": 2
+    },
+    {
+      "id": "scorpion",
+      "word": "scorpion",
+      "difficulty": 2
+    },
+    {
+      "id": "ostrich",
+      "word": "ostrich",
+      "difficulty": 2
+    },
+    {
       "id": "hibernation",
       "word": "hibernation",
       "alt": ["hibernating"],
@@ -360,6 +467,84 @@
     {
       "id": "anteater",
       "word": "anteater",
+      "difficulty": 3
+    },
+    {
+      "id": "armadillo",
+      "word": "armadillo",
+      "difficulty": 3
+    },
+    {
+      "id": "narwhal",
+      "word": "narwhal",
+      "difficulty": 3
+    },
+    {
+      "id": "stingray",
+      "word": "stingray",
+      "alt": ["manta ray"],
+      "difficulty": 3
+    },
+    {
+      "id": "pelican",
+      "word": "pelican",
+      "difficulty": 3
+    },
+    {
+      "id": "praying-mantis",
+      "word": "praying mantis",
+      "alt": ["mantis"],
+      "difficulty": 3
+    },
+    {
+      "id": "hummingbird",
+      "word": "hummingbird",
+      "difficulty": 3
+    },
+    {
+      "id": "ant-hill",
+      "word": "ant hill",
+      "difficulty": 3
+    },
+    {
+      "id": "beaver-dam",
+      "word": "beaver dam",
+      "alt": ["beaver"],
+      "difficulty": 3
+    },
+    {
+      "id": "cat-up-a-tree",
+      "word": "cat up a tree",
+      "alt": ["cat stuck in a tree", "cat in a tree"],
+      "difficulty": 3
+    },
+    {
+      "id": "horse-riding",
+      "word": "horse riding",
+      "alt": ["horseback riding", "riding a horse"],
+      "difficulty": 3
+    },
+    {
+      "id": "fish-tank",
+      "word": "fish tank",
+      "alt": ["aquarium", "fish bowl"],
+      "difficulty": 3
+    },
+    {
+      "id": "milking-a-cow",
+      "word": "milking a cow",
+      "alt": ["milking", "cow milking"],
+      "difficulty": 3
+    },
+    {
+      "id": "guide-dog",
+      "word": "guide dog",
+      "alt": ["seeing eye dog"],
+      "difficulty": 3
+    },
+    {
+      "id": "vulture",
+      "word": "vulture",
       "difficulty": 3
     }
   ]

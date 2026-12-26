@@ -439,6 +439,150 @@
       "word": "love bite",
       "alt": ["hickey"],
       "difficulty": 3
+    },
+    {
+      "id": "beer-bottle",
+      "word": "beer bottle",
+      "alt": ["bottle of beer"],
+      "difficulty": 1
+    },
+    {
+      "id": "wine-bottle",
+      "word": "wine bottle",
+      "alt": ["bottle of wine"],
+      "difficulty": 1
+    },
+    {
+      "id": "corkscrew",
+      "word": "corkscrew",
+      "difficulty": 1
+    },
+    {
+      "id": "ice-bucket",
+      "word": "ice bucket",
+      "difficulty": 1
+    },
+    {
+      "id": "cocktail-umbrella",
+      "word": "cocktail umbrella",
+      "alt": ["drink umbrella"],
+      "difficulty": 1
+    },
+    {
+      "id": "lips",
+      "word": "lips",
+      "difficulty": 1
+    },
+    {
+      "id": "party-hat",
+      "word": "party hat",
+      "difficulty": 1
+    },
+    {
+      "id": "handcuffs",
+      "word": "handcuffs",
+      "difficulty": 1
+    },
+    {
+      "id": "bra",
+      "word": "bra",
+      "difficulty": 1
+    },
+    {
+      "id": "boxer-shorts",
+      "word": "boxer shorts",
+      "alt": ["underpants"],
+      "difficulty": 1
+    },
+    {
+      "id": "coaster",
+      "word": "coaster",
+      "alt": ["beer mat"],
+      "difficulty": 1
+    },
+    {
+      "id": "cocktail-shaker",
+      "word": "cocktail shaker",
+      "alt": ["shaker"],
+      "difficulty": 2
+    },
+    {
+      "id": "beer-tap",
+      "word": "beer tap",
+      "alt": ["draft beer", "draught beer"],
+      "difficulty": 2
+    },
+    {
+      "id": "hot-tub",
+      "word": "hot tub",
+      "alt": ["jacuzzi"],
+      "difficulty": 2
+    },
+    {
+      "id": "mistletoe",
+      "word": "mistletoe",
+      "difficulty": 2
+    },
+    {
+      "id": "jello-shot",
+      "word": "jello shot",
+      "alt": ["jelly shot"],
+      "difficulty": 2
+    },
+    {
+      "id": "wine-tasting",
+      "word": "wine tasting",
+      "difficulty": 2
+    },
+    {
+      "id": "foam-party",
+      "word": "foam party",
+      "difficulty": 2
+    },
+    {
+      "id": "love-potion",
+      "word": "love potion",
+      "difficulty": 2
+    },
+    {
+      "id": "confetti",
+      "word": "confetti",
+      "difficulty": 2
+    },
+    {
+      "id": "skinny-dipping",
+      "word": "skinny dipping",
+      "alt": ["skinny dip"],
+      "difficulty": 3
+    },
+    {
+      "id": "flirting",
+      "word": "flirting",
+      "alt": ["flirt"],
+      "difficulty": 3
+    },
+    {
+      "id": "texting-your-ex",
+      "word": "texting your ex",
+      "alt": ["texting an ex", "text your ex"],
+      "difficulty": 3
+    },
+    {
+      "id": "dancing-on-the-table",
+      "word": "dancing on the table",
+      "alt": ["table dancing", "dancing on a table"],
+      "difficulty": 3
+    },
+    {
+      "id": "splitting-the-bill",
+      "word": "splitting the bill",
+      "alt": ["split the bill"],
+      "difficulty": 3
+    },
+    {
+      "id": "first-kiss",
+      "word": "first kiss",
+      "difficulty": 3
     }
   ]
 }

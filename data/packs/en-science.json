@@ -103,6 +103,71 @@
       "difficulty": 1
     },
     {
+      "id": "skull",
+      "word": "skull",
+      "difficulty": 1
+    },
+    {
+      "id": "heart",
+      "word": "heart",
+      "difficulty": 1
+    },
+    {
+      "id": "tooth",
+      "word": "tooth",
+      "alt": ["teeth"],
+      "difficulty": 1
+    },
+    {
+      "id": "ear",
+      "word": "ear",
+      "difficulty": 1
+    },
+    {
+      "id": "nose",
+      "word": "nose",
+      "difficulty": 1
+    },
+    {
+      "id": "hand",
+      "word": "hand",
+      "difficulty": 1
+    },
+    {
+      "id": "flame",
+      "word": "flame",
+      "alt": ["fire"],
+      "difficulty": 1
+    },
+    {
+      "id": "plug",
+      "word": "plug",
+      "alt": ["electric plug"],
+      "difficulty": 1
+    },
+    {
+      "id": "feather",
+      "word": "feather",
+      "difficulty": 1
+    },
+    {
+      "id": "computer",
+      "word": "computer",
+      "alt": ["desktop computer"],
+      "difficulty": 1
+    },
+    {
+      "id": "crater",
+      "word": "crater",
+      "difficulty": 1
+    },
+    {
+      "id": "scales",
+      "word": "scales",
+      "alt": ["weighing scales", "scale"],
+      "difficulty": 1
+    },
+    {
       "id": "microscope",
       "word": "microscope",
       "difficulty": 2
@@ -249,6 +314,79 @@
       "difficulty": 2
     },
     {
+      "id": "rib-cage",
+      "word": "rib cage",
+      "alt": ["ribs"],
+      "difficulty": 2
+    },
+    {
+      "id": "spine",
+      "word": "spine",
+      "alt": ["backbone"],
+      "difficulty": 2
+    },
+    {
+      "id": "stomach",
+      "word": "stomach",
+      "alt": ["tummy", "belly"],
+      "difficulty": 2
+    },
+    {
+      "id": "funnel",
+      "word": "funnel",
+      "difficulty": 2
+    },
+    {
+      "id": "pipette",
+      "word": "pipette",
+      "alt": ["dropper", "eye dropper"],
+      "difficulty": 2
+    },
+    {
+      "id": "petri-dish",
+      "word": "petri dish",
+      "difficulty": 2
+    },
+    {
+      "id": "tweezers",
+      "word": "tweezers",
+      "difficulty": 2
+    },
+    {
+      "id": "antenna",
+      "word": "antenna",
+      "alt": ["aerial"],
+      "difficulty": 2
+    },
+    {
+      "id": "mars",
+      "word": "mars",
+      "alt": ["red planet"],
+      "difficulty": 2
+    },
+    {
+      "id": "molecule",
+      "word": "molecule",
+      "difficulty": 2
+    },
+    {
+      "id": "broken-leg",
+      "word": "broken leg",
+      "alt": ["plaster cast", "leg in a cast"],
+      "difficulty": 2
+    },
+    {
+      "id": "pills",
+      "word": "pills",
+      "alt": ["pill", "medicine"],
+      "difficulty": 2
+    },
+    {
+      "id": "parachute",
+      "word": "parachute",
+      "difficulty": 2
+    },
+    {
       "id": "black-hole",
       "word": "black hole",
       "difficulty": 3
@@ -357,6 +495,62 @@
     {
       "id": "meteor-shower",
       "word": "meteor shower",
+      "difficulty": 3
+    },
+    {
+      "id": "magnetic-field",
+      "word": "magnetic field",
+      "difficulty": 3
+    },
+    {
+      "id": "water-cycle",
+      "word": "water cycle",
+      "difficulty": 3
+    },
+    {
+      "id": "chain-reaction",
+      "word": "chain reaction",
+      "alt": ["domino effect"],
+      "difficulty": 3
+    },
+    {
+      "id": "power-plant",
+      "word": "power plant",
+      "alt": ["power station"],
+      "difficulty": 3
+    },
+    {
+      "id": "orbit",
+      "word": "orbit",
+      "alt": ["orbiting"],
+      "difficulty": 3
+    },
+    {
+      "id": "mission-control",
+      "word": "mission control",
+      "difficulty": 3
+    },
+    {
+      "id": "recycling",
+      "word": "recycling",
+      "alt": ["recycle", "recycling bin"],
+      "difficulty": 3
+    },
+    {
+      "id": "metamorphosis",
+      "word": "metamorphosis",
+      "difficulty": 3
+    },
+    {
+      "id": "extinction",
+      "word": "extinction",
+      "alt": ["dinosaur extinction", "extinct"],
+      "difficulty": 3
+    },
+    {
+      "id": "optical-illusion",
+      "word": "optical illusion",
+      "alt": ["illusion"],
       "difficulty": 3
     }
   ]

@@ -192,13 +192,13 @@ describe('parsePack', () => {
 });
 
 describe('loadPacks', () => {
-  it('ships about 700 English family words, at least 150 of them hard', () => {
+  it('ships about 1,100 English family words, at least 300 of them hard', () => {
     const packs = loadPacks(SHIPPED);
     expect(packs.every((p) => p.language === 'en')).toBe(true);
     const words = packs.filter((p) => p.rating === 'family').flatMap((p) => p.words);
-    expect(words.length).toBeGreaterThanOrEqual(640);
-    expect(words.length).toBeLessThanOrEqual(760);
-    expect(words.filter((w) => w.difficulty === 3).length).toBeGreaterThanOrEqual(150);
+    expect(words.length).toBeGreaterThanOrEqual(1050);
+    expect(words.length).toBeLessThanOrEqual(1150);
+    expect(words.filter((w) => w.difficulty === 3).length).toBeGreaterThanOrEqual(300);
     expect(findDuplicateWords(packs)).toEqual([]);
   });
 
@@ -354,7 +354,7 @@ describe('loadPacks', () => {
       expect(family, word).not.toContain(word);
   });
 
-  it('ships en-spicy as the one spicy pack, with the words Kim approved (F73)', () => {
+  it('ships en-spicy as the one spicy pack, with the words Kim approved (F73, DECISIONS 129)', () => {
     const spicy = loadPacks(SHIPPED).filter((p) => p.rating === 'spicy');
     expect(spicy.map((p) => [p.id, p.language])).toEqual([['en-spicy', 'en']]);
     const words = spicy[0]!.words;
@@ -436,6 +436,32 @@ describe('loadPacks', () => {
       ['heartbreak', ['broken heart', 'heartbroken'], 3],
       ['breakup', ['break up', 'breaking up', 'dumped'], 3],
       ['love bite', ['hickey'], 3],
+      ['beer bottle', ['bottle of beer'], 1],
+      ['wine bottle', ['bottle of wine'], 1],
+      ['corkscrew', [], 1],
+      ['ice bucket', [], 1],
+      ['cocktail umbrella', ['drink umbrella'], 1],
+      ['lips', [], 1],
+      ['party hat', [], 1],
+      ['handcuffs', [], 1],
+      ['bra', [], 1],
+      ['boxer shorts', ['underpants'], 1],
+      ['coaster', ['beer mat'], 1],
+      ['cocktail shaker', ['shaker'], 2],
+      ['beer tap', ['draft beer', 'draught beer'], 2],
+      ['hot tub', ['jacuzzi'], 2],
+      ['mistletoe', [], 2],
+      ['jello shot', ['jelly shot'], 2],
+      ['wine tasting', [], 2],
+      ['foam party', [], 2],
+      ['love potion', [], 2],
+      ['confetti', [], 2],
+      ['skinny dipping', ['skinny dip'], 3],
+      ['flirting', ['flirt'], 3],
+      ['texting your ex', ['texting an ex', 'text your ex'], 3],
+      ['dancing on the table', ['table dancing', 'dancing on a table'], 3],
+      ['splitting the bill', ['split the bill'], 3],
+      ['first kiss', [], 3],
     ];
     expect(words.map((w) => [w.word, w.alt, w.difficulty])).toEqual(approved);
     expect(words.map((w) => w.id.split('/')[1])).toEqual(
@@ -596,7 +622,7 @@ describe('server start', () => {
   it('summarises the shipped packs', () => {
     expect(loadPacksForStart(SHIPPED)).toMatchObject({
       ok: true,
-      summary: 'Loaded 12 word packs (776 words)',
+      summary: 'Loaded 12 word packs (1200 words)',
     });
   });
 
