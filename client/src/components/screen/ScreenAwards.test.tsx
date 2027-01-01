@@ -64,10 +64,10 @@ const gallery: ScreenGallery = {
 const render = (v: ScreenView, layout: 'landscape' | 'portrait' = 'landscape') =>
   renderToStaticMarkup(<ScreenStandings view={v} layout={layout} gallery={gallery} t={t} />);
 
-describe('Tonight’s awards on the Screen', () => {
+describe('Awards on the Screen', () => {
   it('one card per award, after the scores and before the gallery', () => {
     const html = render(view('FINAL'));
-    expect(html).toContain('Tonight’s awards');
+    expect(html).toContain('>Awards<');
     expect(html.match(/<li[^>]*animate-pop/g)).toHaveLength(3);
     const at = (s: string) => html.indexOf(s);
     expect(at('🎨 Picasso')).toBeLessThan(at('⚡ Speed Demon'));
@@ -90,13 +90,13 @@ describe('Tonight’s awards on the Screen', () => {
   });
 
   it('none on SCOREBOARD, and no section with no awards', () => {
-    expect(render(view('SCOREBOARD'))).not.toContain('Tonight’s awards');
-    expect(render(view('FINAL', []))).not.toContain('Tonight’s awards');
+    expect(render(view('SCOREBOARD'))).not.toContain('>Awards<');
+    expect(render(view('FINAL', []))).not.toContain('>Awards<');
   });
 
   it('the same English cards in portrait', () => {
     const html = render(view('FINAL'), 'portrait');
-    expect(html).toContain('Tonight’s awards');
+    expect(html).toContain('>Awards<');
     expect(html).toContain('⚡ Speed Demon');
     expect(html).toContain('Most drawer points');
   });
@@ -118,30 +118,5 @@ describe('Tonight’s awards on the Screen', () => {
     );
     // Where container units aren't supported the size class still applies.
     expect(html).toContain('text-[max(4.5vmin,20px)]');
-  });
-
-  it('Tonight: a column sized to its height on a wide Screen, one line of two on a narrower one', () => {
-    const night = Array.from({ length: 10 }, (_, i) => ({
-      pid: `N${i}`,
-      name: `N${i}`,
-      color: '#C2410C',
-      total: 2000 - i,
-      rank: i + 1,
-    }));
-    const html = render({ ...view('FINAL'), tonight: night });
-    // 8 rows and "+2 more": 9 lines.
-    expect(html).toContain('--tonight-size:min(max(3.2vmin, 16px), calc(100cqh / 18.5))');
-    // F66: the strip lists two (three overprinted a 4:3 page beside the podium).
-    expect(html).toContain('+8 more');
-    expect(html).toContain('+2 more');
-    // F66: with the podium above it, portrait has no height for the wrapped panel and the gallery
-    // both, so it takes the one line too, of two (it used to list eight).
-    const portrait = render({ ...view('FINAL'), tonight: night }, 'portrait');
-    expect(portrait).toContain('+8 more');
-    expect(portrait).toMatch(/data-tonight[^>]*overflow-hidden py-\[1\.2vmin\]/);
-    // Without the gallery there is room for the wrapped panel.
-    const bare = render({ ...view('FINAL'), tonight: night, gallery: [] }, 'portrait');
-    expect(bare).not.toContain('+8 more');
-    expect(bare).toContain('+2 more');
   });
 });

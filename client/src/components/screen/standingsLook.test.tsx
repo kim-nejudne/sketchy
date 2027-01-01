@@ -3,7 +3,7 @@
 // sliding from their place before the round's last turn; the final's card-stock podium in the
 // player colours with `paper` numerals (2-1-3, rising 3rd, 2nd, 1st), 4th and later on a line,
 // sticky award notes with the winner's colour peeking out, the gallery's taped `canvas` cards, the
-// lightbox sheet, the Tonight card and the token Screen's Rematch / Back to lobby card buttons.
+// lightbox sheet and the token Screen's Rematch / Back to lobby card buttons.
 import { readFileSync } from 'node:fs';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
@@ -297,6 +297,9 @@ describe('the final spread (F96)', () => {
     expect(html).toContain('--pc:#1A7A4A;height:22vmin');
     // Shorter in portrait, where the podium's page shares the height with the gallery's.
     expect(render(final(), 'portrait')).toContain('--pc:#1A7A4A;height:13vmin');
+    // Wider on a landscape Screen, so longer names fit.
+    expect(places[0]![2]).toContain('w-[30vmin]');
+    expect(render(final(), 'portrait')).toContain('w-[22vmin]');
     expect(html).toContain('--pc:#2B55B8;height:15vmin');
     expect(html).toContain('--pc:#B5321A;height:10vmin');
   });
@@ -382,7 +385,7 @@ describe('the final spread (F96)', () => {
       expect(h, id).toContain('text-soft');
       expect(h, id).not.toMatch(/uppercase|tracking-/);
     }
-    expect(html).toContain('Tonight’s awards');
+    expect(html).toContain('>Awards<');
     // The gallery's rule is a 1 px solid hairline.
     expect(html).toContain('h-0 flex-1 border-t border-dot');
     expect(html).not.toContain('border-dashed');
@@ -465,18 +468,6 @@ describe('the final spread (F96)', () => {
     expect(html).toContain('data-mat="row"');
     expect(html.indexOf('data-podium')).toBeLessThan(html.indexOf('data-mat="row"'));
     expect(html.indexOf('data-gallery')).toBeGreaterThan(html.indexOf('data-mat="row"'));
-  });
-
-  it('Tonight is a grained card with a margin line under its heading, no ink border or hard shadow', () => {
-    const tonight = [{ pid: 'Cy', name: 'Cy', color: '#2B55B8', total: 1100, rank: 1 }];
-    const html = render(final({ gameNumber: 2, tonight }));
-    const cls = html.match(/data-tonight="true" class="([^"]*)"/)![1]!;
-    expect(cls).toContain('rounded-card');
-    expect(cls).toContain('[background:var(--paper-grain),var(--color-card)]');
-    expect(cls).toContain('shadow-card ring-1 ring-dot');
-    expect(cls).not.toMatch(anyOf('border-ink', 'bg-paper', INK_SHADOW));
-    expect(html).toMatch(/id="tonight-title" class="[^"]*border-margin/);
-    expect(html).toContain('Tonight · 2 games');
   });
 });
 

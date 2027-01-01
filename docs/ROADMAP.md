@@ -275,7 +275,6 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 ## Backlog
 
 - Disabled pear card buttons (F97 ux review): `disabled:opacity-50` / `aria-disabled:opacity-50` leave the label at about 1.5:1, and on `/admin` that is the resting state of "Add category" and "Generate 40 words". Give a disabled primary `soft` text on 50% stock, or use about 70% opacity, in `cardButtonClass` and `DEAD` together.
-- Portrait final in game 2 (F96 playtest, layout unchanged since F66): at 768×1024 the podium, the 4th-and-later lines, the Tonight strip and the awards leave the gallery a single ~8 vmin card. Let the portrait final drop the rest line to one row or move the awards beside the gallery when Tonight shows.
 - Guesser line rhythm (F90, DECISIONS 116 (6)): the tries sit 7–15 px above the lined sheet's rules because the blocks above them aren't multiples of 34 px. Snap the clock row, blanks, chip, field and toast to the 34 px grid (or offset the rules to the tries' list) if it can be done without losing room at 360×560.
 - Drawer bar at 360 px with the 👑 Host pill and a category chip: the word truncates to 3 letters ("man…") while the chip keeps "Everyd…" and the count reads "0 of 2 got …" (F89 playtest; layout unchanged since F79). Let the chip go down to its emoji first (e.g. `basis-[2.4em]` or hide its title under 380 px).
 - F86 ux review: if the Craft sheets' `paper-shadow` filter (three drop shadows) makes typing or scrolling lag on a budget Android, give `Sheet` a `shadow={false}` and use it on full-screen phone sheets.
@@ -300,7 +299,7 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 - The next drawer's phone: a one-line "It was {word}" strip above the "You draw next!" cards, and focus moved to the cards' heading on mount and to the "Get ready" line after a tap (F21 review).
 - A per-socket rate limit on `host:settings` (host-only and a cheap merge, but each one broadcasts every view) (F22 review).
 - A permanently mounted `role="status"` region on the Screen and phone for the pause reason, so "Paused" is announced reliably rather than mounting with its text; and a way out (Leave) for a guesser stuck in a long `drawerAway`/`fewPlayers` pause (F28 review).
-- Screen: dim the Tonight rows of players who have left; on a 4:3 Screen the host bar wraps to two rows and covers the Tonight strip until it auto-hides; the rematch countdown should use the same permanently mounted status region as "Paused" (F29 review).
+- Screen: the rematch countdown should use the same permanently mounted status region as "Paused" (F29 review).
 - Per-socket cap on all `player:*` events in the gateway, so refused actions (empty guesses, `alreadyGuessed`) can't be spammed at the reducer's clone cost (F14 review).
 - Case study and the kimnejudne.dev hub link, after the Barkada night (as Buzzr: live first, listed on the hub once its case study is written).
 - Drawer ink after a refused batch (`inkFull`, an unrecovered `rateLimited`): the pad keeps a stroke the server lacks, so a later Undo pops different strokes on the pad and the Screen. Disable the tools, or rebuild the pad from a fresh snapshot, on such a refusal (F30 review).
@@ -308,7 +307,6 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 - Ask to turn upright on the other phone views too (guesser, lobby, choosing); F32 covers the drawer's pad only (DECISIONS 54).
 - Screen layout hysteresis: switch to portrait at 0.85 but back to landscape only above about 0.9, so a mobile browser's bar resizing a Screen near 0.85 can't flip it back and forth (F33 review).
 - Screen sidebar and strip: give the ✏️ and ✓ marks an accessible label (`role="img"`, "drawing" / "got it"), and check the lighter player colours at `opacity-60` for a disconnected player still reach 4.5:1 (F33 review).
-- Standings: drive the Tonight panel's beside/under switch from the Screen's `layout` instead of its own 16:10 media query; today a 1180×820 Screen puts it under the scores (it fits, checked by `.playtest/F33`) (F33 review).
 - Connection dot: a second cue besides colour for amber and red (a ring or a glyph), for colour-blind players (F37 review).
 - Lobby QR: a larger code on wide Screens (about 34 vmin) if the F37 Kim check finds 24 vmin too small to scan from the sofa; it needs a lobby layout that doesn't push ten players off a 1080p Screen (F37 review, DECISIONS 59).
 - Plain (no-token) Screens: an `M` key and a sound button, so a second Screen in the room can be quieted on its own (F38, DECISIONS 60).
@@ -318,7 +316,6 @@ Kim applies the spec changes in DECISIONS "Craft table look (M15)" and commits t
 - Join limit hardening (F44 secrets-fairness should-fixes): a looser per-key cap on rejoins by a known key (a joined player can loop connect + rejoin, each a commit and a broadcast); key IPv6 addresses on their /64 and fold `::ffff:a.b.c.d` into the IPv4 form.
 - Screen lobby: clear a Start refusal ("Too fast", "Could not start") after `STATUS_MS`, as the host bar does, so the player-count hint comes back (F44 mobile-ux should-fix).
 - Screen FINAL: let the gallery take the leftover height in landscape (thumbnails sized to it) instead of the fixed 17/28 vmin, which leaves a gap under the scores with few players (F49 mobile-ux should-fix).
-- Screen FINAL with 10 players: the Tonight column on a 16:9 TV fits by shrinking to ~2 vmin, and a 4:3 Screen in game 2 shows the score rows at 18 px. Fold the night totals into the score rows, or page the standings and the gallery, to keep TV sizes (F50).
 - Press feedback on live buttons: a motion-safe `:active` shrink (`not-disabled:active:scale-95`, as Buzzr), beyond the reactions' existing `active:scale-90` (B01, DECISIONS 75).
 - Lobby doodle pad: Eraser and Clear, now that the 20 KB cap is the phone's own and a clear could free room locally (F55, DECISIONS 78).
 - Screen turn on a 4:3 landscape Screen (F64): centre the square and the caption as one group on the left page (today the square is centred in the space above the caption, leaving paper under it), and say the tab status to screen readers in words ("drawing", "got it, 270 points") instead of ✏️ / ✓.

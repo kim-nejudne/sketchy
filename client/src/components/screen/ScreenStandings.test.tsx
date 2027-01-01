@@ -66,56 +66,17 @@ describe('Screen standings (F20)', () => {
   });
 });
 
-describe('Tonight panel (F29)', () => {
-  const tonight: ScreenView['tonight'] = [
-    { pid: 'Ana', name: 'Ana', color: '#C2410C', total: 2400, rank: 1 },
-    { pid: 'Cy', name: 'Cy', color: '#3A86FF', total: 1100, rank: 2 },
-  ];
-
-  it('shows the night’s totals beside the final scores from game 2', () => {
-    const v = { ...view('FINAL'), gameNumber: 2, tonight };
-    const html = renderToStaticMarkup(<ScreenStandings view={v} layout="landscape" t={t} />);
-    expect(html).toContain('Tonight · 2 games');
-    expect(html).toContain('2,400');
-    // Cy left after game 1; the panel still lists him.
-    expect(html).toContain('>Cy<');
-    expect(html.indexOf('Tonight')).toBeGreaterThan(html.indexOf('Final scores'));
-  });
-
-  it('lists eight rows and counts the rest; four players stand three on the podium and one on the line beside it', () => {
-    const many = Array.from({ length: 11 }, (_, i) => ({
-      pid: `p${i}`,
-      name: `P${i}`,
-      color: '#C2410C',
-      total: 1000 - i,
-      rank: i + 1,
-    }));
-    const html = renderToStaticMarkup(
-      <ScreenStandings
-        view={{ ...view('FINAL'), gameNumber: 3, tonight: many }}
-        layout="landscape"
-        t={t}
-      />,
-    );
-    expect(html).toContain('>P7<');
-    expect(html).not.toContain('>P8<');
-    expect(html).toContain('+3 more');
-    // F66: the final's two-column list became the podium (top three) and the line for 4th on.
-    expect(html.match(/data-podium-place=/g)).toHaveLength(3);
-    const rest = html.slice(html.indexOf('data-rest'));
-    expect(rest).toContain('>Jun<');
-    expect(html.indexOf('data-rest')).toBeLessThan(html.indexOf('Tonight · 3 games'));
-    expect(html).not.toContain('grid-cols-2');
-  });
-
-  it('is not shown in game 1, nor on the scoreboard', () => {
-    expect(
-      renderToStaticMarkup(<ScreenStandings view={view('FINAL')} layout="landscape" t={t} />),
-    ).not.toContain('Tonight');
-    const scoreboard = { ...view('SCOREBOARD'), gameNumber: 2, tonight };
-    expect(
-      renderToStaticMarkup(<ScreenStandings view={scoreboard} layout="landscape" t={t} />),
-    ).not.toContain('Tonight');
+describe('the night’s totals', () => {
+  it('stay off the final: it lists this game’s scores only, in both layouts', () => {
+    const tonight = [{ pid: 'Cy', name: 'Cy', color: '#3A86FF', total: 2400, rank: 1 }];
+    const v = { ...view('FINAL'), gameNumber: 3, tonight };
+    for (const layout of ['landscape', 'portrait'] as const) {
+      const html = renderToStaticMarkup(<ScreenStandings view={v} layout={layout} t={t} />);
+      expect(html).toContain('Final scores');
+      expect(html).not.toContain('Tonight');
+      expect(html).not.toContain('2,400');
+      expect(html).not.toContain('>Cy<');
+    }
   });
 });
 

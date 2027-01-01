@@ -1,0 +1,51 @@
+--- a/docs/spec.md
++++ b/docs/spec.md
+@@ -62,7 +62,7 @@
+ | Players | **[decided]** 2 to 10, designed for 4–6. With 2, the lobby shows "Better with 3+". |
+ | Wrong-guess feed | **[decided]** On the Screen and the drawer's phone. `guessFeed` **[default]** `'all'` masks only slurs and hate terms; `'clean'` also masks ordinary profanity; `'off'` hides it. Host can change it any time. |
+ | Gallery | **[decided]** End-of-game gallery on the Screen. PNG download is deferred to the Backlog (people photograph the TV). |
+-| Awards | **[decided]** FINAL shows Tonight's awards after the podium, at most one per player, so nobody goes home with nothing. |
++| Awards | **[decided]** FINAL shows the game's awards after the podium, at most one per player, so nobody goes home with nothing. |
+ | Lobby doodle | **[decided]** While waiting in the lobby, each player can doodle themselves; the doodle becomes their avatar on the Screen. Optional. |
+ | Next game | **[decided]** FINAL offers **Rematch** (straight into the next game after a 3-2-1 countdown, same players and settings, the next player in join order draws first) and **Back to lobby** (to change settings or words). Both are host-only and two taps, because both clear the gallery. |
+ | Sound | **[decided]** Screen only. Phones are silent except a vibrate on "your turn". |
+@@ -1150,16 +1150,16 @@
+ │  └──────┘ └──────┘ └──────┘ └──────┘ └──────┘                  │
+ │  umbrella  volcano  karaoke  selfie   kite                     │
+ │  by Mika   by Jun   by Ana   by Bea   by Carlo                 │
+-│  Tonight's awards: 🎨 Picasso Mika · ⚡ Speed Demon Jun · …     │
++│  Awards: 🎨 Picasso Mika · ⚡ Speed Demon Jun · …               │
+ │                          [ Rematch ]  [ Back to lobby ]        │
+ └────────────────────────────────────────────────────────────────┘
+ ```
+ 
+ - **Rematch countdown**: a big "Game 2 starts in 3… 2… 1…" over the Final screen with "Jun draws first" under it. The gallery stays usable until the countdown ends.
+ - "Need 2 players" toast when a rematch countdown ends with fewer than 2 connected; the Final screen stays as it was.
+-- **Tonight's awards** after the podium, one card per award, computed when the game enters FINAL: 🎨 Picasso (most drawer points), ⚡ Speed Demon (fastest correct guess), 🎯 Sharpshooter (most correct guesses), 😅 Almost! (most close guesses), 🤪 Most creative (most wrong guesses), 🖼️ Modern art (the drawing nobody got). Each player gets at most one award. Awards are assigned lowest-ranked player first where they qualify, and an award nobody qualifies for is skipped.
++- **Awards** after the podium, one card per award, computed when the game enters FINAL: 🎨 Picasso (most drawer points), ⚡ Speed Demon (fastest correct guess), 🎯 Sharpshooter (most correct guesses), 😅 Almost! (most close guesses), 🤪 Most creative (most wrong guesses), 🖼️ Modern art (the drawing nobody got). Each player gets at most one award. Awards are assigned lowest-ranked player first where they qualify, and an award nobody qualifies for is skipped.
+ - Tapping a gallery drawing opens it large. Arrow keys page through. (PNG download is in the Backlog.)
+-- From game 2, a **Tonight** panel shows `session.totals`, as in Buzzr.
++- The night's totals (`session.totals`) aren't shown: FINAL ranks the game just played only. They stay on the server, where they name players who left in the awards and the gallery.
+ 
+ **Sound** (Screen only): join pop, "your turn" chime, correct ding, last-10-s tick, time-up, reveal sting, final fanfare. A sound button and the `M` key cycle Sound on / Quiet / Muted, as in Buzzr.
+ 
+@@ -1452,7 +1452,7 @@
+ - Onboarding: the How to play strip, first-turn captions and lobby doodles as avatars.
+ - Rejoin by name from another phone.
+ - Responsive Screen layouts for landscape and portrait.
+-- The end-of-game gallery and Tonight's awards.
++- The end-of-game gallery and awards.
+ - A performance budget for the player page.
+ - Word categories: picked in the lobby, shown during the turn, edited in the admin.
+ 
+@@ -1554,8 +1554,8 @@
+ - [ ] Custom words appear in choices; Spicy words appear only when the Spicy category is ticked
+ - [ ] The category chip shows on the Screen and every phone once the drawer has chosen, and never before
+ - [ ] Admin on the live URL: set the password with the setup code, sign out and in, reset with the setup code; generate a category, review and save it, unhide it, and play a game with it on real phones
+-- [ ] FINAL gallery shows every drawing; Tonight's awards give at most one award per player
+-- [ ] Rematch: 3-2-1 on the Screen and every phone, the next player draws first, no word repeats, Tonight totals appear. Cancel during the countdown: the gallery is still there
++- [ ] FINAL gallery shows every drawing; the awards give at most one award per player
++- [ ] Rematch: 3-2-1 on the Screen and every phone, the next player draws first, no word repeats. Cancel during the countdown: the gallery is still there
+ - [ ] Back to lobby: settings can change; the next game has no word repeats
+ - [ ] The drawer's mobile data use for a whole game is under 1 MB (Android data usage screen)
+ - [ ] The budget Android doesn't overheat or sleep during a 15-minute game

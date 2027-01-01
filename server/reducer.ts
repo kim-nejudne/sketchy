@@ -552,7 +552,7 @@ function bankScore(d: Room, p: Player): void {
 
 /**
  * **New-game reset**: each player's score goes into the night's totals (with who they are, for
- * the Tonight panel after they leave) and back to 0; the game's turns, gallery and awards are
+ * naming them on FINAL after they leave) and back to 0; the game's turns, gallery and awards are
  * cleared, so the next game's turns count from 1; `inkReset` drops the drawings. Players, crown,
  * settings, custom words and `usedIds` stay. Turn ids keep rising, so nothing of the last game
  * matches the next.

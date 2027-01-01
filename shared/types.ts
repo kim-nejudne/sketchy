@@ -583,7 +583,7 @@ export interface ScreenView extends BaseView {
   almost: GuessView[];
   awards: Award[]; // FINAL
   gallery: { turnId: number; drawerPid: string; word: string }[]; // FINAL
-  /** FINAL from game 2: the night's totals, this game included, players who left too. */
+  /** FINAL from game 2: the night's totals. Not shown; it names players who left (DECISIONS 130). */
   tonight: TonightRow[] | null;
   /**
    * REVEAL: who draws next ("Next: Jun draws"), the `upcoming` deal's drawer; null with no turn
@@ -592,7 +592,7 @@ export interface ScreenView extends BaseView {
   nextDrawer: { pid: string; name: string; color: string } | null;
 }
 
-/** A night total as the Screen's Tonight panel lists it. Equal totals share a rank. */
+/** A night total (`ScreenView.tonight`). Equal totals share a rank. */
 export interface TonightRow {
   pid: string;
   name: string;

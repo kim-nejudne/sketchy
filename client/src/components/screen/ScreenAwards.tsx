@@ -5,10 +5,10 @@ import type { ScreenLayout } from '../../lib/screen.js';
 import { KraftTape } from '../craft/KraftTape.js';
 
 /**
- * FINAL's Tonight's awards (computed by the server on entering FINAL): one grained `sticky` note
- * per award (F96), in the spec's order, at the head of the final's right sheet, before the gallery,
- * with kraft tape on top and the winner's colour peeking out on its left. A winner who left since
- * is still named from the night's totals.
+ * FINAL's awards (computed by the server on entering FINAL): one grained `sticky` note per award
+ * (F96), in the spec's order, at the head of the final's right sheet, before the gallery, with
+ * kraft tape on top and the winner's colour peeking out on its left. A winner who left since is
+ * still named from the night's totals.
  */
 export function ScreenAwards({
   view,

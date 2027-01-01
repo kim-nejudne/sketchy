@@ -381,9 +381,10 @@ function rematchFirst(room: Room): ScreenView['rematchFirst'] {
 }
 
 /**
- * The night's totals on FINAL from game 2 (Tonight panel, as in Buzzr): every finished game's
- * total plus this game's score, ranked with shared ranks; players who left are listed with the
- * total they had. Null in the first game and outside FINAL.
+ * The night's totals on FINAL from game 2: every finished game's total plus this game's score,
+ * ranked with shared ranks; players who left are listed with the total they had. Null in the
+ * first game and outside FINAL. Not shown (DECISIONS 130): the Screen names players who left, in
+ * the awards and the gallery, from it.
  */
 function tonight(room: Room): TonightRow[] | null {
   if (room.phase !== 'FINAL' || room.session.gameNumber < 2) return null;

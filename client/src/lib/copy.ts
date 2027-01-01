@@ -103,8 +103,6 @@ const EN = {
   movedUp: 'up {n}',
   movedDown: 'down {n}',
   finalTitle: 'Final scores',
-  tonight: 'Tonight · {n} games',
-  andMore: '+{n} more',
   // The FINAL gallery (F49).
   galleryTitle: 'Gallery',
   galleryBy: 'by {name}',
@@ -117,8 +115,8 @@ const EN = {
   galleryCount: '{n} of {total}',
   galleryClose: 'Close',
   galleryHint: 'Tap a drawing to see it big · ← → to page',
-  // Tonight's awards (F50 shows them): the name, then why it was won.
-  awardsTitle: 'Tonight’s awards',
+  // The game's awards (F50 shows them): the name, then why it was won.
+  awardsTitle: 'Awards',
   yourAward: 'Your award',
   awardPicasso: '🎨 Picasso',
   awardPicassoWhy: 'Most drawer points',

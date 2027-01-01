@@ -21,9 +21,8 @@ import { ScreenGallery } from './ScreenGallery.js';
  * SCOREBOARD and FINAL on the craft table (F96). SCOREBOARD is one grained sheet: "Round 1 of 2
  * done" and the ranked rows, each sliding from its place before the round's last turn, with the
  * rank in `pen`, a mint bar in a `dot` track and ↑n/↓n. FINAL is a spread: the card-stock podium,
- * 4th and later on a line and (from game 2) the Tonight card on the left sheet; Tonight's awards on
- * sticky notes, the gallery's taped canvas cards and, on the token Screen, Rematch and Back to
- * lobby card buttons on the right.
+ * and 4th and later on a line on the left sheet; the awards on sticky notes, the gallery's taped
+ * canvas cards and, on the token Screen, Rematch and Back to lobby card buttons on the right.
  */
 export function ScreenStandings({
   view,
@@ -201,6 +200,8 @@ const BLOCK_HEIGHT = {
   landscape: ['22vmin', '15vmin', '10vmin'],
   portrait: ['13vmin', '9vmin', '6vmin'],
 };
+/** A podium column's width at most; the three shrink to share a narrower page. */
+const BLOCK_WIDTH = { landscape: 'w-[30vmin]', portrait: 'w-[22vmin]' };
 const MEDALS = ['🥇', '🥈', '🥉'];
 const RISE_DELAY_MS = [700, 450, 200];
 /** Where each of the top three stands, left to right: 2nd, 1st, 3rd. */
@@ -220,7 +221,6 @@ function Final({
   t: Translate;
 }) {
   const ranked = rankPlayers(view.players);
-  const tonight = view.tonight;
   const withGallery = gallery !== undefined && view.gallery.length > 0;
   const hostActions = view.host !== null && socket !== undefined && view.rematchInMs === null;
   const left = (
@@ -232,25 +232,9 @@ function Final({
           <FinalHostActions view={view} socket={socket} t={t} />
         )}
       </div>
-      {/* Tonight goes beside the podium on a wide Screen, under it on a narrower one. */}
-      <div className="flex min-h-0 flex-1 flex-col gap-[2.5vmin] [@media(min-aspect-ratio:16/10)]:flex-row">
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-[2vmin]">
-          <Podium top={ranked.slice(0, 3)} layout={layout} />
-          <RestLine rest={ranked.slice(3)} layout={layout} />
-        </div>
-        {tonight && (
-          <TonightPanel
-            rows={tonight}
-            games={view.gameNumber}
-            // Once the gallery is up, a Screen too narrow for the Tonight column (4:3, portrait)
-            // keeps it to one line, the night's top three, so the gallery keeps its height.
-            strip={withGallery}
-            // A page narrower than 16:10's (4:3, portrait) has room for two names beside the
-            // heading; at 16:10 and wider the column lists eight.
-            stripRows={2}
-            t={t}
-          />
-        )}
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-center gap-[2vmin]">
+        <Podium top={ranked.slice(0, 3)} layout={layout} />
+        <RestLine rest={ranked.slice(3)} layout={layout} />
       </div>
     </div>
   );
@@ -280,7 +264,7 @@ function Podium({ top, layout }: { top: RankedPlayer[]; layout: ScreenLayout }) 
         <li
           key={player.pid}
           data-podium-place={i + 1}
-          className={`flex w-[22vmin] min-w-0 shrink flex-col items-center gap-[0.6vmin] motion-safe:animate-rise ${PODIUM_ORDER[i]}`}
+          className={`flex ${BLOCK_WIDTH[layout]} min-w-0 shrink flex-col items-center gap-[0.6vmin] motion-safe:animate-rise ${PODIUM_ORDER[i]}`}
           style={{ animationDelay: `${RISE_DELAY_MS[i]}ms` }}
         >
           {/* The block stands last; its numeral is for the eye. A screen reader hears the medal's
@@ -389,111 +373,6 @@ function FinalHostActions({
       >
         {status ?? ''}
       </p>
-    </div>
-  );
-}
-
-// ---------- Tonight ----------
-
-/** Rows the Tonight panel lists; the rest are counted in "+N more". */
-const TONIGHT_ROWS = 8;
-
-/**
- * The Tonight column's font size on a wide Screen: 3.2 vmin, or what fits `lines` rows (1.5em
- * each, 0.2em apart), the 1.25em heading and the 0.6em padding in the column's height.
- */
-export function fitTonight(lines: number): string {
-  return `min(max(3.2vmin, 16px), calc(100cqh / ${(3.2 + 1.7 * lines).toFixed(1)}))`;
-}
-
-/**
- * The night's totals (FINAL from game 2, as in Buzzr): shared ranks, players who left included.
- * A grained card with the `margin` line under its heading and `rule` lines between rows (16:10
- * and wider): a column beside the podium on a wide Screen, its text sized to the column's
- * height; under it on a narrower one, a wrapped strip, or one line (`strip`) when the gallery
- * leaves no height (its two names going under the heading where they don't fit beside it).
- */
-function TonightPanel({
-  rows,
-  games,
-  strip,
-  stripRows,
-  t,
-}: {
-  rows: NonNullable<ScreenView['tonight']>;
-  games: number;
-  strip: boolean;
-  /** Rows the one-line strip lists. */
-  stripRows: number;
-  t: Translate;
-}) {
-  const shown = rows.slice(0, TONIGHT_ROWS);
-  const more = rows.length - shown.length;
-  const stripMore = rows.length - stripRows;
-  return (
-    <div
-      className={`w-full shrink-0 [@media(min-aspect-ratio:16/10)]:h-full [@media(min-aspect-ratio:16/10)]:w-[max(30vmin,180px)] [@media(min-aspect-ratio:16/10)]:[container-type:size]`}
-      style={{ ['--tonight-size' as string]: fitTonight(shown.length + (more > 0 ? 1 : 0)) }}
-    >
-      <section
-        aria-labelledby="tonight-title"
-        data-tonight
-        className={`flex flex-row items-baseline gap-x-[3vmin] gap-y-[0.5vmin] rounded-card [background:var(--paper-grain),var(--color-card)] px-[2vmin] shadow-card ring-1 ring-dot [@media(min-aspect-ratio:16/10)]:max-h-full [@media(min-aspect-ratio:16/10)]:flex-col [@media(min-aspect-ratio:16/10)]:items-stretch [@media(min-aspect-ratio:16/10)]:gap-[0.3em] [@media(min-aspect-ratio:16/10)]:overflow-hidden [@media(min-aspect-ratio:16/10)]:py-[0.6em] [@media(min-aspect-ratio:16/10)]:text-[length:var(--tonight-size)] ${
-          strip
-            ? 'flex-wrap overflow-hidden py-[1.2vmin] text-[max(2.8vmin,14px)]'
-            : 'flex-wrap py-[1.5vmin] text-[max(3.2vmin,16px)]'
-        }`}
-      >
-        <h2
-          id="tonight-title"
-          className={`shrink-0 border-b-[length:max(2px,0.28vmin)] border-margin [@media(min-aspect-ratio:16/10)]:text-[1.25em] ${
-            strip ? 'text-[max(3.4vmin,17px)]' : 'text-[max(4vmin,20px)]'
-          }`}
-        >
-          {t('tonight', { n: games })}
-        </h2>
-        <ol
-          className={`flex gap-x-[3vmin] gap-y-[0.5vmin] [@media(min-aspect-ratio:16/10)]:flex-col [@media(min-aspect-ratio:16/10)]:gap-[0.2em] ${
-            strip ? 'max-w-full min-w-0 flex-nowrap overflow-hidden' : 'flex-wrap'
-          }`}
-        >
-          {shown.map((row, i) => (
-            <li
-              key={row.pid}
-              // In the strip, names truncate so "+N more" stays in view.
-              className={`min-w-0 items-baseline gap-[1.5vmin] ${strip ? 'shrink overflow-hidden' : 'shrink-0'} ${
-                strip && i >= stripRows ? `hidden [@media(min-aspect-ratio:16/10)]:flex` : 'flex'
-              } [@media(min-aspect-ratio:16/10)]:border-b [@media(min-aspect-ratio:16/10)]:border-rule`}
-            >
-              <span
-                className={`shrink-0 font-num font-black text-soft tabular-nums [@media(min-aspect-ratio:16/10)]:w-[1.6em] [@media(min-aspect-ratio:16/10)]:text-right`}
-              >
-                {row.rank}.
-              </span>
-              <span className="min-w-[2em] truncate" style={{ color: row.color }}>
-                {row.name}
-              </span>
-              <span
-                className={`font-num font-black tabular-nums [@media(min-aspect-ratio:16/10)]:ml-auto`}
-              >
-                {row.total.toLocaleString('en')}
-              </span>
-            </li>
-          ))}
-          {strip && stripMore > 0 && (
-            <li className={`shrink-0 text-soft [@media(min-aspect-ratio:16/10)]:hidden`}>
-              {t('andMore', { n: stripMore })}
-            </li>
-          )}
-          {more > 0 && (
-            <li
-              className={`shrink-0 text-soft ${strip ? `hidden [@media(min-aspect-ratio:16/10)]:list-item` : ''}`}
-            >
-              {t('andMore', { n: more })}
-            </li>
-          )}
-        </ol>
-      </section>
     </div>
   );
 }
