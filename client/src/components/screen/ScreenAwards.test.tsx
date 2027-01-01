@@ -82,7 +82,7 @@ describe('Awards on the Screen', () => {
     expect(html).toMatch(/color:#C2410C[^>]*>Mika</);
     expect(html).toMatch(/color:#8338EC[^>]*>Bea</);
     expect(html).toContain('Most drawer points');
-    expect(html).toContain('Fastest guess of the night');
+    expect(html).toContain('Fastest guess of the game');
   });
 
   it('Modern art names the drawing nobody got', () => {

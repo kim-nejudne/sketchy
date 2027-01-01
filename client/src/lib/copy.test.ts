@@ -65,7 +65,7 @@ describe('copy', () => {
 
   it('names the awards and the preset in English', () => {
     expect(t('awardSpeedDemon')).toBe('⚡ Speed Demon');
-    expect(t('awardSpeedDemonWhy')).toBe('Fastest guess of the night');
+    expect(t('awardSpeedDemonWhy')).toBe('Fastest guess of the game');
     expect(t('awardAlmost')).toBe('😅 Almost!');
     expect(t('awardAlmostWhy')).toBe('Most close guesses');
     expect(t('presetPartyNight')).toBe('Party Night');

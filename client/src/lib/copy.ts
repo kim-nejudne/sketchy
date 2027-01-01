@@ -121,7 +121,7 @@ const EN = {
   awardPicasso: '🎨 Picasso',
   awardPicassoWhy: 'Most drawer points',
   awardSpeedDemon: '⚡ Speed Demon',
-  awardSpeedDemonWhy: 'Fastest guess of the night',
+  awardSpeedDemonWhy: 'Fastest guess of the game',
   awardSharpshooter: '🎯 Sharpshooter',
   awardSharpshooterWhy: 'Most correct guesses',
   awardAlmost: '😅 Almost!',

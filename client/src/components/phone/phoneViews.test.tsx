@@ -394,7 +394,7 @@ describe('reveal, scoreboard and final', () => {
     const html = renderToStaticMarkup(<PhoneStandings view={final()} onLeave={() => {}} t={t} />);
     expect(html).toContain('Your award');
     expect(html).toContain('⚡ Speed Demon');
-    expect(html).toContain('Fastest guess of the night');
+    expect(html).toContain('Fastest guess of the game');
     expect(html.indexOf('⚡ Speed Demon')).toBeLessThan(html.indexOf('Final scores'));
     expect(html.indexOf('⚡ Speed Demon')).toBeLessThan(html.indexOf('You finished #1 of 3'));
   });
