@@ -1249,7 +1249,7 @@ Two layouts, chosen by aspect ratio, both putting the **largest possible square 
 - The guesser phone is a lined sheet with a margin line: wrong guesses are struck through in brick red with ✗, a close guess is circled, and this turn's points sit in the margin.
 - **After a correct guess**: green panel "✓ You got it! +270", without the word, then the reaction buttons.
 - During CHOOSING, DRAWING and REVEAL the phone shows this turn's points ("+270 this turn"), never a rank.
-- **Reveal**: the word and this turn's points. **Scoreboard**: rank and score. **Final**: the player's award first ("⚡ Speed Demon: fastest guess of the night"), then final rank and score and "See the gallery on the Screen".
+- **Reveal**: the word and this turn's points. **Scoreboard**: rank and score. **Final**: the player's award first ("⚡ Speed Demon: fastest guess of the game"), then final rank and score and "See the gallery on the Screen".
 - **Leave** mid-game takes two taps and says "Your points will be lost".
 - **Kicked**: "You were removed from this game" and a link home. During a rematch countdown: "Game 2 starts in 3…" and who draws first; the first drawer then gets the usual "Your turn to draw!" and vibrate.
 - **Paused**: full-screen "Paused: waiting for Mika's phone…" and the countdown on resume.
