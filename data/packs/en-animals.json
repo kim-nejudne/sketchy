@@ -546,6 +546,175 @@
       "id": "vulture",
       "word": "vulture",
       "difficulty": 3
+    },
+    {
+      "id": "chick",
+      "word": "chick",
+      "alt": ["baby chicken"],
+      "difficulty": 1
+    },
+    {
+      "id": "seashell",
+      "word": "seashell",
+      "alt": ["shell", "conch"],
+      "difficulty": 1
+    },
+    {
+      "id": "goldfish",
+      "word": "goldfish",
+      "difficulty": 1
+    },
+    {
+      "id": "paw-print",
+      "word": "paw print",
+      "alt": ["paw"],
+      "difficulty": 1
+    },
+    {
+      "id": "wings",
+      "word": "wings",
+      "alt": ["wing"],
+      "difficulty": 1
+    },
+    {
+      "id": "tail",
+      "word": "tail",
+      "difficulty": 1
+    },
+    {
+      "id": "dog-house",
+      "word": "dog house",
+      "alt": ["kennel"],
+      "difficulty": 1
+    },
+    {
+      "id": "bird-cage",
+      "word": "bird cage",
+      "alt": ["cage"],
+      "difficulty": 1
+    },
+    {
+      "id": "fish-bone",
+      "word": "fish bone",
+      "alt": ["fish skeleton"],
+      "difficulty": 1
+    },
+    {
+      "id": "pufferfish",
+      "word": "pufferfish",
+      "alt": ["blowfish"],
+      "difficulty": 1
+    },
+    {
+      "id": "swordfish",
+      "word": "swordfish",
+      "difficulty": 1
+    },
+    {
+      "id": "eel",
+      "word": "eel",
+      "difficulty": 1
+    },
+    {
+      "id": "slug",
+      "word": "slug",
+      "difficulty": 1
+    },
+    {
+      "id": "tadpole",
+      "word": "tadpole",
+      "difficulty": 1
+    },
+    {
+      "id": "clam",
+      "word": "clam",
+      "alt": ["oyster", "mussel"],
+      "difficulty": 1
+    },
+    {
+      "id": "squid",
+      "word": "squid",
+      "alt": ["calamari"],
+      "difficulty": 1
+    },
+    {
+      "id": "rat",
+      "word": "rat",
+      "difficulty": 1
+    },
+    {
+      "id": "bull",
+      "word": "bull",
+      "alt": ["oxen"],
+      "difficulty": 1
+    },
+    {
+      "id": "donkey",
+      "word": "donkey",
+      "alt": ["mule"],
+      "difficulty": 1
+    },
+    {
+      "id": "hen",
+      "word": "hen",
+      "alt": ["mother hen"],
+      "difficulty": 1
+    },
+    {
+      "id": "goose",
+      "word": "goose",
+      "alt": ["geese"],
+      "difficulty": 1
+    },
+    {
+      "id": "crow",
+      "word": "crow",
+      "alt": ["raven"],
+      "difficulty": 1
+    },
+    {
+      "id": "pigeon",
+      "word": "pigeon",
+      "alt": ["dove"],
+      "difficulty": 1
+    },
+    {
+      "id": "seagull",
+      "word": "seagull",
+      "alt": ["gull"],
+      "difficulty": 1
+    },
+    {
+      "id": "moth",
+      "word": "moth",
+      "difficulty": 1
+    },
+    {
+      "id": "dragonfly",
+      "word": "dragonfly",
+      "difficulty": 1
+    },
+    {
+      "id": "centipede",
+      "word": "centipede",
+      "alt": ["millipede"],
+      "difficulty": 1
+    },
+    {
+      "id": "beetle",
+      "word": "beetle",
+      "difficulty": 1
+    },
+    {
+      "id": "leopard",
+      "word": "leopard",
+      "alt": ["cheetah", "jaguar"],
+      "difficulty": 1
+    },
+    {
+      "id": "walrus",
+      "word": "walrus",
+      "difficulty": 1
     }
   ]
 }

@@ -555,6 +555,173 @@
       "word": "lost in the woods",
       "alt": ["lost in the forest"],
       "difficulty": 3
+    },
+    {
+      "id": "grass",
+      "word": "grass",
+      "alt": ["lawn"],
+      "difficulty": 1
+    },
+    {
+      "id": "bush",
+      "word": "bush",
+      "alt": ["shrub", "hedge"],
+      "difficulty": 1
+    },
+    {
+      "id": "hill",
+      "word": "hill",
+      "difficulty": 1
+    },
+    {
+      "id": "rock",
+      "word": "rock",
+      "alt": ["stone", "boulder"],
+      "difficulty": 1
+    },
+    {
+      "id": "pond",
+      "word": "pond",
+      "alt": ["lake"],
+      "difficulty": 1
+    },
+    {
+      "id": "christmas-tree",
+      "word": "christmas tree",
+      "alt": ["xmas tree"],
+      "difficulty": 1
+    },
+    {
+      "id": "tree-stump",
+      "word": "tree stump",
+      "alt": ["stump"],
+      "difficulty": 1
+    },
+    {
+      "id": "log",
+      "word": "log",
+      "difficulty": 1
+    },
+    {
+      "id": "branch",
+      "word": "branch",
+      "alt": ["twig", "stick", "tree branch"],
+      "difficulty": 1
+    },
+    {
+      "id": "acorn",
+      "word": "acorn",
+      "difficulty": 1
+    },
+    {
+      "id": "pine-cone",
+      "word": "pine cone",
+      "difficulty": 1
+    },
+    {
+      "id": "tulip",
+      "word": "tulip",
+      "difficulty": 1
+    },
+    {
+      "id": "daisy",
+      "word": "daisy",
+      "alt": ["daisies"],
+      "difficulty": 1
+    },
+    {
+      "id": "gate",
+      "word": "gate",
+      "difficulty": 1
+    },
+    {
+      "id": "brick-wall",
+      "word": "brick wall",
+      "alt": ["wall", "bricks"],
+      "difficulty": 1
+    },
+    {
+      "id": "chimney",
+      "word": "chimney",
+      "difficulty": 1
+    },
+    {
+      "id": "train-tracks",
+      "word": "train tracks",
+      "alt": ["railroad", "railway", "train track", "railroad tracks"],
+      "difficulty": 1
+    },
+    {
+      "id": "van",
+      "word": "van",
+      "alt": ["minivan"],
+      "difficulty": 1
+    },
+    {
+      "id": "bird-house",
+      "word": "bird house",
+      "difficulty": 1
+    },
+    {
+      "id": "picnic-table",
+      "word": "picnic table",
+      "difficulty": 1
+    },
+    {
+      "id": "sandbox",
+      "word": "sandbox",
+      "alt": ["sandpit"],
+      "difficulty": 1
+    },
+    {
+      "id": "raindrop",
+      "word": "raindrop",
+      "alt": ["water drop", "drop of water", "droplet"],
+      "difficulty": 1
+    },
+    {
+      "id": "icicle",
+      "word": "icicle",
+      "difficulty": 1
+    },
+    {
+      "id": "snowball",
+      "word": "snowball",
+      "difficulty": 1
+    },
+    {
+      "id": "wheelbarrow",
+      "word": "wheelbarrow",
+      "difficulty": 1
+    },
+    {
+      "id": "garden-hose",
+      "word": "garden hose",
+      "alt": ["hose", "hosepipe"],
+      "difficulty": 1
+    },
+    {
+      "id": "rake",
+      "word": "rake",
+      "difficulty": 1
+    },
+    {
+      "id": "tire-swing",
+      "word": "tire swing",
+      "alt": ["tyre swing"],
+      "difficulty": 1
+    },
+    {
+      "id": "monkey-bars",
+      "word": "monkey bars",
+      "alt": ["climbing frame", "jungle gym"],
+      "difficulty": 1
+    },
+    {
+      "id": "speedboat",
+      "word": "speedboat",
+      "alt": ["motorboat"],
+      "difficulty": 1
     }
   ]
 }

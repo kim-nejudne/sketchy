@@ -560,6 +560,178 @@
       "word": "world tour",
       "alt": ["around the world"],
       "difficulty": 3
+    },
+    {
+      "id": "hut",
+      "word": "hut",
+      "alt": ["straw hut", "grass hut"],
+      "difficulty": 1
+    },
+    {
+      "id": "paper-fan",
+      "word": "paper fan",
+      "alt": ["hand fan", "folding fan"],
+      "difficulty": 1
+    },
+    {
+      "id": "paper-lantern",
+      "word": "paper lantern",
+      "difficulty": 1
+    },
+    {
+      "id": "poncho",
+      "word": "poncho",
+      "difficulty": 1
+    },
+    {
+      "id": "clogs",
+      "word": "clogs",
+      "alt": ["wooden shoes", "clog", "wooden shoe"],
+      "difficulty": 1
+    },
+    {
+      "id": "bongos",
+      "word": "bongos",
+      "alt": ["bongo drums", "bongo"],
+      "difficulty": 1
+    },
+    {
+      "id": "banjo",
+      "word": "banjo",
+      "alt": ["ukulele"],
+      "difficulty": 1
+    },
+    {
+      "id": "tambourine",
+      "word": "tambourine",
+      "difficulty": 1
+    },
+    {
+      "id": "gong",
+      "word": "gong",
+      "difficulty": 1
+    },
+    {
+      "id": "sand-dune",
+      "word": "sand dune",
+      "alt": ["dune"],
+      "difficulty": 1
+    },
+    {
+      "id": "travel-pillow",
+      "word": "travel pillow",
+      "alt": ["neck pillow"],
+      "difficulty": 1
+    },
+    {
+      "id": "sunscreen",
+      "word": "sunscreen",
+      "alt": ["sun cream", "sunblock"],
+      "difficulty": 1
+    },
+    {
+      "id": "deck-chair",
+      "word": "deck chair",
+      "alt": ["beach chair", "sun lounger"],
+      "difficulty": 1
+    },
+    {
+      "id": "beach-towel",
+      "word": "beach towel",
+      "difficulty": 1
+    },
+    {
+      "id": "straw-hat",
+      "word": "straw hat",
+      "alt": ["sun hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "map-pin",
+      "word": "map pin",
+      "alt": ["location pin"],
+      "difficulty": 1
+    },
+    {
+      "id": "pillar",
+      "word": "pillar",
+      "alt": ["column", "greek column"],
+      "difficulty": 1
+    },
+    {
+      "id": "arch",
+      "word": "arch",
+      "alt": ["archway", "stone arch"],
+      "difficulty": 1
+    },
+    {
+      "id": "hiking-boots",
+      "word": "hiking boots",
+      "alt": ["hiking boot"],
+      "difficulty": 1
+    },
+    {
+      "id": "walking-stick",
+      "word": "walking stick",
+      "alt": ["cane", "hiking stick"],
+      "difficulty": 1
+    },
+    {
+      "id": "campervan",
+      "word": "campervan",
+      "alt": ["caravan", "motorhome", "camper"],
+      "difficulty": 1
+    },
+    {
+      "id": "blimp",
+      "word": "blimp",
+      "alt": ["airship", "zeppelin"],
+      "difficulty": 1
+    },
+    {
+      "id": "jet",
+      "word": "jet",
+      "alt": ["fighter jet", "private jet", "jet plane"],
+      "difficulty": 1
+    },
+    {
+      "id": "rope-bridge",
+      "word": "rope bridge",
+      "difficulty": 1
+    },
+    {
+      "id": "seaplane",
+      "word": "seaplane",
+      "difficulty": 1
+    },
+    {
+      "id": "snowshoes",
+      "word": "snowshoes",
+      "alt": ["snowshoe"],
+      "difficulty": 1
+    },
+    {
+      "id": "paper-crane",
+      "word": "paper crane",
+      "alt": ["origami crane", "origami"],
+      "difficulty": 1
+    },
+    {
+      "id": "maple-leaf",
+      "word": "maple leaf",
+      "difficulty": 1
+    },
+    {
+      "id": "bonsai",
+      "word": "bonsai",
+      "alt": ["bonsai tree"],
+      "difficulty": 1
+    },
+    {
+      "id": "flower-garland",
+      "word": "flower garland",
+      "alt": ["garland", "flower necklace"],
+      "difficulty": 1
     }
   ]
 }

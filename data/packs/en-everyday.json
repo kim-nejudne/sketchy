@@ -563,6 +563,176 @@
       "id": "pickpocket",
       "word": "pickpocket",
       "difficulty": 3
+    },
+    {
+      "id": "button",
+      "word": "button",
+      "difficulty": 1
+    },
+    {
+      "id": "zipper",
+      "word": "zipper",
+      "alt": ["zip"],
+      "difficulty": 1
+    },
+    {
+      "id": "pocket",
+      "word": "pocket",
+      "difficulty": 1
+    },
+    {
+      "id": "shirt",
+      "word": "shirt",
+      "alt": ["dress shirt"],
+      "difficulty": 1
+    },
+    {
+      "id": "pants",
+      "word": "pants",
+      "alt": ["trousers", "slacks"],
+      "difficulty": 1
+    },
+    {
+      "id": "sweater",
+      "word": "sweater",
+      "alt": ["jumper", "pullover"],
+      "difficulty": 1
+    },
+    {
+      "id": "jacket",
+      "word": "jacket",
+      "alt": ["coat"],
+      "difficulty": 1
+    },
+    {
+      "id": "beanie",
+      "word": "beanie",
+      "alt": ["winter hat", "woolly hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "bracelet",
+      "word": "bracelet",
+      "alt": ["bangle"],
+      "difficulty": 1
+    },
+    {
+      "id": "face-mask",
+      "word": "face mask",
+      "alt": ["mask"],
+      "difficulty": 1
+    },
+    {
+      "id": "perfume",
+      "word": "perfume",
+      "alt": ["perfume bottle"],
+      "difficulty": 1
+    },
+    {
+      "id": "hairbrush",
+      "word": "hairbrush",
+      "difficulty": 1
+    },
+    {
+      "id": "razor",
+      "word": "razor",
+      "difficulty": 1
+    },
+    {
+      "id": "pen",
+      "word": "pen",
+      "difficulty": 1
+    },
+    {
+      "id": "eraser",
+      "word": "eraser",
+      "alt": ["rubber"],
+      "difficulty": 1
+    },
+    {
+      "id": "ruler",
+      "word": "ruler",
+      "difficulty": 1
+    },
+    {
+      "id": "notebook",
+      "word": "notebook",
+      "alt": ["notepad"],
+      "difficulty": 1
+    },
+    {
+      "id": "paper-clip",
+      "word": "paper clip",
+      "difficulty": 1
+    },
+    {
+      "id": "stamp",
+      "word": "stamp",
+      "alt": ["postage stamp"],
+      "difficulty": 1
+    },
+    {
+      "id": "newspaper",
+      "word": "newspaper",
+      "difficulty": 1
+    },
+    {
+      "id": "cardboard-box",
+      "word": "cardboard box",
+      "alt": ["box", "parcel", "package"],
+      "difficulty": 1
+    },
+    {
+      "id": "paper-bag",
+      "word": "paper bag",
+      "difficulty": 1
+    },
+    {
+      "id": "credit-card",
+      "word": "credit card",
+      "alt": ["bank card", "debit card"],
+      "difficulty": 1
+    },
+    {
+      "id": "piggy-bank",
+      "word": "piggy bank",
+      "alt": ["money box"],
+      "difficulty": 1
+    },
+    {
+      "id": "tissue-box",
+      "word": "tissue box",
+      "alt": ["tissues", "tissue", "box of tissues"],
+      "difficulty": 1
+    },
+    {
+      "id": "bell",
+      "word": "bell",
+      "difficulty": 1
+    },
+    {
+      "id": "ribbon",
+      "word": "ribbon",
+      "alt": ["hair ribbon", "hair bow"],
+      "difficulty": 1
+    },
+    {
+      "id": "braid",
+      "word": "braid",
+      "alt": ["plait"],
+      "difficulty": 1
+    },
+    {
+      "id": "stripes",
+      "word": "stripes",
+      "alt": ["stripe"],
+      "difficulty": 1
+    },
+    {
+      "id": "polka-dots",
+      "word": "polka dots",
+      "alt": ["polka dot", "dots"],
+      "difficulty": 1
     }
   ]
 }

@@ -544,6 +544,177 @@
       "id": "paparazzi",
       "word": "paparazzi",
       "difficulty": 3
+    },
+    {
+      "id": "stick-figure",
+      "word": "stick figure",
+      "alt": ["stick man"],
+      "difficulty": 1
+    },
+    {
+      "id": "boy",
+      "word": "boy",
+      "alt": ["little boy"],
+      "difficulty": 1
+    },
+    {
+      "id": "girl",
+      "word": "girl",
+      "alt": ["little girl"],
+      "difficulty": 1
+    },
+    {
+      "id": "bald-man",
+      "word": "bald man",
+      "alt": ["bald", "bald head"],
+      "difficulty": 1
+    },
+    {
+      "id": "nun",
+      "word": "nun",
+      "difficulty": 1
+    },
+    {
+      "id": "monk",
+      "word": "monk",
+      "difficulty": 1
+    },
+    {
+      "id": "chefs-hat",
+      "word": "chef's hat",
+      "alt": ["chef hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "hard-hat",
+      "word": "hard hat",
+      "alt": ["safety helmet"],
+      "difficulty": 1
+    },
+    {
+      "id": "sheriff-badge",
+      "word": "sheriff badge",
+      "alt": ["badge", "sheriff's badge", "sheriff"],
+      "difficulty": 1
+    },
+    {
+      "id": "clown-nose",
+      "word": "clown nose",
+      "alt": ["red nose"],
+      "difficulty": 1
+    },
+    {
+      "id": "halo",
+      "word": "halo",
+      "alt": ["angel halo"],
+      "difficulty": 1
+    },
+    {
+      "id": "tiara",
+      "word": "tiara",
+      "difficulty": 1
+    },
+    {
+      "id": "top-hat",
+      "word": "top hat",
+      "alt": ["magician's hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "graduation-cap",
+      "word": "graduation cap",
+      "alt": ["mortarboard", "graduation hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "santa-hat",
+      "word": "santa hat",
+      "alt": ["santa's hat", "christmas hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "tutu",
+      "word": "tutu",
+      "alt": ["ballet skirt"],
+      "difficulty": 1
+    },
+    {
+      "id": "ballet-shoes",
+      "word": "ballet shoes",
+      "alt": ["ballet slippers", "pointe shoes"],
+      "difficulty": 1
+    },
+    {
+      "id": "paint-palette",
+      "word": "paint palette",
+      "alt": ["palette", "artist's palette"],
+      "difficulty": 1
+    },
+    {
+      "id": "megaphone",
+      "word": "megaphone",
+      "alt": ["loudspeaker", "bullhorn"],
+      "difficulty": 1
+    },
+    {
+      "id": "fishing-rod",
+      "word": "fishing rod",
+      "alt": ["fishing pole"],
+      "difficulty": 1
+    },
+    {
+      "id": "shovel",
+      "word": "shovel",
+      "alt": ["spade"],
+      "difficulty": 1
+    },
+    {
+      "id": "pickaxe",
+      "word": "pickaxe",
+      "difficulty": 1
+    },
+    {
+      "id": "pitchfork",
+      "word": "pitchfork",
+      "difficulty": 1
+    },
+    {
+      "id": "watering-can",
+      "word": "watering can",
+      "difficulty": 1
+    },
+    {
+      "id": "first-aid-kit",
+      "word": "first aid kit",
+      "alt": ["first aid", "medical kit"],
+      "difficulty": 1
+    },
+    {
+      "id": "briefcase",
+      "word": "briefcase",
+      "difficulty": 1
+    },
+    {
+      "id": "toolbox",
+      "word": "toolbox",
+      "difficulty": 1
+    },
+    {
+      "id": "gavel",
+      "word": "gavel",
+      "alt": ["judge's hammer", "judge's gavel"],
+      "difficulty": 1
+    },
+    {
+      "id": "lasso",
+      "word": "lasso",
+      "difficulty": 1
+    },
+    {
+      "id": "devil-horns",
+      "word": "devil horns",
+      "alt": ["horns", "devil's horns"],
+      "difficulty": 1
     }
   ]
 }

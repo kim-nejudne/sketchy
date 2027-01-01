@@ -564,6 +564,174 @@
       "id": "hole-in-one",
       "word": "hole in one",
       "difficulty": 3
+    },
+    {
+      "id": "tennis-racket",
+      "word": "tennis racket",
+      "alt": ["racket", "tennis racquet", "racquet"],
+      "difficulty": 1
+    },
+    {
+      "id": "hockey-stick",
+      "word": "hockey stick",
+      "difficulty": 1
+    },
+    {
+      "id": "hockey-puck",
+      "word": "hockey puck",
+      "alt": ["puck"],
+      "difficulty": 1
+    },
+    {
+      "id": "bowling-pin",
+      "word": "bowling pin",
+      "alt": ["skittle"],
+      "difficulty": 1
+    },
+    {
+      "id": "bowling-ball",
+      "word": "bowling ball",
+      "difficulty": 1
+    },
+    {
+      "id": "golf-club",
+      "word": "golf club",
+      "difficulty": 1
+    },
+    {
+      "id": "golf-ball",
+      "word": "golf ball",
+      "difficulty": 1
+    },
+    {
+      "id": "boxing-gloves",
+      "word": "boxing gloves",
+      "alt": ["boxing glove"],
+      "difficulty": 1
+    },
+    {
+      "id": "surfboard",
+      "word": "surfboard",
+      "difficulty": 1
+    },
+    {
+      "id": "flippers",
+      "word": "flippers",
+      "alt": ["swim fins", "fins", "diving fins"],
+      "difficulty": 1
+    },
+    {
+      "id": "swim-goggles",
+      "word": "swim goggles",
+      "alt": ["swimming goggles"],
+      "difficulty": 1
+    },
+    {
+      "id": "swim-ring",
+      "word": "swim ring",
+      "alt": ["rubber ring", "pool float", "life ring", "lifebuoy", "life preserver"],
+      "difficulty": 1
+    },
+    {
+      "id": "swimming-pool",
+      "word": "swimming pool",
+      "difficulty": 1
+    },
+    {
+      "id": "checkered-flag",
+      "word": "checkered flag",
+      "alt": ["chequered flag", "racing flag"],
+      "difficulty": 1
+    },
+    {
+      "id": "sports-jersey",
+      "word": "sports jersey",
+      "alt": ["jersey", "football shirt"],
+      "difficulty": 1
+    },
+    {
+      "id": "pom-poms",
+      "word": "pom-poms",
+      "alt": ["pom pom"],
+      "difficulty": 1
+    },
+    {
+      "id": "kettlebell",
+      "word": "kettlebell",
+      "difficulty": 1
+    },
+    {
+      "id": "yoga-mat",
+      "word": "yoga mat",
+      "alt": ["exercise mat"],
+      "difficulty": 1
+    },
+    {
+      "id": "chess-piece",
+      "word": "chess piece",
+      "alt": ["pawn", "chess pawn"],
+      "difficulty": 1
+    },
+    {
+      "id": "tic-tac-toe",
+      "word": "tic-tac-toe",
+      "alt": ["noughts and crosses"],
+      "difficulty": 1
+    },
+    {
+      "id": "joker-card",
+      "word": "joker card",
+      "alt": ["joker"],
+      "difficulty": 1
+    },
+    {
+      "id": "target",
+      "word": "target",
+      "alt": ["bullseye", "archery target"],
+      "difficulty": 1
+    },
+    {
+      "id": "rocking-horse",
+      "word": "rocking horse",
+      "difficulty": 1
+    },
+    {
+      "id": "pinwheel",
+      "word": "pinwheel",
+      "alt": ["paper windmill"],
+      "difficulty": 1
+    },
+    {
+      "id": "water-balloon",
+      "word": "water balloon",
+      "difficulty": 1
+    },
+    {
+      "id": "pogo-stick",
+      "word": "pogo stick",
+      "difficulty": 1
+    },
+    {
+      "id": "stilts",
+      "word": "stilts",
+      "alt": ["walking on stilts"],
+      "difficulty": 1
+    },
+    {
+      "id": "unicycle",
+      "word": "unicycle",
+      "difficulty": 1
+    },
+    {
+      "id": "fidget-spinner",
+      "word": "fidget spinner",
+      "difficulty": 1
+    },
+    {
+      "id": "toy-train",
+      "word": "toy train",
+      "alt": ["train set"],
+      "difficulty": 1
     }
   ]
 }

@@ -583,6 +583,181 @@
       "id": "first-kiss",
       "word": "first kiss",
       "difficulty": 3
+    },
+    {
+      "id": "cork",
+      "word": "cork",
+      "alt": ["wine cork", "champagne cork"],
+      "difficulty": 1
+    },
+    {
+      "id": "bottle-cap",
+      "word": "bottle cap",
+      "alt": ["beer cap", "beer bottle cap"],
+      "difficulty": 1
+    },
+    {
+      "id": "beer-mug",
+      "word": "beer mug",
+      "alt": ["beer stein", "mug of beer", "stein"],
+      "difficulty": 1
+    },
+    {
+      "id": "wine-barrel",
+      "word": "wine barrel",
+      "alt": ["barrel", "cask"],
+      "difficulty": 1
+    },
+    {
+      "id": "vodka",
+      "word": "vodka",
+      "alt": ["vodka bottle", "bottle of vodka"],
+      "difficulty": 1
+    },
+    {
+      "id": "whiskey",
+      "word": "whiskey",
+      "alt": ["whisky", "bottle of whiskey", "bourbon"],
+      "difficulty": 1
+    },
+    {
+      "id": "pitcher-of-beer",
+      "word": "pitcher of beer",
+      "alt": ["beer pitcher", "pitcher", "jug of beer"],
+      "difficulty": 1
+    },
+    {
+      "id": "six-pack-of-beer",
+      "word": "six-pack of beer",
+      "alt": ["beer pack", "pack of beer"],
+      "difficulty": 1
+    },
+    {
+      "id": "cigarette",
+      "word": "cigarette",
+      "alt": ["cig", "smoking"],
+      "difficulty": 1
+    },
+    {
+      "id": "cigar",
+      "word": "cigar",
+      "difficulty": 1
+    },
+    {
+      "id": "ashtray",
+      "word": "ashtray",
+      "difficulty": 1
+    },
+    {
+      "id": "lighter",
+      "word": "lighter",
+      "alt": ["cigarette lighter"],
+      "difficulty": 1
+    },
+    {
+      "id": "vape",
+      "word": "vape",
+      "alt": ["vaping", "e-cigarette"],
+      "difficulty": 1
+    },
+    {
+      "id": "poker-chip",
+      "word": "poker chip",
+      "alt": ["casino chip"],
+      "difficulty": 1
+    },
+    {
+      "id": "stockings",
+      "word": "stockings",
+      "alt": ["fishnets", "fishnet stockings", "stocking"],
+      "difficulty": 1
+    },
+    {
+      "id": "thong",
+      "word": "thong",
+      "alt": ["g-string"],
+      "difficulty": 1
+    },
+    {
+      "id": "lingerie",
+      "word": "lingerie",
+      "alt": ["lace underwear", "sexy underwear"],
+      "difficulty": 1
+    },
+    {
+      "id": "briefs",
+      "word": "briefs",
+      "alt": ["underwear", "undies"],
+      "difficulty": 1
+    },
+    {
+      "id": "corset",
+      "word": "corset",
+      "difficulty": 1
+    },
+    {
+      "id": "garter",
+      "word": "garter",
+      "alt": ["garter belt"],
+      "difficulty": 1
+    },
+    {
+      "id": "blindfold",
+      "word": "blindfold",
+      "alt": ["blindfolded"],
+      "difficulty": 1
+    },
+    {
+      "id": "whip",
+      "word": "whip",
+      "difficulty": 1
+    },
+    {
+      "id": "feather-boa",
+      "word": "feather boa",
+      "alt": ["boa"],
+      "difficulty": 1
+    },
+    {
+      "id": "butt",
+      "word": "butt",
+      "alt": ["bum", "booty", "backside", "bottom"],
+      "difficulty": 1
+    },
+    {
+      "id": "abs",
+      "word": "abs",
+      "alt": ["six pack", "six pack abs", "washboard abs"],
+      "difficulty": 1
+    },
+    {
+      "id": "heart-eyes",
+      "word": "heart eyes",
+      "alt": ["love eyes", "heart eyes emoji"],
+      "difficulty": 1
+    },
+    {
+      "id": "bouquet",
+      "word": "bouquet",
+      "alt": ["bouquet of flowers", "bunch of flowers"],
+      "difficulty": 1
+    },
+    {
+      "id": "bathrobe",
+      "word": "bathrobe",
+      "alt": ["robe", "dressing gown"],
+      "difficulty": 1
+    },
+    {
+      "id": "sleep-mask",
+      "word": "sleep mask",
+      "alt": ["eye mask", "sleeping mask"],
+      "difficulty": 1
+    },
+    {
+      "id": "party-popper",
+      "word": "party popper",
+      "difficulty": 1
     }
   ]
 }

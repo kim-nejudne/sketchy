@@ -582,6 +582,184 @@
       "id": "fire-drill",
       "word": "fire drill",
       "difficulty": 3
+    },
+    {
+      "id": "thumbs-down",
+      "word": "thumbs down",
+      "difficulty": 1
+    },
+    {
+      "id": "bowing",
+      "word": "bowing",
+      "alt": ["taking a bow", "bow"],
+      "difficulty": 1
+    },
+    {
+      "id": "saluting",
+      "word": "saluting",
+      "alt": ["salute"],
+      "difficulty": 1
+    },
+    {
+      "id": "standing",
+      "word": "standing",
+      "alt": ["stand", "standing up"],
+      "difficulty": 1
+    },
+    {
+      "id": "splashing",
+      "word": "splashing",
+      "alt": ["splash"],
+      "difficulty": 1
+    },
+    {
+      "id": "falling",
+      "word": "falling",
+      "alt": ["falling over", "falling down"],
+      "difficulty": 1
+    },
+    {
+      "id": "frowning",
+      "word": "frowning",
+      "alt": ["frown"],
+      "difficulty": 1
+    },
+    {
+      "id": "sticking-out-tongue",
+      "word": "sticking out tongue",
+      "alt": ["tongue out", "sticking tongue out"],
+      "difficulty": 1
+    },
+    {
+      "id": "lying-down",
+      "word": "lying down",
+      "alt": ["lie down", "laying down"],
+      "difficulty": 1
+    },
+    {
+      "id": "raising-hand",
+      "word": "raising hand",
+      "alt": ["hand up", "raise hand", "raised hand"],
+      "difficulty": 1
+    },
+    {
+      "id": "lifting",
+      "word": "lifting",
+      "alt": ["lifting a box"],
+      "difficulty": 1
+    },
+    {
+      "id": "carrying",
+      "word": "carrying",
+      "alt": ["carry", "carrying a box"],
+      "difficulty": 1
+    },
+    {
+      "id": "catching",
+      "word": "catching",
+      "alt": ["catch", "catching a ball"],
+      "difficulty": 1
+    },
+    {
+      "id": "stirring",
+      "word": "stirring",
+      "alt": ["stir"],
+      "difficulty": 1
+    },
+    {
+      "id": "pouring",
+      "word": "pouring",
+      "alt": ["pour"],
+      "difficulty": 1
+    },
+    {
+      "id": "licking",
+      "word": "licking",
+      "alt": ["lick"],
+      "difficulty": 1
+    },
+    {
+      "id": "biting",
+      "word": "biting",
+      "alt": ["bite"],
+      "difficulty": 1
+    },
+    {
+      "id": "brushing-hair",
+      "word": "brushing hair",
+      "alt": ["hair brushing", "combing hair"],
+      "difficulty": 1
+    },
+    {
+      "id": "phone-call",
+      "word": "phone call",
+      "alt": ["calling", "talking on the phone"],
+      "difficulty": 1
+    },
+    {
+      "id": "rolling",
+      "word": "rolling",
+      "alt": ["roll"],
+      "difficulty": 1
+    },
+    {
+      "id": "fingers-crossed",
+      "word": "fingers crossed",
+      "alt": ["crossed fingers", "crossing fingers"],
+      "difficulty": 1
+    },
+    {
+      "id": "ok-sign",
+      "word": "ok sign",
+      "alt": ["okay sign", "ok hand"],
+      "difficulty": 1
+    },
+    {
+      "id": "fist-bump",
+      "word": "fist bump",
+      "difficulty": 1
+    },
+    {
+      "id": "heart-hands",
+      "word": "heart hands",
+      "alt": ["hand heart", "heart hand"],
+      "difficulty": 1
+    },
+    {
+      "id": "shushing",
+      "word": "shushing",
+      "alt": ["shush", "be quiet", "shh"],
+      "difficulty": 1
+    },
+    {
+      "id": "covering-ears",
+      "word": "covering ears",
+      "alt": ["cover ears", "plugging ears"],
+      "difficulty": 1
+    },
+    {
+      "id": "hopping",
+      "word": "hopping",
+      "alt": ["hop"],
+      "difficulty": 1
+    },
+    {
+      "id": "hanging",
+      "word": "hanging",
+      "alt": ["hang"],
+      "difficulty": 1
+    },
+    {
+      "id": "watering-plants",
+      "word": "watering plants",
+      "alt": ["watering flowers", "watering a plant"],
+      "difficulty": 1
+    },
+    {
+      "id": "floating",
+      "word": "floating",
+      "alt": ["float"],
+      "difficulty": 1
     }
   ]
 }

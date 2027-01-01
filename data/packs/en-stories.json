@@ -554,6 +554,176 @@
       "id": "icarus",
       "word": "icarus",
       "difficulty": 3
+    },
+    {
+      "id": "tombstone",
+      "word": "tombstone",
+      "alt": ["gravestone", "grave", "headstone"],
+      "difficulty": 1
+    },
+    {
+      "id": "coffin",
+      "word": "coffin",
+      "alt": ["casket"],
+      "difficulty": 1
+    },
+    {
+      "id": "vampire-fangs",
+      "word": "vampire fangs",
+      "alt": ["fangs", "vampire teeth"],
+      "difficulty": 1
+    },
+    {
+      "id": "scroll",
+      "word": "scroll",
+      "alt": ["parchment"],
+      "difficulty": 1
+    },
+    {
+      "id": "quill",
+      "word": "quill",
+      "alt": ["feather pen", "quill pen"],
+      "difficulty": 1
+    },
+    {
+      "id": "goblet",
+      "word": "goblet",
+      "alt": ["chalice"],
+      "difficulty": 1
+    },
+    {
+      "id": "spear",
+      "word": "spear",
+      "difficulty": 1
+    },
+    {
+      "id": "dagger",
+      "word": "dagger",
+      "difficulty": 1
+    },
+    {
+      "id": "ball-and-chain",
+      "word": "ball and chain",
+      "difficulty": 1
+    },
+    {
+      "id": "flute",
+      "word": "flute",
+      "alt": ["magic flute"],
+      "difficulty": 1
+    },
+    {
+      "id": "harp",
+      "word": "harp",
+      "difficulty": 1
+    },
+    {
+      "id": "peg-leg",
+      "word": "peg leg",
+      "alt": ["wooden leg"],
+      "difficulty": 1
+    },
+    {
+      "id": "ships-wheel",
+      "word": "ship's wheel",
+      "alt": ["ship wheel", "helm"],
+      "difficulty": 1
+    },
+    {
+      "id": "toadstool",
+      "word": "toadstool",
+      "alt": ["red mushroom"],
+      "difficulty": 1
+    },
+    {
+      "id": "straw-house",
+      "word": "straw house",
+      "alt": ["house of straw"],
+      "difficulty": 1
+    },
+    {
+      "id": "lily-pad",
+      "word": "lily pad",
+      "difficulty": 1
+    },
+    {
+      "id": "pot-of-gold",
+      "word": "pot of gold",
+      "alt": ["gold pot"],
+      "difficulty": 1
+    },
+    {
+      "id": "honey-pot",
+      "word": "honey pot",
+      "alt": ["pot of honey", "jar of honey", "honey jar"],
+      "difficulty": 1
+    },
+    {
+      "id": "porridge",
+      "word": "porridge",
+      "alt": ["bowl of porridge", "oatmeal"],
+      "difficulty": 1
+    },
+    {
+      "id": "snow-globe",
+      "word": "snow globe",
+      "difficulty": 1
+    },
+    {
+      "id": "pocket-watch",
+      "word": "pocket watch",
+      "difficulty": 1
+    },
+    {
+      "id": "candlestick",
+      "word": "candlestick",
+      "alt": ["candle holder"],
+      "difficulty": 1
+    },
+    {
+      "id": "knights-helmet",
+      "word": "knight's helmet",
+      "alt": ["knight helmet"],
+      "difficulty": 1
+    },
+    {
+      "id": "fairy-wings",
+      "word": "fairy wings",
+      "difficulty": 1
+    },
+    {
+      "id": "golden-goose",
+      "word": "golden goose",
+      "difficulty": 1
+    },
+    {
+      "id": "dragon-egg",
+      "word": "dragon egg",
+      "alt": ["dragon's egg"],
+      "difficulty": 1
+    },
+    {
+      "id": "wizards-hat",
+      "word": "wizard's hat",
+      "alt": ["wizard hat"],
+      "difficulty": 1
+    },
+    {
+      "id": "mushroom-house",
+      "word": "mushroom house",
+      "alt": ["toadstool house"],
+      "difficulty": 1
+    },
+    {
+      "id": "bag-of-gold",
+      "word": "bag of gold",
+      "alt": ["money bag", "bag of money", "sack of gold"],
+      "difficulty": 1
+    },
+    {
+      "id": "music-box",
+      "word": "music box",
+      "difficulty": 1
     }
   ]
 }

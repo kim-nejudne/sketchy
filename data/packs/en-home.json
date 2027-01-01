@@ -564,6 +564,176 @@
       "id": "lullaby",
       "word": "lullaby",
       "difficulty": 3
+    },
+    {
+      "id": "fork",
+      "word": "fork",
+      "difficulty": 1
+    },
+    {
+      "id": "knife",
+      "word": "knife",
+      "alt": ["knives", "kitchen knife"],
+      "difficulty": 1
+    },
+    {
+      "id": "plate",
+      "word": "plate",
+      "alt": ["dinner plate"],
+      "difficulty": 1
+    },
+    {
+      "id": "bowl",
+      "word": "bowl",
+      "difficulty": 1
+    },
+    {
+      "id": "table",
+      "word": "table",
+      "alt": ["dining table", "desk"],
+      "difficulty": 1
+    },
+    {
+      "id": "stool",
+      "word": "stool",
+      "difficulty": 1
+    },
+    {
+      "id": "rug",
+      "word": "rug",
+      "alt": ["carpet", "mat"],
+      "difficulty": 1
+    },
+    {
+      "id": "curtains",
+      "word": "curtains",
+      "alt": ["curtain", "drapes"],
+      "difficulty": 1
+    },
+    {
+      "id": "picture-frame",
+      "word": "picture frame",
+      "alt": ["photo frame", "frame"],
+      "difficulty": 1
+    },
+    {
+      "id": "vase",
+      "word": "vase",
+      "alt": ["flower vase"],
+      "difficulty": 1
+    },
+    {
+      "id": "shelf",
+      "word": "shelf",
+      "alt": ["shelves"],
+      "difficulty": 1
+    },
+    {
+      "id": "nail",
+      "word": "nail",
+      "difficulty": 1
+    },
+    {
+      "id": "screw",
+      "word": "screw",
+      "difficulty": 1
+    },
+    {
+      "id": "saw",
+      "word": "saw",
+      "alt": ["handsaw"],
+      "difficulty": 1
+    },
+    {
+      "id": "wrench",
+      "word": "wrench",
+      "alt": ["spanner"],
+      "difficulty": 1
+    },
+    {
+      "id": "rope",
+      "word": "rope",
+      "difficulty": 1
+    },
+    {
+      "id": "matches",
+      "word": "matches",
+      "alt": ["match", "matchstick", "box of matches"],
+      "difficulty": 1
+    },
+    {
+      "id": "flower-pot",
+      "word": "flower pot",
+      "alt": ["plant pot"],
+      "difficulty": 1
+    },
+    {
+      "id": "cooking-pot",
+      "word": "cooking pot",
+      "alt": ["pot", "saucepan"],
+      "difficulty": 1
+    },
+    {
+      "id": "sink",
+      "word": "sink",
+      "alt": ["washbasin", "basin"],
+      "difficulty": 1
+    },
+    {
+      "id": "toilet-paper",
+      "word": "toilet paper",
+      "alt": ["toilet roll", "loo roll"],
+      "difficulty": 1
+    },
+    {
+      "id": "plunger",
+      "word": "plunger",
+      "difficulty": 1
+    },
+    {
+      "id": "mop",
+      "word": "mop",
+      "difficulty": 1
+    },
+    {
+      "id": "sponge",
+      "word": "sponge",
+      "difficulty": 1
+    },
+    {
+      "id": "radio",
+      "word": "radio",
+      "difficulty": 1
+    },
+    {
+      "id": "baby-bottle",
+      "word": "baby bottle",
+      "alt": ["milk bottle"],
+      "difficulty": 1
+    },
+    {
+      "id": "doorknob",
+      "word": "doorknob",
+      "alt": ["door handle"],
+      "difficulty": 1
+    },
+    {
+      "id": "light-switch",
+      "word": "light switch",
+      "alt": ["switch"],
+      "difficulty": 1
+    },
+    {
+      "id": "jar",
+      "word": "jar",
+      "alt": ["glass jar"],
+      "difficulty": 1
+    },
+    {
+      "id": "basket",
+      "word": "basket",
+      "alt": ["wicker basket"],
+      "difficulty": 1
     }
   ]
 }

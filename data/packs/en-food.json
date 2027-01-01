@@ -551,6 +551,175 @@
       "word": "vegetable garden",
       "alt": ["vegetable patch", "veggie garden"],
       "difficulty": 3
+    },
+    {
+      "id": "fried-egg",
+      "word": "fried egg",
+      "alt": ["sunny side up"],
+      "difficulty": 1
+    },
+    {
+      "id": "bacon",
+      "word": "bacon",
+      "difficulty": 1
+    },
+    {
+      "id": "pie",
+      "word": "pie",
+      "alt": ["apple pie", "slice of pie"],
+      "difficulty": 1
+    },
+    {
+      "id": "muffin",
+      "word": "muffin",
+      "difficulty": 1
+    },
+    {
+      "id": "soda",
+      "word": "soda",
+      "alt": ["soft drink", "fizzy drink", "can of soda", "soda can"],
+      "difficulty": 1
+    },
+    {
+      "id": "water-bottle",
+      "word": "water bottle",
+      "alt": ["bottle of water"],
+      "difficulty": 1
+    },
+    {
+      "id": "juice-box",
+      "word": "juice box",
+      "alt": ["juice", "orange juice", "juice carton"],
+      "difficulty": 1
+    },
+    {
+      "id": "glass-of-water",
+      "word": "glass of water",
+      "alt": ["water", "water glass"],
+      "difficulty": 1
+    },
+    {
+      "id": "popsicle",
+      "word": "popsicle",
+      "alt": ["ice lolly", "ice pop"],
+      "difficulty": 1
+    },
+    {
+      "id": "candy-cane",
+      "word": "candy cane",
+      "difficulty": 1
+    },
+    {
+      "id": "gummy-bear",
+      "word": "gummy bear",
+      "difficulty": 1
+    },
+    {
+      "id": "jam",
+      "word": "jam",
+      "alt": ["jelly", "jar of jam", "jam jar"],
+      "difficulty": 1
+    },
+    {
+      "id": "butter",
+      "word": "butter",
+      "alt": ["stick of butter"],
+      "difficulty": 1
+    },
+    {
+      "id": "peas",
+      "word": "peas",
+      "alt": ["pea", "pea pod"],
+      "difficulty": 1
+    },
+    {
+      "id": "bell-pepper",
+      "word": "bell pepper",
+      "alt": ["pepper", "capsicum"],
+      "difficulty": 1
+    },
+    {
+      "id": "lettuce",
+      "word": "lettuce",
+      "difficulty": 1
+    },
+    {
+      "id": "cabbage",
+      "word": "cabbage",
+      "difficulty": 1
+    },
+    {
+      "id": "radish",
+      "word": "radish",
+      "difficulty": 1
+    },
+    {
+      "id": "blueberry",
+      "word": "blueberry",
+      "alt": ["blueberries"],
+      "difficulty": 1
+    },
+    {
+      "id": "raspberry",
+      "word": "raspberry",
+      "alt": ["raspberries", "blackberry", "blackberries"],
+      "difficulty": 1
+    },
+    {
+      "id": "plum",
+      "word": "plum",
+      "difficulty": 1
+    },
+    {
+      "id": "melon",
+      "word": "melon",
+      "alt": ["cantaloupe", "honeydew"],
+      "difficulty": 1
+    },
+    {
+      "id": "olive",
+      "word": "olive",
+      "difficulty": 1
+    },
+    {
+      "id": "walnut",
+      "word": "walnut",
+      "alt": ["nut"],
+      "difficulty": 1
+    },
+    {
+      "id": "drumstick",
+      "word": "drumstick",
+      "alt": ["chicken leg", "chicken drumstick"],
+      "difficulty": 1
+    },
+    {
+      "id": "salt-shaker",
+      "word": "salt shaker",
+      "alt": ["salt", "salt cellar"],
+      "difficulty": 1
+    },
+    {
+      "id": "tea-bag",
+      "word": "tea bag",
+      "difficulty": 1
+    },
+    {
+      "id": "teapot",
+      "word": "teapot",
+      "difficulty": 1
+    },
+    {
+      "id": "drinking-straw",
+      "word": "drinking straw",
+      "alt": ["straw"],
+      "difficulty": 1
+    },
+    {
+      "id": "chewing-gum",
+      "word": "chewing gum",
+      "alt": ["gum", "bubble gum"],
+      "difficulty": 1
     }
   ]
 }

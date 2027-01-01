@@ -552,6 +552,168 @@
       "word": "optical illusion",
       "alt": ["illusion"],
       "difficulty": 3
+    },
+    {
+      "id": "circle",
+      "word": "circle",
+      "difficulty": 1
+    },
+    {
+      "id": "triangle",
+      "word": "triangle",
+      "difficulty": 1
+    },
+    {
+      "id": "square",
+      "word": "square",
+      "difficulty": 1
+    },
+    {
+      "id": "cube",
+      "word": "cube",
+      "difficulty": 1
+    },
+    {
+      "id": "cylinder",
+      "word": "cylinder",
+      "difficulty": 1
+    },
+    {
+      "id": "spiral",
+      "word": "spiral",
+      "alt": ["swirl"],
+      "difficulty": 1
+    },
+    {
+      "id": "foot",
+      "word": "foot",
+      "alt": ["feet"],
+      "difficulty": 1
+    },
+    {
+      "id": "mouth",
+      "word": "mouth",
+      "difficulty": 1
+    },
+    {
+      "id": "finger",
+      "word": "finger",
+      "difficulty": 1
+    },
+    {
+      "id": "thumb",
+      "word": "thumb",
+      "difficulty": 1
+    },
+    {
+      "id": "arm",
+      "word": "arm",
+      "difficulty": 1
+    },
+    {
+      "id": "leg",
+      "word": "leg",
+      "difficulty": 1
+    },
+    {
+      "id": "knee",
+      "word": "knee",
+      "difficulty": 1
+    },
+    {
+      "id": "elbow",
+      "word": "elbow",
+      "difficulty": 1
+    },
+    {
+      "id": "toes",
+      "word": "toes",
+      "alt": ["toe"],
+      "difficulty": 1
+    },
+    {
+      "id": "tongue",
+      "word": "tongue",
+      "difficulty": 1
+    },
+    {
+      "id": "fingerprint",
+      "word": "fingerprint",
+      "alt": ["thumbprint"],
+      "difficulty": 1
+    },
+    {
+      "id": "handprint",
+      "word": "handprint",
+      "difficulty": 1
+    },
+    {
+      "id": "eyebrow",
+      "word": "eyebrow",
+      "difficulty": 1
+    },
+    {
+      "id": "eyelashes",
+      "word": "eyelashes",
+      "alt": ["eyelash", "lashes"],
+      "difficulty": 1
+    },
+    {
+      "id": "spring",
+      "word": "spring",
+      "alt": ["coil", "metal spring"],
+      "difficulty": 1
+    },
+    {
+      "id": "wire",
+      "word": "wire",
+      "alt": ["cable"],
+      "difficulty": 1
+    },
+    {
+      "id": "calculator",
+      "word": "calculator",
+      "difficulty": 1
+    },
+    {
+      "id": "laser",
+      "word": "laser",
+      "alt": ["laser beam", "laser pointer"],
+      "difficulty": 1
+    },
+    {
+      "id": "flash-drive",
+      "word": "flash drive",
+      "alt": ["usb stick", "memory stick", "usb drive", "thumb drive"],
+      "difficulty": 1
+    },
+    {
+      "id": "computer-mouse",
+      "word": "computer mouse",
+      "difficulty": 1
+    },
+    {
+      "id": "tape-measure",
+      "word": "tape measure",
+      "alt": ["measuring tape"],
+      "difficulty": 1
+    },
+    {
+      "id": "seed",
+      "word": "seed",
+      "difficulty": 1
+    },
+    {
+      "id": "sprout",
+      "word": "sprout",
+      "alt": ["seedling"],
+      "difficulty": 1
+    },
+    {
+      "id": "roots",
+      "word": "roots",
+      "alt": ["root", "tree roots"],
+      "difficulty": 1
     }
   ]
 }
